@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-display: "Unbounded", "Syne", sans-serif;
+  --font-brand: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-electric-violet: #6200EE;
+  --color-hyper-indigo: #5145F5;
+  --color-soft-lavender: #DDD6FE;
+  --color-pure-white: #FFFFFF;
+  --color-frost-grey: #F4F5FA;
+  --color-solar-orange: #FF783E;
+
+  --color-deep-violet-ink: #140E2B;
+  --color-slate-violet: #4E4766;
+  --color-muted-mist: #7E7896;
+  --color-whisper-lavender: #E4E2F0;
+
+  --color-status-verified: #0D9488;
+  --color-status-verified-bg: #CCFBF1;
+  --color-status-verified-ink: #115E59;
+
+  --color-status-pending: #D97706;
+  --color-status-pending-bg: #FEF3C7;
+  --color-status-pending-ink: #92400E;
+
+  --color-status-flagged: #E11D48;
+  --color-status-flagged-bg: #FFE4E6;
+  --color-status-flagged-ink: #9F1239;
+
+  --color-status-unmapped: #475569;
+  --color-status-unmapped-bg: #E2E8F0;
+  --color-status-unmapped-ink: #1E293B;
+}
+
+:root {
+  --background: #F4F5FA;
+  --foreground: #140E2B;
+  --card: #FFFFFF;
+  --card-foreground: #140E2B;
+  --popover: #FFFFFF;
+  --popover-foreground: #140E2B;
+  --primary: #5145F5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #DDD6FE;
+  --secondary-foreground: #140E2B;
+  --muted: #EDEBF7;
+  --muted-foreground: #4E4766;
+  --accent: #DDD6FE;
+  --accent-foreground: #140E2B;
+  --destructive: #E11D48;
+  --destructive-foreground: #FFFFFF;
+  --border: #E4E2F0;
+  --input: #E4E2F0;
+  --ring: #5145F5;
+  --radius: 0.75rem;
+  --sidebar: #5145F5;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #6200EE;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(255, 255, 255, 0.14);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.18);
+  --sidebar-ring: #DDD6FE;
+}
+
+@theme inline {
+  --font-heading: var(--font-brand);
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-cadastral-grid {
+  background-image:
+    linear-gradient(to right, rgba(221, 214, 254, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 214, 254, 0.11) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

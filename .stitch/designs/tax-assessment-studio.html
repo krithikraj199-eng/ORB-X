@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tax Assessment Studio — civic.atlas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#6e2400",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#f2eeff",
+            "outline": "#7a7488",
+            "secondary-fixed": "#e2dfff",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-primary": "#cfbdff",
+            "surface-dim": "#d8dadf",
+            "on-tertiary-fixed": "#370e00",
+            "on-primary-fixed-variant": "#5300cd",
+            "primary-fixed-dim": "#cfbdff",
+            "surface-container-highest": "#e1e2e7",
+            "surface-container-high": "#e7e8ed",
+            "on-tertiary-container": "#ffb79c",
+            "background": "#f8f9fe",
+            "inverse-on-surface": "#eff0f5",
+            "on-surface-variant": "#494456",
+            "on-tertiary": "#ffffff",
+            "secondary": "#4131e6",
+            "secondary-container": "#5b51ff",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f2f3f8",
+            "primary": "#4800b2",
+            "surface": "#f8f9fe",
+            "primary-fixed": "#e8ddff",
+            "surface-tint": "#6d23f9",
+            "tertiary-container": "#953300",
+            "surface-container": "#edeef3",
+            "surface-variant": "#e1e2e7",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#3116d9",
+            "on-secondary-fixed": "#0f0069",
+            "tertiary-fixed-dim": "#ffb599",
+            "outline-variant": "#cbc3d9",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "secondary-fixed-dim": "#c3c0ff",
+            "inverse-surface": "#2e3134",
+            "on-primary-fixed": "#22005d",
+            "on-primary-container": "#d0beff",
+            "on-background": "#191c1f",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#6200ee",
+            "on-error-container": "#93000a",
+            "surface-bright": "#f8f9fe",
+            "on-surface": "#191c1f",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Syne"
+            ],
+            "display": [
+              "Syne"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Space Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- 1. Left Vertical Navigation Rail -->
+<aside class="w-64 shrink-0 bg-primary-container text-on-primary flex flex-col justify-between sticky top-0 h-screen select-none">
+<div>
+<!-- Brand Mark -->
+<div class="px-6 pt-7 pb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xl">deployed_code</span>
+</div>
+<div>
+<div class="font-headline text-xl font-extrabold tracking-tight lowercase text-on-primary leading-none">civic.atlas</div>
+<div class="font-label text-[10px] tracking-widest uppercase text-on-primary-container mt-1">GIS AUDIT SUITE</div>
+</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="px-3 space-y-1">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>GIS Workspace</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Property Records</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold bg-surface-container-lowest text-primary-container shadow-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span>Tax Assessment</span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Audit Centre</span>
+</div>
+<span class="font-label text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface-container-lowest/20 text-on-primary tabular-nums">142</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data Management</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section: Settings & Staff Profile -->
+<div class="px-3 pb-5 space-y-3">
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm font-medium text-on-primary-container hover:text-on-primary hover:bg-surface-container-lowest/10 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<div class="p-3 rounded-xl bg-surface-container-lowest/10 flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary/25 shrink-0" data-alt="Professional headshot portrait of a female senior GIS assessor in her late 30s wearing modern minimalist glasses and a tailored dark blazer, set against a soft neutral light-mode studio background. Crisp natural lighting, confident approachable expression, clean editorial civic tech aesthetic with subtle violet and cool grey tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwrcvmZwBkccdbP00FHBufLLsLyDl4-31iOdbTY-Ma8DwH93vyREWTSoROru2RvMZ1hgcvs3bNPjMX5TUvh8DHbxnsl3Ggv0ttzx-CNVNT2yvXZZHr21N4suPz3FsBEifqFci_ZyDV-t-HglqAyVd8zVm87prEfnM2n9eO3Aa-gG4Ir8MPsZrxVZvE3Hq5V2fS9JFUCbX7vnS33DITsV0BIh-KsEeC6zJGUQuezT1UznbeLjrERNFEi_4WEQbiDQ"/>
+<div class="min-w-0">
+<div class="text-sm font-semibold text-on-primary truncate">Elena Vance</div>
+<div class="text-xs text-on-primary-container truncate">Sr. GIS Assessor</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- 2. Top Operational Header Bar -->
+<header class="bg-surface-container-lowest px-8 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3.5">
+<h1 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface">Tax Assessment Studio</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            Member 2 Engine Contract • Synthetic Demo
+          </span>
+</div>
+<!-- Right Controls -->
+<div class="flex items-center gap-3">
+<!-- Property Selector Combobox -->
+<div class="relative">
+<select aria-label="Select Property Parcel" class="font-label text-xs bg-surface-container-low border border-outline-variant rounded-lg pl-3.5 pr-9 py-2.5 text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container cursor-pointer" id="parcelSelector">
+<option value="PCL-04-8821">PCL-04-8821 — 418 N Wabash Ave, Ward 04</option>
+<option value="PCL-07-3194">PCL-07-3194 — 1120 W Fulton Market, Ward 07</option>
+<option value="PCL-02-5509">PCL-02-5509 — 845 S Michigan Ave, Ward 02</option>
+</select>
+</div>
+<!-- Fiscal Cycle Dropdown -->
+<select aria-label="Select Fiscal Cycle" class="font-label text-xs bg-surface-container-low border border-outline-variant rounded-lg pl-3 pr-8 py-2.5 text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container cursor-pointer" id="fiscalSelector">
+<option value="FY 2024–25">FY 2024–25</option>
+<option value="FY 2023–24">FY 2023–24</option>
+</select>
+<!-- Primary Action Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-semibold shadow-sm active:scale-95 transition-all duration-150" id="runAssessmentBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Run Assessment</span>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex-1 p-8 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- 3. Property Context & Validation Strip -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 space-y-4">
+<!-- Parcel Metadata Pills -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-6">
+<div>
+<div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Parcel ID</div>
+<div class="font-label text-sm font-bold text-on-surface mt-0.5" id="metaParcelId">PCL-04-8821</div>
+</div>
+<div class="h-7 w-px bg-outline-variant/50"></div>
+<div>
+<div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Ward</div>
+<div class="text-sm font-semibold text-on-surface mt-0.5" id="metaWard">Ward 04</div>
+</div>
+<div class="h-7 w-px bg-outline-variant/50"></div>
+<div>
+<div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Category</div>
+<div class="text-sm font-semibold text-on-surface mt-0.5" id="metaCategory">Commercial Mixed-Use</div>
+</div>
+<div class="h-7 w-px bg-outline-variant/50"></div>
+<div>
+<div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Built-Up Area</div>
+<div class="font-label text-sm font-bold text-on-surface mt-0.5 tabular-nums" id="metaArea">18,420 sq ft</div>
+</div>
+<div class="h-7 w-px bg-outline-variant/50"></div>
+<div>
+<div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Geometry Status</div>
+<div class="inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Verified Polygon</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Validation & Error-Handling Feedback Banners -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 border-t border-outline-variant/40">
+<!-- Primary Verified State -->
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-secondary-fixed/60 border border-secondary-fixed-dim text-on-secondary-fixed text-xs font-medium">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Input geometry and parcel dimensions verified for Python engine</span>
+</div>
+<!-- Subtle Inline Warning Alert -->
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-tertiary-fixed/60 border border-tertiary-fixed-dim text-on-tertiary-fixed text-xs font-medium">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span>Warning: 1 secondary annex footprint row missing LiDAR elevation — fallback to municipal permit record</span>
+</div>
+</div>
+</section>
+<!-- 4. Tax Comparison Summary Strip -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Card 1: Recorded Property Tax -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-on-surface-variant">Recorded Property Tax</span>
+<span class="material-symbols-outlined text-outline text-[20px]">receipt_long</span>
+</div>
+<div class="mt-4">
+<div class="font-label text-3xl font-bold text-on-surface tabular-nums tracking-tight" id="recordedTaxVal">$48,200</div>
+<div class="text-xs text-on-surface-variant mt-1.5">Current Municipal Roll • FY 2024–25</div>
+</div>
+</div>
+<!-- Card 2: Estimated Property Tax -->
+<div class="bg-surface-container-lowest rounded-xl border border-primary-fixed-dim p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-on-surface-variant">Estimated Property Tax</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">analytics</span>
+</div>
+<div class="mt-4">
+<div class="font-label text-3xl font-bold text-primary-container tabular-nums tracking-tight" id="estimatedTaxVal">$64,950</div>
+<div class="text-xs text-on-surface-variant mt-1.5">Python Engine Output • GIS v4.2</div>
+</div>
+</div>
+<!-- Card 3: Tax Difference (Potential Additional Tax) -->
+<div class="bg-error-container/35 rounded-xl border border-error/40 p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold text-on-error-container">Tax Difference (Potential Additional Tax)</span>
+<span class="material-symbols-outlined text-error text-[20px]">trending_up</span>
+</div>
+<div class="mt-4 flex items-baseline gap-3">
+<div class="font-label text-3xl font-bold text-error tabular-nums tracking-tight" id="deltaTaxVal">+$16,750</div>
+<span class="font-label text-xs font-bold px-2.5 py-1 rounded-full bg-error text-on-error tabular-nums" id="deltaPctBadge">+34.7%</span>
+</div>
+<div class="text-xs text-on-error-container/80 mt-1.5">Identified annual municipal revenue gap</div>
+</div>
+</section>
+<!-- 5. Lower Split Workspace (2-Column Asymmetric Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Wide Column (~65% -> 8 cols): Calculation Breakdown -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/50 flex flex-wrap items-center justify-between gap-2">
+<div>
+<h2 class="font-headline text-lg font-bold text-on-surface">Calculation Breakdown</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Engine-supplied output parameters — <span class="font-label text-on-surface">assessment_engine.py</span> contract, not hardcoded rules</p>
+</div>
+<span class="font-label text-[11px] px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Contract v2.4</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="py-3 px-6 font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">Factor / Parameter</th>
+<th class="py-3 px-4 font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">Source</th>
+<th class="py-3 px-6 font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold text-right">Value / Impact</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm" id="breakdownBody">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">Base Land Valuation</td>
+<td class="py-3.5 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Parcel Input</span></td>
+<td class="py-3.5 px-6 font-label font-bold text-on-surface text-right tabular-nums">$1,420,000</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">Built-Up Area Factor (18,420 sq ft)</td>
+<td class="py-3.5 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Parcel Input</span></td>
+<td class="py-3.5 px-6 font-label font-bold text-on-surface text-right tabular-nums">$38,400</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">Commercial Mixed-Use Multiplier</td>
+<td class="py-3.5 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Engine Output</span></td>
+<td class="py-3.5 px-6 font-label font-bold text-primary-container text-right tabular-nums">1.35x</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">LiDAR Rooftop Annex Adjustment (+4,100 sq ft)</td>
+<td class="py-3.5 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Engine Output</span></td>
+<td class="py-3.5 px-6 font-label font-bold text-error text-right tabular-nums">+$14,850</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">Depreciation &amp; Exemption Offset</td>
+<td class="py-3.5 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Engine Output</span></td>
+<td class="py-3.5 px-6 font-label font-bold text-secondary text-right tabular-nums">-$2,750</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-low border-t-2 border-outline-variant/60">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">Total Estimated Annual Tax</td>
+<td class="py-4 px-4"><span class="font-label text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">Engine Output</span></td>
+<td class="py-4 px-6 font-label text-lg font-bold text-primary-container text-right tabular-nums" id="tableTotalTax">$64,950</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Right Column (~35% -> 4 cols): Assessment Methodology & Status -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 space-y-6">
+<div>
+<h2 class="font-headline text-lg font-bold text-on-surface">Assessment Methodology &amp; Status</h2>
+<p class="text-xs text-on-surface-variant mt-1">Audit trail &amp; engine execution metadata</p>
+</div>
+<div class="space-y-4">
+<!-- Status Pill -->
+<div class="flex items-center justify-between py-2.5 border-b border-outline-variant/40">
+<span class="text-xs font-medium text-on-surface-variant">Current Assessment Status</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Flagged Discrepancy
+                </span>
+</div>
+<!-- Engine Module Reference -->
+<div class="py-2.5 border-b border-outline-variant/40">
+<div class="text-xs font-medium text-on-surface-variant">Engine Module Reference</div>
+<div class="font-label text-xs font-bold text-on-surface mt-1">assessment_engine.py — Pluggable Python Model</div>
+</div>
+<!-- Computation Timestamp -->
+<div class="py-2.5 border-b border-outline-variant/40">
+<div class="text-xs font-medium text-on-surface-variant">Computation Timestamp</div>
+<div class="font-label text-xs font-bold text-on-surface mt-1 tabular-nums" id="computeTimestamp">Computed: 2025-02-24 14:32:08 UTC</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-3 pt-2">
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-sm font-semibold shadow-sm active:scale-95 transition-all duration-150" id="sendAuditBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send to Audit Centre</span>
+</button>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-sm font-semibold active:scale-95 transition-all duration-150" id="saveSnapshotBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+<span>Save Assessment Snapshot</span>
+</button>
+</div>
+<!-- Subtle Feedback Toast -->
+<div class="hidden px-3.5 py-2.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-xs font-medium flex items-center gap-2" id="actionFeedback">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="actionFeedbackText">Snapshot saved.</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    const parcelData = {
+      "PCL-04-8821": {
+        ward: "Ward 04",
+        category: "Commercial Mixed-Use",
+        area: "18,420 sq ft",
+        recorded: "$48,200",
+        estimated: "$64,950",
+        delta: "+$16,750",
+        pct: "+34.7%"
+      },
+      "PCL-07-3194": {
+        ward: "Ward 07",
+        category: "Industrial Logistics",
+        area: "32,800 sq ft",
+        recorded: "$71,400",
+        estimated: "$89,250",
+        delta: "+$17,850",
+        pct: "+25.0%"
+      },
+      "PCL-02-5509": {
+        ward: "Ward 02",
+        category: "High-Density Retail",
+        area: "14,150 sq ft",
+        recorded: "$53,900",
+        estimated: "$61,100",
+        delta: "+$7,200",
+        pct: "+13.4%"
+      }
+    };
+
+    const parcelSelector = document.getElementById("parcelSelector");
+    const runBtn = document.getElementById("runAssessmentBtn");
+    const sendAuditBtn = document.getElementById("sendAuditBtn");
+    const saveSnapshotBtn = document.getElementById("saveSnapshotBtn");
+    const feedbackEl = document.getElementById("actionFeedback");
+    const feedbackText = document.getElementById("actionFeedbackText");
+
+    function showFeedback(msg) {
+      feedbackText.textContent = msg;
+      feedbackEl.classList.remove("hidden");
+      setTimeout(() => {
+        feedbackEl.classList.add("hidden");
+      }, 3200);
+    }
+
+    parcelSelector.addEventListener("change", (e) => {
+      const id = e.target.value;
+      const d = parcelData[id];
+      if (!d) return;
+      document.getElementById("metaParcelId").textContent = id;
+      document.getElementById("metaWard").textContent = d.ward;
+      document.getElementById("metaCategory").textContent = d.category;
+      document.getElementById("metaArea").textContent = d.area;
+      document.getElementById("recordedTaxVal").textContent = d.recorded;
+      document.getElementById("estimatedTaxVal").textContent = d.estimated;
+      document.getElementById("deltaTaxVal").textContent = d.delta;
+      document.getElementById("deltaPctBadge").textContent = d.pct;
+      document.getElementById("tableTotalTax").textContent = d.estimated;
+    });
+
+    runBtn.addEventListener("click", () => {
+      const now = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+      document.getElementById("computeTimestamp").textContent = "Computed: " + now;
+      showFeedback("Assessment engine executed successfully.");
+    });
+
+    sendAuditBtn.addEventListener("click", () => {
+      showFeedback("Parcel queued in Audit Centre (#143).");
+    });
+
+    saveSnapshotBtn.addEventListener("click", () => {
+      showFeedback("Assessment snapshot saved to parcel history.");
+    });
+  </script>
+</body></html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Profile — civic.atlas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#d0beff",
+            "background": "#f8f9fe",
+            "surface-container-high": "#e7e8ed",
+            "tertiary-fixed": "#ffdbce",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "on-error-container": "#93000a",
+            "secondary-container": "#5b51ff",
+            "tertiary-container": "#953300",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#cfbdff",
+            "tertiary-fixed-dim": "#ffb599",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#0f0069",
+            "inverse-primary": "#cfbdff",
+            "on-surface": "#191c1f",
+            "outline": "#7a7488",
+            "tertiary": "#6e2400",
+            "on-secondary-container": "#f2eeff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#5300cd",
+            "on-background": "#191c1f",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed": "#22005d",
+            "outline-variant": "#cbc3d9",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e1e2e7",
+            "secondary-fixed": "#e2dfff",
+            "surface": "#f8f9fe",
+            "surface-container-low": "#f2f3f8",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eff0f5",
+            "inverse-surface": "#2e3134",
+            "primary": "#4800b2",
+            "error": "#ba1a1a",
+            "primary-fixed": "#e8ddff",
+            "on-surface-variant": "#494456",
+            "surface-container": "#edeef3",
+            "primary-container": "#6200ee",
+            "surface-variant": "#e1e2e7",
+            "on-tertiary-fixed": "#370e00",
+            "on-tertiary-container": "#ffb79c",
+            "surface-bright": "#f8f9fe",
+            "surface-tint": "#6d23f9",
+            "on-secondary-fixed-variant": "#3116d9",
+            "secondary": "#4131e6",
+            "surface-dim": "#d8dadf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Syne"
+            ],
+            "display": [
+              "Syne"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Space Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Vertical Navigation Rail (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col justify-between py-6 px-3 z-40 docked full-height w-64 bg-primary-container dark:bg-primary border-r border-outline-variant dark:border-inverse-surface">
+<!-- Top Section: Brand & Primary Navigation -->
+<div class="flex flex-col gap-6">
+<div class="px-3 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-on-primary/15 flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<span class="text-xl font-headline font-extrabold tracking-tight text-on-primary dark:text-on-primary">civic.atlas</span>
+</div>
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>GIS Workspace</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span>Property Records</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span>Tax Assessment</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Audit Centre</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">database</span>
+<span>Data Management</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section: Footer Tab (Settings - Active) & Staff Profile -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-3 rounded-r-lg text-sm transition-all duration-200 active:scale-[0.98] text-on-primary dark:text-on-primary font-bold border-l-4 border-on-primary pl-3 bg-secondary-container/40 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<div class="pt-4 border-t border-on-primary/15 px-2 flex items-center gap-3">
+<img alt="Elena Vance, Sr. GIS Assessor" class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary/30 shrink-0" data-alt="Professional studio headshot portrait of Elena Vance, a confident woman in her late 30s wearing minimalist modern eyeglasses and a crisp slate blazer, illuminated by soft, high-key studio lighting against a clean light-mode neutral backdrop with subtle cool lavender undertones, sharp focus, editorial civic-tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeiCVVC9azhVONauXA-k4KgwjwrfCbXVh4rwxp20N35mL2puwRkqqXcmxTMU3LwKZdnGE3ebz8A0qpgCrotoXiqO1WhwwJ27o84VvL9T3OdEl4CL_R99oi7eocLrhaPCM000wtyeOLtYUIxDi0qgx8mp7NqCUOkKItFKezemWM_UcuO4Exlpsd9ZqJr67Fs_1vzG6ago53g77-GsOPpgfi2y-IqoVooJCKOznd9pV_8OuMLeMzXdtOHPJKbCT_HQ"/>
+<div class="min-w-0">
+<p class="text-xs font-semibold text-on-primary truncate">Elena Vance • Sr. GIS Assessor</p>
+<p class="text-[11px] font-label text-on-primary-container truncate">MA-4092</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="ml-64 min-h-screen bg-surface">
+<!-- Top Header Bar -->
+<header class="px-8 pt-8 pb-6 max-w-6xl mx-auto">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="text-2xl sm:text-3xl font-headline font-extrabold tracking-tight text-on-surface">Settings &amp; Profile</h1>
+<p class="mt-1 text-sm text-on-surface-variant">Workstation, appearance, and accessibility preferences</p>
+</div>
+<div class="flex items-center gap-2 text-xs font-label text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>WORKSTATION #04 • SYNCED</span>
+</div>
+</div>
+</header>
+<!-- Compact Contained Settings Layout (Two Columns) -->
+<div class="px-8 pb-12 max-w-6xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- a) Staff Profile Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-5">
+<h2 class="text-base font-headline font-bold text-on-surface">Staff Profile</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed-variant">
+                Sr. GIS Assessor
+              </span>
+</div>
+<div class="flex items-center gap-4 pb-5 border-b border-outline-variant/60">
+<img alt="Elena Vance" class="w-16 h-16 rounded-full object-cover ring-2 ring-primary-fixed shrink-0" data-alt="Professional studio headshot portrait of Elena Vance, a confident woman in her late 30s wearing minimalist modern eyeglasses and a crisp slate blazer, illuminated by soft, high-key studio lighting against a clean light-mode neutral backdrop with subtle cool lavender undertones, sharp focus, editorial civic-tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCaRvzDeS9w5i4RfUgGcSxUDlUKkT9vpZcIfJyD7fZStQ9n9WE15hS92KY9IFkPxE4E0NOQ9ggGoVca2Pw71lnzwBxMyar8GGkAPm9DIXc-zKk8cvDI4pxV5rJW5FZnKzA5JLOhaEuvaqDqcQnNIm9OHgnQgIamg7CYkEt6Z5icaOd6zc4pC8WRELv4P7q_2FPnKkMHcSHm4lFr5hwhBM9k2GjzgcGWg0oX1PDrE6biwAC9xirEJ54ZTTNPI7P2w"/>
+<div class="min-w-0">
+<h3 class="text-lg font-headline font-bold text-on-surface">Elena Vance</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Municipal Property Tax &amp; GIS Division</p>
+<div class="mt-2 flex flex-wrap items-center gap-1.5">
+<span class="text-[11px] font-label px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Ward 01</span>
+<span class="text-[11px] font-label px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Ward 04</span>
+<span class="text-[11px] font-label px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Ward 07</span>
+</div>
+</div>
+</div>
+<form class="mt-5 space-y-4" id="profile-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="staff-id">Staff ID</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 text-sm font-label text-on-surface-variant focus:outline-none cursor-not-allowed" id="staff-id" readonly="" type="text" value="MA-4092"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="staff-email">Municipal Email</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container focus:outline-none transition-colors" id="staff-email" type="email" value="e.vance@civic-atlas.gov"/>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-4">
+<span class="text-xs font-medium text-primary-container opacity-0 transition-opacity duration-200" id="profile-save-status">
+                  Profile changes saved.
+                </span>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="submit">
+                  Save Profile
+                </button>
+</div>
+</form>
+</section>
+<!-- b) Appearance Preferences Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-headline font-bold text-on-surface mb-4">Appearance Preferences</h2>
+<!-- Theme Selector Cards -->
+<div class="space-y-2 mb-5">
+<span class="block text-xs font-medium text-on-surface-variant">Workspace Theme</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="theme-card text-left p-3.5 rounded-xl border-2 border-primary-container bg-primary-fixed/20 transition-all duration-200 flex items-start justify-between gap-2" data-theme-card="light" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded-full bg-surface border border-outline-variant inline-block"></span>
+<span class="text-sm font-semibold text-on-surface">Light Mode</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Frost &amp; White</p>
+</div>
+<span class="theme-check material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="theme-card text-left p-3.5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 flex items-start justify-between gap-2" data-theme-card="dark" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded-full bg-inverse-surface border border-outline inline-block"></span>
+<span class="text-sm font-semibold text-on-surface">Dark Mode</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Optional Preview</p>
+</div>
+<span class="theme-check material-symbols-outlined text-outline-variant hidden">check_circle</span>
+</button>
+</div>
+</div>
+<!-- Default Sidebar State -->
+<div class="py-3.5 border-t border-outline-variant/60 flex items-center justify-between gap-4">
+<div>
+<p class="text-sm font-medium text-on-surface">Default Sidebar State</p>
+<p class="text-xs text-on-surface-variant">Choose initial rail width on launch</p>
+</div>
+<div aria-label="Sidebar State" class="inline-flex rounded-lg bg-surface-container p-1 border border-outline-variant/60" role="group">
+<button class="sidebar-opt px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-sidebar-opt="collapsed" type="button">
+                  Collapsed Icon Rail
+                </button>
+<button class="sidebar-opt px-2.5 py-1 rounded text-xs font-semibold bg-surface-container-lowest text-on-surface border border-outline-variant/50 transition-colors" data-sidebar-opt="expanded" type="button">
+                  Expanded Rail
+                </button>
+</div>
+</div>
+<!-- Compact Table Density Toggle -->
+<div class="pt-3.5 border-t border-outline-variant/60 flex items-center justify-between gap-4">
+<div>
+<p class="text-sm font-medium text-on-surface">Compact Table Density</p>
+<p class="text-xs text-on-surface-variant">Tighter row padding in Property Records</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- a) Accessibility Preferences Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-headline font-bold text-on-surface mb-4">Accessibility Preferences</h2>
+<div class="divide-y divide-outline-variant/60">
+<!-- Reduce Motion -->
+<div class="pb-4 flex items-center justify-between gap-4">
+<div>
+<p class="text-sm font-medium text-on-surface">Reduce Motion</p>
+<p class="text-xs text-on-surface-variant">Syncs with OS preference</p>
+</div>
+<button aria-checked="false" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-highest transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary transition duration-200 ease-in-out translate-x-0"></span>
+</button>
+</div>
+<!-- High-Contrast Map Markers -->
+<div class="py-4 flex items-center justify-between gap-4">
+<div>
+<p class="text-sm font-medium text-on-surface">High-Contrast Map Markers</p>
+<p class="text-xs text-on-surface-variant">Increases parcel &amp; audit pin legibility</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+<!-- Interface Font Scale -->
+<div class="pt-4 flex items-center justify-between gap-4">
+<div>
+<p class="text-sm font-medium text-on-surface">Interface Font Scale</p>
+<p class="text-xs text-on-surface-variant">Adjusts base UI typography size</p>
+</div>
+<div aria-label="Interface Font Scale" class="inline-flex rounded-lg bg-surface-container p-1 border border-outline-variant/60" role="group">
+<button class="font-scale-opt px-3 py-1 rounded text-xs font-semibold bg-surface-container-lowest text-on-surface border border-outline-variant/50 transition-colors" data-font-scale="default" type="button">
+                    Default
+                  </button>
+<button class="font-scale-opt px-3 py-1 rounded text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-font-scale="comfortable" type="button">
+                    Comfortable
+                  </button>
+</div>
+</div>
+</div>
+</section>
+<!-- b) Session Management Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-base font-headline font-bold text-on-surface">Session Management</h2>
+<span class="inline-flex items-center gap-1.5 text-xs font-medium text-on-primary-fixed-variant bg-primary-fixed px-2.5 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                Active Session
+              </span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 space-y-2.5">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container">desktop_mac</span>
+<span class="text-sm font-semibold text-on-surface">Chrome 122 on macOS</span>
+</div>
+<div class="pl-7 space-y-1">
+<p class="text-xs font-label text-on-surface-variant">10.24.18.42 • Municipal Workstation #04</p>
+<p class="text-xs font-label text-outline">Signed in Oct 24, 2024 • 08:42 EST</p>
+</div>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+<button class="px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-xs font-semibold hover:bg-surface-container transition-all duration-200 active:scale-[0.98]" type="button">
+                Sign Out Other Sessions
+              </button>
+<button class="px-3.5 py-2 rounded-lg border border-error/30 bg-error-container/40 text-on-error-container text-xs font-semibold hover:bg-error-container transition-all duration-200 active:scale-[0.98]" type="button">
+                Sign Out
+              </button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+    // Toggle switches
+    document.querySelectorAll('.toggle-switch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        btn.setAttribute('aria-checked', String(nextState));
+        const knob = btn.querySelector('span');
+        if (nextState) {
+          btn.classList.remove('bg-surface-container-highest');
+          btn.classList.add('bg-primary-container');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+        } else {
+          btn.classList.remove('bg-primary-container');
+          btn.classList.add('bg-surface-container-highest');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0');
+        }
+      });
+    });
+
+    // Theme selector cards
+    document.querySelectorAll('.theme-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.theme-card').forEach((c) => {
+          c.classList.remove('border-2', 'border-primary-container', 'bg-primary-fixed/20');
+          c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          c.querySelector('.theme-check').classList.add('hidden');
+        });
+        card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        card.classList.add('border-2', 'border-primary-container', 'bg-primary-fixed/20');
+        card.querySelector('.theme-check').classList.remove('hidden');
+      });
+    });
+
+    // Segmented controls helper
+    function setupSegmentedControl(selector) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.classList.remove('font-semibold', 'bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant/50');
+            b.classList.add('font-medium', 'text-on-surface-variant');
+          });
+          btn.classList.remove('font-medium', 'text-on-surface-variant');
+          btn.classList.add('font-semibold', 'bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant/50');
+        });
+      });
+    }
+    setupSegmentedControl('.sidebar-opt');
+    setupSegmentedControl('.font-scale-opt');
+
+    // Profile save feedback
+    document.getElementById('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('profile-save-status');
+      status.classList.remove('opacity-0');
+      setTimeout(() => {
+        status.classList.add('opacity-0');
+      }, 2500);
+    });
+  </script>
+</body></html>

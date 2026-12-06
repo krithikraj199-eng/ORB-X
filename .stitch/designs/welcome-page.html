@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>civic.atlas — Municipal Property Tax GIS Assessment &amp; Audit Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e1e2e7",
+            "secondary-container": "#5b51ff",
+            "inverse-surface": "#2e3134",
+            "on-secondary-container": "#f2eeff",
+            "surface-container-low": "#f2f3f8",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-container-highest": "#e1e2e7",
+            "surface": "#f8f9fe",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#191c1f",
+            "surface-container-high": "#e7e8ed",
+            "error": "#ba1a1a",
+            "tertiary-container": "#953300",
+            "on-primary-fixed-variant": "#5300cd",
+            "primary": "#4800b2",
+            "on-secondary-fixed-variant": "#3116d9",
+            "secondary-fixed": "#e2dfff",
+            "outline-variant": "#cbc3d9",
+            "outline": "#7a7488",
+            "primary-container": "#6200ee",
+            "on-tertiary-fixed": "#370e00",
+            "on-secondary-fixed": "#0f0069",
+            "on-surface-variant": "#494456",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#e8ddff",
+            "on-background": "#191c1f",
+            "surface-dim": "#d8dadf",
+            "background": "#f8f9fe",
+            "on-primary-container": "#d0beff",
+            "primary-fixed-dim": "#cfbdff",
+            "tertiary": "#6e2400",
+            "inverse-on-surface": "#eff0f5",
+            "inverse-primary": "#cfbdff",
+            "surface-container": "#edeef3",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-tint": "#6d23f9",
+            "on-tertiary-container": "#ffb79c",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb599",
+            "on-primary-fixed": "#22005d",
+            "secondary": "#4131e6",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Syne"
+            ],
+            "display": [
+              "Syne"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Space Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .grid-telemetry {
+      background-image: linear-gradient(to right, rgba(208, 190, 255, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(208, 190, 255, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- 1. Minimal Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-primary-container dark:bg-inverse-surface">
+<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-4">
+<a class="flex items-center gap-2.5 group active:scale-95 transition-all duration-150" href="#">
+<!-- Isometric diamond location-pin emblem -->
+<span class="relative flex items-center justify-center w-8 h-8 rounded-lg bg-on-primary/10 border border-on-primary/20">
+<span class="material-symbols-outlined text-on-primary text-lg" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</span>
+<span class="font-headline text-xl font-bold lowercase text-on-primary dark:text-inverse-on-surface tracking-tight">civic.atlas</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body text-sm text-on-primary dark:text-inverse-primary font-bold border-b-2 border-on-primary dark:border-inverse-primary pb-1 hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#platform">Platform</a>
+<a class="font-body text-sm text-on-primary-container dark:text-surface-variant hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#capabilities">Capabilities</a>
+<a class="font-body text-sm text-on-primary-container dark:text-surface-variant hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#methodology">Methodology</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="font-label text-xs font-bold px-5 py-2.5 rounded-full bg-on-primary text-primary-container hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors duration-200 active:scale-95 transition-all duration-150" href="#staff-login">
+          Staff Login
+        </a>
+</div>
+</nav>
+</header>
+<main>
+<!-- 2. Full-Viewport Asymmetric Editorial Hero -->
+<section class="relative overflow-hidden bg-primary-container text-on-primary min-h-[calc(100vh-72px)] flex items-center grid-telemetry" id="platform"><svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" fill="none" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(208, 190, 255, 0.14)" stroke-width="1"><path d="M-80 620 C 240 540, 420 710, 760 580 C 1060 465, 1240 540, 1520 420"></path><path d="M-80 680 C 260 600, 460 760, 800 630 C 1100 515, 1260 590, 1520 470" stroke-dasharray="6 6"></path><path d="M-40 240 C 310 190, 520 320, 880 210 C 1160 125, 1320 190, 1500 110"></path><path d="M120 0 V 900 M 480 0 V 900 M 840 0 V 900 M 1200 0 V 900" stroke-opacity="0.35"></path><path d="M0 180 H 1440 M 0 450 H 1440 M 0 720 H 1440" stroke-opacity="0.35"></path></g><g stroke="rgba(255, 255, 255, 0.22)" stroke-width="1"><path d="M114 180 H 126 M 120 174 V 186"></path><path d="M474 450 H 486 M 480 444 V 456"></path><path d="M834 180 H 846 M 840 174 V 186"></path><path d="M1194 720 H 1206 M 1200 714 V 726"></path></g></svg>
+<div class="w-full max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left & Center-Left Editorial Anchor -->
+<div class="lg:col-span-7 flex flex-col items-start z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-on-primary/10 border border-on-primary/20 mb-8">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-label text-xs tracking-wider text-on-primary-container">MUNICIPAL GIS &amp; TAX AUDIT INTELLIGENCE</span>
+</div>
+<h1 class="font-display font-extrabold tracking-tight leading-[0.88] text-5xl sm:text-7xl mb-8">
+<span class="block text-on-primary">SMARTER</span>
+<span class="block text-on-primary-fixed">CITIES.</span>
+<span class="block text-on-primary mt-2">CLEARER</span>
+<span class="block text-on-primary-fixed">DECISIONS.</span>
+</h1>
+<p class="font-body text-lg sm:text-xl text-on-primary-container max-w-xl leading-relaxed mb-10">
+            Unify cadastral parcel geometry, automated discrepancy auditing, and ward-level revenue telemetry into one precision spatial workspace for municipal assessors.
+          </p>
+<div class="flex flex-wrap items-center gap-6">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-on-primary text-primary-container font-headline font-bold text-base hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-200 active:scale-95" href="#preview">
+<span>Explore Platform</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="font-label text-sm text-on-primary-container hover:text-on-primary underline underline-offset-4 transition-colors duration-200" href="#staff-login">
+              Staff Login
+            </a>
+</div>
+</div>
+<!-- Right & Lower-Right Sculptural 3D Isometric City Illustration -->
+<div class="lg:col-span-5 relative flex flex-col items-end"><div class="relative w-full aspect-[4/5] flex items-center justify-center"><img class="w-full h-full object-cover" data-alt="Sculptural 3D isometric city illustration floating on an Electric Violet background, featuring crisp white and deep violet ink municipal building volumes, translucent floating cadastral map planes with fine coordinate gridlines, and glowing solar orange 3D location pins marking audited urban parcels. Clean editorial architectural rendering with sharp geometric shadows, high-contrast futuristic civic technology aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAbcgyNMTInJij03eCrYakma6yhhwfAzQDUvNUz-VEZdXVDIEjJ7bBIpTuz5tYr3Qxz6uwEBZe2JyfkEJa4ZqNfI2R40oXAOgyXH1htstYu0aWKjwRb2a360KxCpzap3QaLEvHJydXV7Jxr32rwva1_Mzejlcp0n2ZyLf-WtkfrYELKrGf4ldRmOguXwEuy-RQhJmgkJpBidjhMtd2NzhHFvD5fCZNCv8Df58Ea3dbRlRLvNXiREofUSai12xscQ" style="mix-blend-mode: lighten;"/><div class="absolute top-4 left-4 px-3 py-2 rounded-lg bg-on-primary/10 backdrop-blur-md border border-on-primary/20"><span class="font-label text-[11px] text-on-primary-container block">SPATIAL AUDIT MODEL</span><span class="font-label text-xs font-bold text-on-primary">CONCEPTUAL ISOMETRIC TOPOLOGY</span></div><div class="absolute bottom-4 right-4 px-3 py-2 rounded-lg bg-tertiary-container/90 backdrop-blur-md border border-tertiary-fixed-dim/30"><span class="font-label text-[11px] text-on-tertiary-container block">SYNTHETIC PARCEL PREVIEW</span><span class="font-label text-xs font-bold text-on-tertiary">SPATIAL AUDIT MODEL</span></div></div><p class="mt-3 font-label text-xs text-on-primary-container/80 tracking-wide">FIG 01. CONCEPTUAL ISOMETRIC TOPOLOGY</p></div>
+</div>
+</section>
+<!-- 3. Asymmetric Editorial Capability Index -->
+<section class="py-24 lg:py-32 bg-surface" id="capabilities">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<!-- Left Column: Rotated Tag + Tilted Framed Interactive Map Preview -->
+<div class="lg:col-span-5 relative pt-8">
+<div class="inline-block -rotate-3 px-4 py-1.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label text-xs font-bold tracking-widest mb-8 border border-outline-variant">
+              SPATIAL AUDIT ENGINE
+            </div>
+<div class="relative -rotate-2 hover:rotate-0 transition-transform duration-500 rounded-xl bg-surface-container-lowest p-3 border border-outline-variant shadow-sm">
+<div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Desaturated frost-grey municipal GIS cadastral map of Chicago showing crisp parcel boundaries, soft lavender selection halos around commercial blocks, and semantic audit pins in emerald, amber, and crimson rose. Clean flat architectural cartography with Space Mono coordinate gridlines, minimalist light-mode civic dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrRtbmw226yXUu8Na9ouT0hSBAx1waOsNNCcirCmJ324SVfLe8JblP7OJyStVSbrHp-EhytuMdWCBlOpx7IGCFXj3Px5XcmfwVk8SOAq7KXkDyEdUeiH0Fezhf2g7BCkS3MZFZJjpCUgqKwCLsjMnQflY4CbHGjBZoCeyEECA39Hj9_DgGozBR8QX9irBdlFmqL95G7oahiDfsL_2P5fVJ9GJ215DXqFvwhSUhN5xfMZEdDhV2pIInhKpJlrT8pQ"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-lowest/95 border border-outline-variant"><span class="font-label text-xs text-on-surface font-bold">SYNTHETIC PARCEL PREVIEW</span><span class="font-label text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">SPATIAL AUDIT MODEL</span></div>
+</div>
+</div>
+</div>
+<!-- Right Column: Numbered Hairline-Divided Capability List -->
+<div class="lg:col-span-7">
+<h2 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface tracking-tight mb-10">
+              Precision spatial intelligence for every municipal parcel.
+            </h2>
+<div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+<!-- Capability 01 -->
+<div class="py-7 group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
+<span class="font-label text-sm font-bold text-primary shrink-0 pt-1">01 /</span>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">Cadastral Parcel Mapping</h3>
+<p class="font-body text-on-surface-variant mt-2 leading-relaxed">
+                    High-resolution vector parcel boundaries synchronized with deed registries, zoning overlays, and historical footprint changes.
+                  </p>
+</div>
+</div>
+<!-- Capability 02 -->
+<div class="py-7 group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
+<span class="font-label text-sm font-bold text-primary shrink-0 pt-1">02 /</span>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">Tax Discrepancy Detection</h3>
+<p class="font-body text-on-surface-variant mt-2 leading-relaxed">
+                    Automated variance flagging compares assessed square footage against aerial LiDAR and building permit records to surface unrecorded expansions.
+                  </p>
+</div>
+</div>
+<!-- Capability 03 -->
+<div class="py-7 group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
+<span class="font-label text-sm font-bold text-primary shrink-0 pt-1">03 /</span>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">Ward-Level Revenue Analytics</h3>
+<p class="font-body text-on-surface-variant mt-2 leading-relaxed">
+                    Real-time aggregation of collection efficiency, exemption leakage, and projected yield across every municipal district.
+                  </p>
+</div>
+</div>
+<!-- Capability 04 -->
+<div class="py-7 group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
+<span class="font-label text-sm font-bold text-primary shrink-0 pt-1">04 /</span>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">Verified Audit Workflow</h3>
+<p class="font-body text-on-surface-variant mt-2 leading-relaxed">
+                    End-to-end field inspection routing, photographic evidence logging, and immutable assessor sign-off trails.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Interactive Feature Preview Strip -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant" id="methodology">
+<div class="max-w-7xl mx-auto px-6" id="preview">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<span class="font-label text-xs font-bold text-primary tracking-widest uppercase block mb-2">OPERATIONAL WORKSPACE</span>
+<h2 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface tracking-tight">
+              Built for municipal assessors.
+            </h2>
+</div>
+<!-- Tabbed Preview Switcher -->
+<div aria-label="Workspace Preview Tabs" class="inline-flex p-1.5 rounded-full bg-surface-container-high border border-outline-variant" role="tablist">
+<button aria-selected="true" class="tab-btn px-5 py-2 rounded-full font-label text-xs font-bold bg-primary-container text-on-primary transition-all duration-200" data-tab="gis" role="tab" type="button">
+              GIS Workspace
+            </button>
+<button aria-selected="false" class="tab-btn px-5 py-2 rounded-full font-label text-xs font-bold text-on-surface-variant hover:text-on-surface transition-all duration-200" data-tab="analytics" role="tab" type="button">
+              Audit Analytics
+            </button>
+<button aria-selected="false" class="tab-btn px-5 py-2 rounded-full font-label text-xs font-bold text-on-surface-variant hover:text-on-surface transition-all duration-200" data-tab="matrix" role="tab" type="button">
+              Parcel Matrix
+            </button>
+</div>
+</div>
+<!-- Annotated Product Viewport Preview -->
+<div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 sm:p-6">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="ml-3 font-label text-xs text-on-surface-variant" id="viewport-title">civic.atlas // gis-workspace.v4</span>
+</div>
+<span class="font-label text-[11px] px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold" id="viewport-badge">LIVE TELEMETRY</span>
+</div>
+<!-- Tab Panel: GIS Workspace -->
+<div class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" id="panel-gis">
+<div class="lg:col-span-8 aspect-[16/9] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Clean modern light-mode GIS workspace interface showing a desaturated frost-grey urban parcel map, a collapsible hyper-indigo left navigation rail, and crisp white floating HUD panels with Space Mono telemetry readouts and lavender parcel selection highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5vnsdz2bowF7_zCqQfwOY07QxsjrToBgDhmPrBk2q8gtZyvKG2BUQuVGTHJ17eFCKivzRFQbqBAQ3YVlaSK1F-31BOjwv8ehjOc8K54HM0JX6GpAwc41nJf8liJ3xnEB7_J8t6qtMm7zTZrm8wpohmzJdL3HmZjpSOK2v1Hp7dkG6cYIm-MtueFvT0KWlNlIdC_cewgTmsL6axCm_6QjwdxTDTxZ7AUZ6As9plNTik0u8ZbI9ns0HvAwP5zhowA"/>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">SPATIAL OVERLAYS</span>
+<p class="font-body text-sm text-on-surface-variant">Toggle zoning, LiDAR elevation, and historical tax roll layers with zero latency.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">DISCREPANCY HALOS</span>
+<p class="font-body text-sm text-on-surface-variant">Soft lavender selection halos isolate commercial and residential anomalies instantly.</p>
+</div>
+</div>
+</div>
+<!-- Tab Panel: Audit Analytics -->
+<div class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" id="panel-analytics">
+<div class="lg:col-span-8 aspect-[16/9] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Clean light-mode municipal tax audit analytics dashboard with crisp white cards, Space Mono numerical KPIs, ward-level revenue bar charts in electric violet and hyper indigo, and semantic status badges for verified and flagged assessments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu_atLlgaBFYdZdPwqwrrXp2X-d52MMWwh-hayofZpFy5vvKLafuU6GZ-xrG9uKlpdBjrrwMol7uNYtK1Bq8bp631XKy59ouNlNYkhBZyjcu-Oe6txUxQ2lLTwVeJAyz0ae9Nc-GU7CAaBT51WDkhORu0rCMRwlhXiQsXzyNpua_pEE5izy8yQwsg2GacKXiuXAo4tiZVlvZMwTKeDVEsRM9WC-TLwUYea8Uo9xy1CXH-Y2P2-U8_7yhYujAxzhQ"/>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">REVENUE RECOVERY</span>
+<p class="font-body text-sm text-on-surface-variant">Quantify unassessed square footage and prioritize high-yield ward audits.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">WARD BENCHMARKS</span>
+<p class="font-body text-sm text-on-surface-variant">Compare assessment accuracy and appeal resolution velocity across districts.</p>
+</div>
+</div>
+</div>
+<!-- Tab Panel: Parcel Matrix -->
+<div class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" id="panel-matrix">
+<div class="lg:col-span-8 aspect-[16/9] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="High-density light-mode parcel matrix data table interface on a pure white surface with whisper-lavender hairline borders, Space Mono parcel IDs, assessed valuation columns, and color-coded audit status pills." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrbok0ZJqSeZ0cDtDufUKWwYP3DYFbU3ph3wSM_Xr75Pf3wdJF_5GT403CnNJqmCnPkBoWi9RUi_Om2sOz4F8NpZKp3qON6b6AJy38m8GBXKeWOkoWSFw6kUvXZQCUVlIoXATpY32gUWPq7Cf-O_dpeFtLjafqFlSZ2OtSLJ3g_bBPDafFew6MBy73Ws0jxcOtldSm41ZhKISzN5fpCQdhNLkYMxt1mcFvHDvQIT0HUuJjN5TsB2NVXPHHR7PMcQ"/>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">BULK VERIFICATION</span>
+<p class="font-body text-sm text-on-surface-variant">Filter thousands of municipal parcels by variance threshold, zone, or audit status.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label text-xs text-primary font-bold block mb-1">EXPORTABLE ROLLS</span>
+<p class="font-body text-sm text-on-surface-variant">Generate certified assessment reports ready for municipal clerk submission.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bold Closing CTA -->
+<div class="mt-16 text-center">
+<a class="inline-flex items-center gap-3 px-10 py-4 rounded-full bg-primary-container text-on-primary font-headline font-bold text-base hover:bg-primary transition-all duration-200 active:scale-95" href="#platform">
+<span>Explore Platform</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Minimal Dark Architectural Footer Bar -->
+<footer class="w-full bg-inverse-surface dark:bg-on-surface text-inverse-on-surface dark:text-surface">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+<span class="font-headline text-lg font-bold lowercase text-inverse-on-surface dark:text-surface">civic.atlas</span>
+<span class="font-label text-xs text-surface-variant dark:text-outline-variant">© 2025 CIVIC ATLAS. Municipal Property Tax GIS Assessment &amp; Audit Intelligence.</span>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-6">
+<a class="font-body text-xs text-surface-variant dark:text-outline-variant hover:text-inverse-on-surface dark:hover:text-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#platform">Platform</a>
+<a class="font-body text-xs text-surface-variant dark:text-outline-variant hover:text-inverse-on-surface dark:hover:text-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#capabilities">Capabilities</a>
+<a class="font-body text-xs text-surface-variant dark:text-outline-variant hover:text-inverse-on-surface dark:hover:text-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#methodology">Methodology</a>
+<a class="font-body text-xs text-surface-variant dark:text-outline-variant hover:text-inverse-on-surface dark:hover:text-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#privacy">Privacy Policy</a>
+<a class="font-body text-xs text-surface-variant dark:text-outline-variant hover:text-inverse-on-surface dark:hover:text-surface transition-colors duration-200 active:scale-95 transition-all duration-150" href="#terms">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const viewportTitle = document.getElementById('viewport-title');
+
+      const titles = {
+        gis: 'civic.atlas // gis-workspace.v4',
+        analytics: 'civic.atlas // audit-analytics.v4',
+        matrix: 'civic.atlas // parcel-matrix.v4'
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+
+          tabButtons.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-primary-container', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-primary-container', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+
+          tabPanels.forEach((panel) => {
+            if (panel.id === `panel-${target}`) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+
+          if (viewportTitle && titles[target]) {
+            viewportTitle.textContent = titles[target];
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>

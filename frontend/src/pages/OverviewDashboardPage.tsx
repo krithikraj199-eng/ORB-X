@@ -1,43 +1,63 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import {
   AlertTriangle,
   ArrowRight,
   Building2,
+  Database,
+  Flag,
   IndianRupee,
   MapPin,
+  Maximize2,
   RefreshCw,
+  Search,
   ShieldAlert,
   TrendingUp,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   Legend,
-  Pie,
-  PieChart,
   ResponsiveContainer,
+  Scatter,
+  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
+  ZAxis,
 } from 'recharts'
 
-import { AUDIT_STATUS_COLORS } from '@/components/common/AuditStatusBadge'
+import {
+  AuditPriorityBadge,
+  AuditStatusBadge,
+} from '@/components/common/AuditStatusBadge'
+import { AUDIT_STATUS_COLORS } from '@/lib/statusColors'
 import { AppShell } from '@/components/layout/AppShell'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { usePreferences } from '@/hooks/usePreferences'
 import {
   formatInr,
   formatInrCompact,
   formatNumber,
+  formatPct,
   formatSignedInr,
 } from '@/lib/formatters'
-import { fetchDashboardSummary } from '@/services/api'
-import type { AuditStatus, DashboardSummaryResponse } from '@/types/property'
+import {
+  fetchAuditResults,
+  fetchDashboardSummary,
+  fetchGisProperties,
+} from '@/services/api'
+import type {
+  AuditStatus,
+  DashboardSummaryResponse,
+  GisPropertiesResponse,
+  PropertySummary,
+} from '@/types/property'
 
 const ORDERED_STATUSES: AuditStatus[] = [
   'Matched',
@@ -47,45 +67,100 @@ const ORDERED_STATUSES: AuditStatus[] = [
 ]
 
 export function OverviewDashboardPage() {
+  const navigate = useNavigate()
+  const { preferences } = usePreferences()
   const [summary, setSummary] = useState<DashboardSummaryResponse | null>(null)
+  const [gisPreview, setGisPreview] = useState<GisPropertiesResponse | null>(null)
+  const [recentFindings, setRecentFindings] = useState<PropertySummary[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [chartMode, setChartMode] = useState<'tax' | 'audit'>('tax')
+  const [quickQuery, setQuickQuery] = useState('')
 
-  const loadSummary = useCallback(async () => {
+  const loadAll = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
-      const data = await fetchDashboardSummary()
-      setSummary(data)
+      const [dashRes, gisRes, auditRes] = await Promise.all([
+        fetchDashboardSummary(),
+        fetchGisProperties({}),
+        fetchAuditResults({
+          audit_status: 'Under-assessed',
+          sort_by: 'tax_difference',
+          sort_dir: 'desc',
+          page: 1,
+          page_size: 4,
+        }),
+      ])
+      setSummary(dashRes)
+      setGisPreview(gisRes)
+      setRecentFindings(auditRes.items)
     } catch {
-      setError('Unable to load dashboard analytics from FastAPI (/api/dashboard/summary).')
+      setError('Unable to load live dashboard telemetry from FastAPI (/api/dashboard/summary).')
     } finally {
       setLoading(false)
     }
   }, [])
 
   useEffect(() => {
-    void loadSummary()
-  }, [loadSummary])
+    let active = true
+    void Promise.resolve().then(() => {
+      if (active) void loadAll()
+    })
+    return () => {
+      active = false
+    }
+  }, [loadAll])
 
-  const statusChartData = summary
+  const handleQuickJump = (e: FormEvent) => {
+    e.preventDefault()
+    const trimmed = quickQuery.trim()
+    if (!trimmed) return
+    navigate(`/app/properties?search=${encodeURIComponent(trimmed)}`)
+  }
+
+  const animateCharts = !preferences.reduceMotion
+
+  const gisScatterSeries = gisPreview
     ? ORDERED_STATUSES.map((status) => ({
-        name: status,
-        value: summary.status_counts[status] ?? 0,
+        status,
         color: AUDIT_STATUS_COLORS[status],
+        points: gisPreview.items
+          .filter((item) => item.audit_status === status)
+          .map((item) => ({
+            lon: item.longitude,
+            lat: item.latitude,
+            property_id: item.property_id,
+            ward_no: item.ward_no,
+          })),
       }))
     : []
 
   return (
     <AppShell
-      title="Executive Overview Dashboard"
-      subtitle="Live municipal property roll metrics computed directly by Member 2's Python tax assessment and discrepancy engine."
+      title="Overview Dashboard"
+      subtitle="Live Member 2 property tax analytics, spatial telemetry preview & discrepancy audit intelligence (Assessment Year 2026)."
       headerActions={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <form onSubmit={handleQuickJump} className="relative hidden sm:block">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-mist"
+              aria-hidden="true"
+            />
+            <Input
+              id="overview-quick-jump"
+              name="quickJump"
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              placeholder="Jump to Property ID or Ward..."
+              aria-label="Jump to property record"
+              className="h-9 w-56 border-whisper-lavender bg-frost-grey/70 pl-8 text-xs"
+            />
+          </form>
           <Button
             asChild
             size="sm"
-            className="h-9 bg-hyper-indigo font-semibold text-pure-white hover:bg-electric-violet"
+            className="h-9 bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
           >
             <Link to="/app/gis">
               <MapPin className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -95,7 +170,7 @@ export function OverviewDashboardPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => void loadSummary()}
+            onClick={() => void loadAll()}
             className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -113,281 +188,564 @@ export function OverviewDashboardPage() {
       )}
 
       {loading && (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <Skeleton key={idx} className="h-32 w-full rounded-2xl" />
-          ))}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <Skeleton key={idx} className="h-28 w-full rounded-2xl" />
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <Skeleton className="h-[360px] rounded-2xl xl:col-span-8" />
+            <Skeleton className="h-[360px] rounded-2xl xl:col-span-4" />
+          </div>
         </div>
       )}
 
       {!loading && summary && (
         <div className="space-y-6">
-          {/* Demonstration & Coverage Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hyper-indigo/20 bg-soft-lavender/35 px-4 py-3 text-xs text-deep-violet-ink">
+          {/* Transparent Coverage Notice */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-hyper-indigo/20 bg-soft-lavender/35 px-4 py-2.5 text-xs text-deep-violet-ink">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-hyper-indigo" />
               <span>{summary.demonstration_notice}</span>
             </div>
             <span className="font-mono font-bold text-hyper-indigo">
-              {summary.gis_valid_count} GIS-mappable · {summary.gis_invalid_count} missing GIS coords
+              Tolerance ±{summary.latest_run?.tolerance_percentage ?? 5}% ·{' '}
+              {summary.gis_valid_count} GIS-valid / {summary.total_properties} total
             </span>
           </div>
 
-          {/* Primary KPI Strip */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {/* 5-Card Executive KPI Strip (100% Dynamic) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <Card className="border-whisper-lavender bg-pure-white shadow-xs">
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-violet">
-                  <span>TOTAL PROPERTIES</span>
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                  <span>Total Properties</span>
                   <Building2 className="h-4 w-4 text-hyper-indigo" />
                 </div>
                 <div className="mt-2 font-brand text-3xl font-bold tabular-nums text-deep-violet-ink">
                   {formatNumber(summary.total_properties)}
                 </div>
-                <div className="mt-2 flex items-center justify-between text-xs text-slate-violet">
-                  <span>{summary.total_wards} wards covered</span>
-                  <span className="font-mono font-semibold text-hyper-indigo">
+                <div className="mt-2 flex items-center justify-between text-xs">
+                  <span className="rounded-md bg-soft-lavender/60 px-2 py-0.5 font-mono text-[11px] font-bold text-hyper-indigo">
+                    {summary.total_wards} wards
+                  </span>
+                  <Link to="/app/properties" className="text-[11px] font-semibold text-slate-violet hover:text-electric-violet">
+                    View roll →
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                  <span>Recorded Tax Roll</span>
+                  <IndianRupee className="h-4 w-4 text-slate-violet" />
+                </div>
+                <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-deep-violet-ink">
+                  {formatInr(summary.recorded_tax_sum, 0)}
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-violet">
+                  <span className="rounded-md bg-frost-grey px-2 py-0.5 font-mono font-semibold text-deep-violet-ink">
                     {summary.assessable_count} assessable
+                  </span>
+                  <span>{summary.missing_data_count} missing roll</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                  <span>Estimated Tax</span>
+                  <TrendingUp className="h-4 w-4 text-electric-violet" />
+                </div>
+                <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-electric-violet">
+                  {formatInr(summary.estimated_tax_sum, 0)}
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-violet">
+                  <span className="rounded-md bg-soft-lavender/50 px-2 py-0.5 font-mono font-bold text-deep-violet-ink">
+                    {summary.latest_run?.engine_version ?? 'member2_live'}
+                  </span>
+                  <span>
+                    Net {formatSignedInr(summary.net_tax_difference)}
                   </span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-whisper-lavender bg-pure-white shadow-xs">
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-violet">
-                  <span>DISCREPANCY FLAGS</span>
-                  <AlertTriangle className="h-4 w-4 text-[#E11D48]" />
-                </div>
-                <div className="mt-2 font-brand text-3xl font-bold tabular-nums text-[#E11D48]">
-                  {formatNumber(summary.discrepancy_flag_count)}
-                </div>
-                <div className="mt-2 flex items-center justify-between text-xs text-slate-violet">
-                  <span>{summary.under_assessed_count} under-assessed</span>
-                  <span>{summary.over_assessed_count} over-assessed</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-whisper-lavender bg-pure-white shadow-xs">
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-violet">
-                  <span>RECORDED VS ESTIMATED TAX</span>
-                  <IndianRupee className="h-4 w-4 text-hyper-indigo" />
-                </div>
-                <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-deep-violet-ink">
-                  {formatInr(summary.estimated_tax_sum, 0)}
-                </div>
-                <div className="mt-2 space-y-0.5 text-xs text-slate-violet">
-                  <div>
-                    Recorded (roll):{' '}
-                    <span className="font-mono font-semibold text-deep-violet-ink">
-                      {formatInr(summary.recorded_tax_sum, 0)}
-                    </span>
-                  </div>
-                  <div className="text-[11px]">
-                    Net gap ({summary.assessable_count} assessable):{' '}
-                    <span className="font-mono font-bold text-hyper-indigo">
-                      {formatSignedInr(summary.net_tax_difference)}
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
             <Card className="border-[#E11D48]/25 bg-gradient-to-br from-pure-white to-[#FFE4E6]/35 shadow-xs">
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#9F1239]">
-                  <span>POTENTIAL ADDITIONAL TAX</span>
-                  <TrendingUp className="h-4 w-4 text-[#E11D48]" />
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#9F1239]">
+                  <span>Potential Additional Tax</span>
+                  <AlertTriangle className="h-4 w-4 text-[#E11D48]" />
                 </div>
                 <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#BE123C]">
                   {formatInr(summary.potential_additional_tax, 2)}
                 </div>
-                <div className="mt-2 flex items-center justify-between text-xs text-slate-violet">
-                  <span>From {summary.under_assessed_count} under-assessed</span>
+                <div className="mt-2 flex items-center justify-between text-[11px]">
+                  <span className="rounded-md bg-[#FFE4E6] px-2 py-0.5 font-mono font-bold text-[#9F1239]">
+                    {summary.under_assessed_count} under-assessed
+                  </span>
                   <Link
-                    to="/app/audit"
-                    className="inline-flex items-center gap-1 font-semibold text-hyper-indigo hover:underline"
+                    to="/app/audit?audit_status=Under-assessed"
+                    className="font-semibold text-electric-violet hover:underline"
                   >
-                    Audit <ArrowRight className="h-3 w-3" />
+                    Inspect →
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                  <span>Flagged &amp; Data Quality</span>
+                  <Flag className="h-4 w-4 text-[#D97706]" />
+                </div>
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="font-brand text-3xl font-bold tabular-nums text-deep-violet-ink">
+                    {summary.discrepancy_flag_count}
+                  </span>
+                  <span className="font-mono text-xs text-slate-violet">
+                    + {summary.missing_data_count} missing
+                  </span>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-violet">
+                  <span>{summary.priority_counts.High ?? 0} High priority</span>
+                  <Link
+                    to="/app/audit?audit_status=Missing+data"
+                    className="font-semibold text-hyper-indigo hover:underline"
+                  >
+                    Data gaps →
                   </Link>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Analytics Row: Ward Comparison Bar Chart + Audit Distribution */}
+          {/* Main Analytical Row: Ward Bar Chart + Spatial Preview */}
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
             <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-8">
-              <CardHeader className="pb-2">
-                <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
-                  Ward-Wise Recorded vs Estimated Tax (Wards 1–{summary.total_wards})
-                </CardTitle>
-                <p className="text-xs text-slate-violet">
-                  Financial comparison aggregated directly from Member 2 calculations · Missing data rows ({summary.missing_data_count}) excluded from estimated tax totals.
-                </p>
+              <CardHeader className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                    Ward-Wise {chartMode === 'tax' ? 'Tax Comparison' : 'Discrepancy Breakdown'} (Wards 1–{summary.total_wards})
+                  </CardTitle>
+                  <p className="text-xs text-slate-violet">
+                    Click any ward bar to open filtered Parcel Records · {summary.missing_data_count} missing-data rows excluded from tax totals
+                  </p>
+                </div>
+
+                <div className="inline-flex rounded-xl border border-whisper-lavender bg-frost-grey p-1 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setChartMode('tax')}
+                    className={`rounded-lg px-3 py-1 font-semibold transition-colors ${
+                      chartMode === 'tax'
+                        ? 'bg-pure-white text-electric-violet shadow-xs'
+                        : 'text-slate-violet hover:text-deep-violet-ink'
+                    }`}
+                  >
+                    Tax Roll Comparison
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChartMode('audit')}
+                    className={`rounded-lg px-3 py-1 font-semibold transition-colors ${
+                      chartMode === 'audit'
+                        ? 'bg-pure-white text-electric-violet shadow-xs'
+                        : 'text-slate-violet hover:text-deep-violet-ink'
+                    }`}
+                  >
+                    Audit Counts
+                  </button>
+                </div>
               </CardHeader>
               <CardContent className="pt-2">
-                <div className="h-[320px] w-full min-w-0">
+                <div className="h-[310px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={summary.ward_breakdown}
-                      margin={{ top: 10, right: 16, left: 6, bottom: 4 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E4E2F0" vertical={false} />
-                      <XAxis
-                        dataKey="ward_no"
-                        tickFormatter={(val) => `W${val}`}
-                        tick={{ fontSize: 11, fill: '#4E4766' }}
-                      />
-                      <YAxis
-                        tickFormatter={(val) => formatInrCompact(Number(val))}
-                        tick={{ fontSize: 11, fill: '#4E4766' }}
-                        width={68}
-                      />
-                      <Tooltip
-                        formatter={(value: unknown, name: unknown) => [
-                          formatInr(Number(value), 2),
-                          String(name),
-                        ]}
-                        labelFormatter={(label) => `Ward ${label}`}
-                        contentStyle={{
-                          borderRadius: '12px',
-                          borderColor: '#E4E2F0',
-                          fontSize: '12px',
+                    {chartMode === 'tax' ? (
+                      <BarChart
+                        data={summary.ward_breakdown}
+                        margin={{ top: 8, right: 12, left: 6, bottom: 4 }}
+                        onClick={(state) => {
+                          const label = state?.activeLabel
+                          if (label) navigate(`/app/properties?ward=${label}`)
                         }}
-                      />
-                      <Legend wrapperStyle={{ fontSize: '12px' }} />
-                      <Bar
-                        dataKey="recorded_tax_sum"
-                        name="Recorded Tax"
-                        fill="#7E7896"
-                        radius={[4, 4, 0, 0]}
-                      />
-                      <Bar
-                        dataKey="estimated_tax_sum"
-                        name="Estimated Tax"
-                        fill="#5145F5"
-                        radius={[4, 4, 0, 0]}
-                      />
-                    </BarChart>
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E2F0" vertical={false} />
+                        <XAxis
+                          dataKey="ward_no"
+                          tickFormatter={(val) => `W${val}`}
+                          tick={{ fontSize: 11, fill: '#4E4766' }}
+                        />
+                        <YAxis
+                          tickFormatter={(val) => formatInrCompact(Number(val))}
+                          tick={{ fontSize: 11, fill: '#4E4766' }}
+                          width={64}
+                        />
+                        <Tooltip
+                          formatter={(value: unknown, name: unknown) => [
+                            formatInr(Number(value), 2),
+                            String(name),
+                          ]}
+                          labelFormatter={(label) => `Ward ${label} (click to inspect)`}
+                          contentStyle={{
+                            borderRadius: '12px',
+                            borderColor: '#E4E2F0',
+                            fontSize: '12px',
+                          }}
+                        />
+                        <Legend wrapperStyle={{ fontSize: '12px' }} />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          animationDuration={400}
+                          dataKey="recorded_tax_sum"
+                          name="Recorded Tax"
+                          fill="#A5B4FC"
+                          radius={[4, 4, 0, 0]}
+                          className="cursor-pointer"
+                        />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          animationDuration={400}
+                          dataKey="estimated_tax_sum"
+                          name="Estimated Tax"
+                          fill="#6200EE"
+                          radius={[4, 4, 0, 0]}
+                          className="cursor-pointer"
+                        />
+                      </BarChart>
+                    ) : (
+                      <BarChart
+                        data={summary.ward_breakdown}
+                        margin={{ top: 8, right: 12, left: 6, bottom: 4 }}
+                        onClick={(state) => {
+                          const label = state?.activeLabel
+                          if (label) navigate(`/app/properties?ward=${label}`)
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E2F0" vertical={false} />
+                        <XAxis
+                          dataKey="ward_no"
+                          tickFormatter={(val) => `W${val}`}
+                          tick={{ fontSize: 11, fill: '#4E4766' }}
+                        />
+                        <YAxis tick={{ fontSize: 11, fill: '#4E4766' }} width={42} />
+                        <Tooltip
+                          labelFormatter={(label) => `Ward ${label} (click to inspect)`}
+                          contentStyle={{
+                            borderRadius: '12px',
+                            borderColor: '#E4E2F0',
+                            fontSize: '12px',
+                          }}
+                        />
+                        <Legend wrapperStyle={{ fontSize: '12px' }} />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          dataKey="matched"
+                          stackId="a"
+                          name="Matched"
+                          fill="#0D9488"
+                        />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          dataKey="under_assessed"
+                          stackId="a"
+                          name="Under-assessed"
+                          fill="#E11D48"
+                        />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          dataKey="over_assessed"
+                          stackId="a"
+                          name="Over-assessed"
+                          fill="#D97706"
+                        />
+                        <Bar
+                          isAnimationActive={animateCharts}
+                          dataKey="missing_data"
+                          stackId="a"
+                          name="Missing data"
+                          fill="#475569"
+                          radius={[4, 4, 0, 0]}
+                        />
+                      </BarChart>
+                    )}
                   </ResponsiveContainer>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-4">
-              <CardHeader className="pb-2">
-                <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
-                  Audit Status Distribution
-                </CardTitle>
-                <p className="text-xs text-slate-violet">
-                  ±{summary.latest_run?.tolerance_percentage ?? 5}% tolerance classification
-                </p>
+            {/* Genuine Live Spatial Distribution Preview Card */}
+            <Card className="flex flex-col justify-between border-whisper-lavender bg-pure-white shadow-xs xl:col-span-4">
+              <CardHeader className="flex flex-row items-start justify-between gap-2 pb-1">
+                <div>
+                  <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                    GIS Map Preview
+                  </CardTitle>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-violet">
+                    VALID WGS84 PARCEL COORDINATES
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-soft-lavender/70 px-2.5 py-0.5 font-mono text-[10px] font-bold text-electric-violet">
+                  LIVE · {gisPreview?.total_valid_markers ?? summary.gis_valid_count}
+                </span>
               </CardHeader>
-              <CardContent>
-                <div className="h-[210px] w-full min-w-0">
+              <CardContent className="flex flex-1 flex-col justify-between pt-2">
+                <div className="relative h-[225px] w-full overflow-hidden rounded-2xl border border-whisper-lavender bg-frost-grey/70 p-2">
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusChartData}
-                        dataKey="value"
-                        nameKey="name"
-                        innerRadius={52}
-                        outerRadius={82}
-                        paddingAngle={3}
-                      >
-                        {statusChartData.map((entry) => (
-                          <Cell key={entry.name} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        formatter={(value: unknown, name: unknown) => [
-                          `${value} properties`,
-                          String(name),
-                        ]}
+                    <ScatterChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
+                      <XAxis
+                        type="number"
+                        dataKey="lon"
+                        domain={['dataMin', 'dataMax']}
+                        hide
                       />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-                  {statusChartData.map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-center justify-between rounded-lg border border-whisper-lavender px-2.5 py-1.5"
-                    >
-                      <span className="flex items-center gap-1.5 font-medium text-deep-violet-ink">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full"
-                          style={{ backgroundColor: item.color }}
+                      <YAxis
+                        type="number"
+                        dataKey="lat"
+                        domain={['dataMin', 'dataMax']}
+                        hide
+                      />
+                      <ZAxis range={[18, 18]} />
+                      <Tooltip
+                        cursor={{ strokeDasharray: '3 3' }}
+                        formatter={(_v, _n, props) => {
+                          const pt = props?.payload as { property_id?: string; ward_no?: number } | undefined
+                          return [pt?.property_id ?? '', `Ward ${pt?.ward_no ?? '—'}`]
+                        }}
+                      />
+                      {gisScatterSeries.map((series) => (
+                        <Scatter
+                          key={series.status}
+                          name={series.status}
+                          data={series.points}
+                          fill={series.color}
+                          isAnimationActive={false}
                         />
-                        {item.name}
-                      </span>
-                      <span className="font-mono font-bold text-deep-violet-ink">
-                        {item.value}
-                      </span>
+                      ))}
+                    </ScatterChart>
+                  </ResponsiveContainer>
+
+                  {gisPreview?.bounds && (
+                    <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-whisper-lavender bg-pure-white/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-deep-violet-ink">
+                      {gisPreview.bounds.min_lat.toFixed(2)}–{gisPreview.bounds.max_lat.toFixed(2)}° N ·{' '}
+                      {gisPreview.bounds.min_lon.toFixed(2)}–{gisPreview.bounds.max_lon.toFixed(2)}° E
                     </div>
-                  ))}
+                  )}
                 </div>
+
+                <Button
+                  asChild
+                  variant="outline"
+                  className="mt-3 h-10 w-full border-hyper-indigo/25 bg-soft-lavender/35 font-semibold text-electric-violet hover:bg-soft-lavender/60"
+                >
+                  <Link to="/app/gis">
+                    <Maximize2 className="mr-2 h-3.5 w-3.5" />
+                    Expand to GIS Workspace
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </div>
 
-          {/* Property Type Revenue & Priority Table */}
-          <Card className="border-whisper-lavender bg-pure-white shadow-xs">
-            <CardHeader className="pb-2">
-              <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
-                Property Category Assessment Summary
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-whisper-lavender font-mono text-[11px] uppercase tracking-wider text-slate-violet">
-                    <th className="py-2.5 pr-4">Property Type</th>
-                    <th className="py-2.5 px-3 text-right">Total</th>
-                    <th className="py-2.5 px-3 text-right">Assessable</th>
-                    <th className="py-2.5 px-3 text-right">Under-assessed</th>
-                    <th className="py-2.5 px-3 text-right">Over-assessed</th>
-                    <th className="py-2.5 px-3 text-right">Missing Data</th>
-                    <th className="py-2.5 px-3 text-right">Recorded Tax</th>
-                    <th className="py-2.5 px-3 text-right">Estimated Tax</th>
-                    <th className="py-2.5 pl-3 text-right">Potential Add. Tax</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {summary.property_type_breakdown.map((row) => (
-                    <tr key={row.property_type} className="border-b border-whisper-lavender/60 last:border-0">
-                      <td className="py-3 pr-4 font-semibold text-deep-violet-ink">
-                        {row.property_type}
-                      </td>
-                      <td className="py-3 px-3 text-right font-mono font-bold">{row.total}</td>
-                      <td className="py-3 px-3 text-right font-mono">{row.assessable}</td>
-                      <td className="py-3 px-3 text-right font-mono font-semibold text-[#E11D48]">
-                        {row.under_assessed}
-                      </td>
-                      <td className="py-3 px-3 text-right font-mono font-semibold text-[#D97706]">
-                        {row.over_assessed}
-                      </td>
-                      <td className="py-3 px-3 text-right font-mono text-slate-violet">
-                        {row.missing_data}
-                      </td>
-                      <td className="py-3 px-3 text-right font-mono">
-                        {formatInr(row.recorded_tax_sum, 0)}
-                      </td>
-                      <td className="py-3 px-3 text-right font-mono font-semibold text-hyper-indigo">
-                        {formatInr(row.estimated_tax_sum, 0)}
-                      </td>
-                      <td className="py-3 pl-3 text-right font-mono font-bold text-[#BE123C]">
-                        {formatInr(row.potential_additional_tax, 2)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
+          {/* Bottom 3-Column Bento Row: Categories | Audit & Data Quality | Recent Findings */}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Property Category Distribution */}
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs lg:col-span-4">
+              <CardHeader className="pb-2">
+                <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                  Property Category Distribution
+                </CardTitle>
+                <p className="text-xs text-slate-violet">
+                  {summary.total_properties} registered parcels · click category to filter
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-3.5 pt-2">
+                {summary.property_type_breakdown.map((row) => {
+                  const pct = summary.total_properties
+                    ? (row.total / summary.total_properties) * 100
+                    : 0
+                  const barColor =
+                    row.property_type === 'Residential'
+                      ? '#6200EE'
+                      : row.property_type === 'Commercial'
+                        ? '#5145F5'
+                        : '#FF783E'
+                  return (
+                    <button
+                      key={row.property_type}
+                      type="button"
+                      onClick={() =>
+                        navigate(
+                          `/app/properties?property_type=${encodeURIComponent(row.property_type)}`
+                        )
+                      }
+                      className="block w-full rounded-xl p-1.5 text-left transition-colors hover:bg-frost-grey"
+                    >
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span className="font-semibold text-deep-violet-ink">
+                          {row.property_type}
+                        </span>
+                        <span className="font-mono font-bold text-deep-violet-ink">
+                          {row.total}{' '}
+                          <span className="font-normal text-slate-violet">
+                            ({pct.toFixed(1)}%)
+                          </span>
+                        </span>
+                      </div>
+                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-frost-grey">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${pct}%`, backgroundColor: barColor }}
+                        />
+                      </div>
+                    </button>
+                  )
+                })}
+              </CardContent>
+            </Card>
+
+            {/* Assessment & Data Quality Distribution */}
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs lg:col-span-4">
+              <CardHeader className="pb-2">
+                <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                  Assessment &amp; Data Quality
+                </CardTitle>
+                <p className="text-xs text-slate-violet">
+                  Click any classification to open Audit Centre
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-4 pt-2">
+                {/* Multi-segment Proportional Pill */}
+                <div className="flex h-3 w-full overflow-hidden rounded-full bg-frost-grey">
+                  {ORDERED_STATUSES.map((status) => {
+                    const val = summary.status_counts[status] ?? 0
+                    const width = summary.total_properties
+                      ? (val / summary.total_properties) * 100
+                      : 0
+                    return (
+                      <div
+                        key={status}
+                        title={`${status}: ${val}`}
+                        style={{
+                          width: `${width}%`,
+                          backgroundColor: AUDIT_STATUS_COLORS[status],
+                        }}
+                      />
+                    )
+                  })}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  {ORDERED_STATUSES.map((status) => {
+                    const val = summary.status_counts[status] ?? 0
+                    const pct = summary.total_properties
+                      ? (val / summary.total_properties) * 100
+                      : 0
+                    return (
+                      <button
+                        key={status}
+                        type="button"
+                        onClick={() =>
+                          navigate(`/app/audit?audit_status=${encodeURIComponent(status)}`)
+                        }
+                        className="rounded-xl border border-whisper-lavender bg-frost-grey/60 p-3 text-left transition-colors hover:border-hyper-indigo/40 hover:bg-soft-lavender/20"
+                      >
+                        <div className="flex items-center gap-1.5 font-medium text-deep-violet-ink">
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: AUDIT_STATUS_COLORS[status] }}
+                          />
+                          <span className="truncate">{status}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-baseline justify-between">
+                          <span className="font-mono text-lg font-bold text-deep-violet-ink">
+                            {val}
+                          </span>
+                          <span
+                            className="font-mono text-[11px] font-bold"
+                            style={{ color: AUDIT_STATUS_COLORS[status] }}
+                          >
+                            {pct.toFixed(1)}%
+                          </span>
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between rounded-xl border border-whisper-lavender px-3 py-2 text-xs text-slate-violet">
+                  <span className="flex items-center gap-1.5">
+                    <Database className="h-3.5 w-3.5 text-hyper-indigo" />
+                    GIS Coordinate Coverage
+                  </span>
+                  <span className="font-mono font-bold text-deep-violet-ink">
+                    {summary.gis_valid_count} / {summary.total_properties} valid
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent High-Priority Audit Findings */}
+            <Card className="border-whisper-lavender bg-pure-white shadow-xs lg:col-span-4">
+              <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <div>
+                  <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                    Top Audit Findings
+                  </CardTitle>
+                  <p className="text-xs text-slate-violet">
+                    Largest under-assessed tax gaps
+                  </p>
+                </div>
+                <Link
+                  to="/app/audit"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-electric-violet hover:underline"
+                >
+                  View all <ArrowRight className="h-3 w-3" />
+                </Link>
+              </CardHeader>
+              <CardContent className="divide-y divide-whisper-lavender pt-1">
+                {recentFindings.map((item) => (
+                  <button
+                    key={item.property_id}
+                    type="button"
+                    onClick={() =>
+                      navigate(`/app/gis?property=${encodeURIComponent(item.property_id)}`)
+                    }
+                    className="flex w-full items-start justify-between gap-2 py-2.5 text-left transition-colors hover:bg-frost-grey/70"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-deep-violet-ink">
+                          {item.property_id}
+                        </span>
+                        <span className="text-[11px] text-slate-violet">
+                          Ward {item.ward_no ?? '—'} · {item.property_type}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex items-center gap-1.5">
+                        <AuditStatusBadge status={item.audit_status} />
+                        <AuditPriorityBadge priority={item.audit_priority} />
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-right font-mono text-xs">
+                      <div className="font-bold text-[#BE123C]">
+                        {formatSignedInr(item.tax_difference)}
+                      </div>
+                      <div className="text-[10px] text-slate-violet">
+                        {formatPct(item.discrepancy_percentage, true)}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
         </div>
       )}
     </AppShell>

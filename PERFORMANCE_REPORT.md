@@ -39,8 +39,28 @@
 
 ---
 
-## 3. Measured Production Runtime Metrics (`vite preview` @ `1440 × 900`)
-Measured cleanly via headless Google Chrome Playwright PerformanceObserver against production `dist/` served on `http://127.0.0.1:4173/`:
+## 3. Phase 3 Production Build Breakdown (`v0.3.0-operational-intelligence`)
+Latest `npm run build` (`tsc -b && vite build`, **`1.33 s`**) after clean `oxlint` and `usePreferences` / `statusColors` module splitting:
+- **Vite Chunk Warnings (> 500 kB):** **`0` warnings**
+- **Main Entry JS (`index-BK1FTrVz.js`):** **`348.00 kB`** (`114.89 kB` gzip)
+- **Global CSS (`index-7PSYDyhb.css`):** **`84.04 kB`** (`14.68 kB` gzip)
+- **Lazy Operational Chunks:**
+  - `BarChart-C4cWcTDD.js` (Recharts shared chunk): **`434.25 kB`** (`122.93 kB` gzip)
+  - `GISWorkspacePage-Dv4ZVOIJ.js`: **`181.56 kB`** (`52.47 kB` gzip) + `GISWorkspacePage-vh-t_kPv.css`: **`15.09 kB`** (`6.36 kB` gzip)
+  - `AppShell-B3jL3qeS.js`: **`84.67 kB`** (`28.96 kB` gzip)
+  - `WelcomePage-DVEXNUbU.js`: **`82.46 kB`** (`27.87 kB` gzip) + `gsap-Dm7UF3sG.js`: **`69.97 kB`** (`27.44 kB` gzip)
+  - `OverviewDashboardPage-BvgLn-CD.js`: **`35.55 kB`** (`10.57 kB` gzip)
+  - `PropertyRecordsPage-HV10dATT.js`: **`17.65 kB`** (`4.43 kB` gzip)
+  - `TaxAssessmentStudioPage-RXqWzpc1.js`: **`15.83 kB`** (`3.95 kB` gzip)
+  - `AuditCentrePage-Dv1eMdaQ.js`: **`15.82 kB`** (`4.72 kB` gzip)
+  - `DataManagementPage-B0vzQJ_U.js`: **`13.46 kB`** (`4.12 kB` gzip)
+  - `StaffLoginPage-M5CiEOlO.js`: **`12.58 kB`** (`4.18 kB` gzip)
+  - `SettingsPage-C-8jYJuW.js`: **`8.47 kB`** (`2.37 kB` gzip)
+
+---
+
+## 4. Measured Production Runtime Metrics (`vite preview` @ `1440 × 900`)
+Measured cleanly via headless Google Chrome Playwright PerformanceObserver against Phase 2 production `dist/` served on `http://127.0.0.1:4173/`:
 - **Total JS Transferred on `/`:** **`204.78 kB`** (`rechartsLoadedOnWelcome: false`, `leafletLoadedOnWelcome: false`)
 - **Total CSS Transferred on `/`:** **`13.98 kB`**
 - **Total Image Bytes Transferred on Hero Load:** **`33.97 kB`**

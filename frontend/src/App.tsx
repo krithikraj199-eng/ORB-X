@@ -2,10 +2,12 @@ import { Suspense, lazy } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
+import { PreferencesProvider } from '@/hooks/PreferencesProvider'
+import { usePreferences } from '@/hooks/usePreferences'
+
 const WelcomePage = lazy(() =>
   import('@/pages/WelcomePage').then((m) => ({ default: m.WelcomePage }))
 )
-
 const StaffLoginPage = lazy(() =>
   import('@/pages/StaffLoginPage').then((m) => ({ default: m.StaffLoginPage }))
 )
@@ -58,27 +60,36 @@ function RouteLoadingFallback() {
   )
 }
 
+function AppRoutes() {
+  const { preferences } = usePreferences()
+  return (
+    <MotionConfig reducedMotion={preferences.reduceMotion ? 'always' : 'user'}>
+      <BrowserRouter>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            <Route path="/" element={<WelcomePage />} />
+            <Route path="/login" element={<StaffLoginPage />} />
+            <Route path="/app/overview" element={<OverviewDashboardPage />} />
+            <Route path="/app/gis" element={<GISWorkspacePage />} />
+            <Route path="/app/properties" element={<PropertyRecordsPage />} />
+            <Route path="/app/assessments" element={<TaxAssessmentStudioPage />} />
+            <Route path="/app/audit" element={<AuditCentrePage />} />
+            <Route path="/app/data" element={<DataManagementPage />} />
+            <Route path="/app/settings" element={<SettingsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </MotionConfig>
+  )
+}
+
 export function App() {
   return (
     <LazyMotion features={domAnimation}>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <Suspense fallback={<RouteLoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<WelcomePage />} />
-              <Route path="/login" element={<StaffLoginPage />} />
-              <Route path="/app/overview" element={<OverviewDashboardPage />} />
-              <Route path="/app/gis" element={<GISWorkspacePage />} />
-              <Route path="/app/properties" element={<PropertyRecordsPage />} />
-              <Route path="/app/assessments" element={<TaxAssessmentStudioPage />} />
-              <Route path="/app/audit" element={<AuditCentrePage />} />
-              <Route path="/app/data" element={<DataManagementPage />} />
-              <Route path="/app/settings" element={<SettingsPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </MotionConfig>
+      <PreferencesProvider>
+        <AppRoutes />
+      </PreferencesProvider>
     </LazyMotion>
   )
 }

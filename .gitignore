@@ -31,9 +31,10 @@ frontend/.vite/
 *.db-wal
 *.db-shm
 
-# Private / Uploaded Datasets
+# Private / Uploaded Datasets & Packages
 data/private/
 data/uploads/
+*.zip
 *.shp
 *.dbf
 *.shx

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
   ArrowUpDown,
+  Calculator,
   Download,
   MapPin,
   RefreshCw,
   Search,
   ShieldAlert,
 } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import {
   AuditPriorityBadge,
@@ -41,6 +43,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { usePreferences } from '@/hooks/usePreferences'
 import {
   formatDepreciationDecimalAsPct,
   formatInr,
@@ -52,16 +55,24 @@ import { buildAuditExportUrl, fetchProperties, fetchPropertyDetail } from '@/ser
 import type { PropertyDetail, PropertyListResponse, PropertySummary } from '@/types/property'
 
 const STATUSES = ['all', 'Matched', 'Under-assessed', 'Over-assessed', 'Missing data']
+const CATEGORY_PILLS = ['all', 'Residential', 'Commercial', 'Industrial']
 
 export function PropertyRecordsPage() {
+  const { preferences } = usePreferences()
+  const [searchParams] = useSearchParams()
+
   const [data, setData] = useState<PropertyListResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const [search, setSearch] = useState('')
-  const [ward, setWard] = useState('all')
-  const [propertyType, setPropertyType] = useState('all')
-  const [auditStatus, setAuditStatus] = useState('all')
+  const [search, setSearch] = useState(() => searchParams.get('search') ?? '')
+  const [ward, setWard] = useState(() => searchParams.get('ward') ?? 'all')
+  const [propertyType, setPropertyType] = useState(
+    () => searchParams.get('property_type') ?? 'all'
+  )
+  const [auditStatus, setAuditStatus] = useState(
+    () => searchParams.get('audit_status') ?? 'all'
+  )
   const [sortBy, setSortBy] = useState('property_id')
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
   const [page, setPage] = useState(1)
@@ -128,12 +139,14 @@ export function PropertyRecordsPage() {
     audit_status: auditStatus,
   })
 
+  const cellPad = preferences.compactDensity ? 'py-2' : 'py-3'
+
   return (
     <AppShell
-      title="Property Records Registry"
-      subtitle="Searchable 500-parcel property tax roll backed by Member 2's live Python assessment & audit engine (Assessment Year 2026)."
+      title="Property Records"
+      subtitle="Searchable 500-parcel tax roll backed by Member 2's live Python engine (Assessment Year 2026)."
       headerActions={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             asChild
             variant="outline"
@@ -144,6 +157,16 @@ export function PropertyRecordsPage() {
               <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               Export CSV
             </a>
+          </Button>
+          <Button
+            asChild
+            size="sm"
+            className="h-9 bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+          >
+            <Link to="/app/gis">
+              <MapPin className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              Open in GIS Workspace
+            </Link>
           </Button>
           <Button
             variant="outline"
@@ -157,91 +180,112 @@ export function PropertyRecordsPage() {
         </div>
       }
     >
-      {/* Filter & Search Bar */}
+      {/* Filter & Category Pill Bar */}
       <Card className="mb-5 border-whisper-lavender bg-pure-white shadow-xs">
-        <CardContent className="grid grid-cols-1 gap-3 p-4 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-mist"
-              aria-hidden="true"
-            />
-            <Input
-              id="properties-search-input"
-              name="properties-search"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
-                setPage(1)
-              }}
-              placeholder="Search Property ID (e.g. P0001), ward, construction type..."
-              aria-label="Search property records"
-              className="h-10 border-whisper-lavender bg-frost-grey/60 pl-9 text-sm"
-            />
+        <CardContent className="space-y-3 p-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+            <div className="relative md:col-span-6">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-mist"
+                aria-hidden="true"
+              />
+              <Input
+                id="properties-search-input"
+                name="properties-search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setPage(1)
+                }}
+                placeholder="Search Property ID (e.g. P0001), ward, construction type..."
+                aria-label="Search property records"
+                className="h-10 border-whisper-lavender bg-frost-grey/60 pl-9 text-sm"
+              />
+            </div>
+
+            <div className="md:col-span-3">
+              <Select
+                value={ward}
+                onValueChange={(value) => {
+                  setWard(value)
+                  setPage(1)
+                }}
+              >
+                <SelectTrigger aria-label="Filter by ward" className="h-10 w-full border-whisper-lavender bg-pure-white">
+                  <SelectValue placeholder="All Wards" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Wards ({data?.wards.length ?? 20})</SelectItem>
+                  {(data?.wards ?? []).map((w) => (
+                    <SelectItem key={w} value={String(w)}>
+                      Ward {w}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="md:col-span-3">
+              <Select
+                value={auditStatus}
+                onValueChange={(value) => {
+                  setAuditStatus(value)
+                  setPage(1)
+                }}
+              >
+                <SelectTrigger aria-label="Filter by audit status" className="h-10 w-full border-whisper-lavender bg-pure-white">
+                  <SelectValue placeholder="All Audit Statuses" />
+                </SelectTrigger>
+                <SelectContent>
+                  {STATUSES.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {s === 'all' ? 'All Audit Statuses' : s}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
-          <div className="md:col-span-2">
-            <Select
-              value={ward}
-              onValueChange={(value) => {
-                setWard(value)
-                setPage(1)
-              }}
-            >
-              <SelectTrigger aria-label="Filter by ward" className="h-10 w-full border-whisper-lavender bg-pure-white">
-                <SelectValue placeholder="All Wards" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Wards ({data?.wards.length ?? 20})</SelectItem>
-                {(data?.wards ?? []).map((w) => (
-                  <SelectItem key={w} value={String(w)}>
-                    Ward {w}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Property Category Filter">
+              {CATEGORY_PILLS.map((cat) => {
+                const active = propertyType === cat
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setPropertyType(cat)
+                      setPage(1)
+                    }}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'bg-electric-violet text-pure-white'
+                        : 'border border-whisper-lavender bg-frost-grey/70 text-slate-violet hover:text-deep-violet-ink'
+                    }`}
+                  >
+                    {cat === 'all' ? 'All Categories' : cat}
+                  </button>
+                )
+              })}
+            </div>
 
-          <div className="md:col-span-2">
-            <Select
-              value={propertyType}
-              onValueChange={(value) => {
-                setPropertyType(value)
-                setPage(1)
-              }}
-            >
-              <SelectTrigger aria-label="Filter by property type" className="h-10 w-full border-whisper-lavender bg-pure-white">
-                <SelectValue placeholder="All Types" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                {(data?.property_types ?? ['Residential', 'Commercial', 'Industrial']).map((type) => (
-                  <SelectItem key={type} value={type}>
-                    {type}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="md:col-span-3">
-            <Select
-              value={auditStatus}
-              onValueChange={(value) => {
-                setAuditStatus(value)
-                setPage(1)
-              }}
-            >
-              <SelectTrigger aria-label="Filter by audit status" className="h-10 w-full border-whisper-lavender bg-pure-white">
-                <SelectValue placeholder="All Audit Statuses" />
-              </SelectTrigger>
-              <SelectContent>
-                {STATUSES.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {s === 'all' ? 'All Audit Statuses' : s}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {(search || ward !== 'all' || propertyType !== 'all' || auditStatus !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('')
+                  setWard('all')
+                  setPropertyType('all')
+                  setAuditStatus('all')
+                  setPage(1)
+                }}
+                className="font-mono text-xs font-bold text-hyper-indigo hover:underline"
+              >
+                Reset Filters
+              </button>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -254,7 +298,7 @@ export function PropertyRecordsPage() {
         </Alert>
       )}
 
-      {/* Registry Table */}
+      {/* Registry Table with DESIGN_REVIEW Stacked Recorded / Est. Cell */}
       <Card className="overflow-hidden border-whisper-lavender bg-pure-white shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-whisper-lavender px-5 py-3.5">
           <div className="text-xs font-medium text-slate-violet">
@@ -269,7 +313,7 @@ export function PropertyRecordsPage() {
             properties · Assessment Year 2026
           </div>
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-hyper-indigo">
-            Click any row to inspect full calculation & audit details
+            Click any parcel to inspect Member 2 breakdown
           </span>
         </div>
 
@@ -296,7 +340,7 @@ export function PropertyRecordsPage() {
                   </button>
                 </TableHead>
                 <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
-                  Type / Structure
+                  Category / Structure
                 </TableHead>
                 <TableHead className="px-4 py-3 text-right font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
                   Built-Up (sqft)
@@ -304,19 +348,10 @@ export function PropertyRecordsPage() {
                 <TableHead className="px-4 py-3 text-right">
                   <button
                     type="button"
-                    onClick={() => handleSort('recorded_tax')}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
-                  >
-                    Recorded Tax <ArrowUpDown className="h-3 w-3" />
-                  </button>
-                </TableHead>
-                <TableHead className="px-4 py-3 text-right">
-                  <button
-                    type="button"
                     onClick={() => handleSort('estimated_tax')}
                     className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
                   >
-                    Estimated Tax <ArrowUpDown className="h-3 w-3" />
+                    Recorded / Est. <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </TableHead>
                 <TableHead className="px-4 py-3 text-right">
@@ -325,14 +360,11 @@ export function PropertyRecordsPage() {
                     onClick={() => handleSort('tax_difference')}
                     className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
                   >
-                    Difference <ArrowUpDown className="h-3 w-3" />
+                    Tax Gap <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </TableHead>
                 <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
-                  Audit Status
-                </TableHead>
-                <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
-                  Priority
+                  Status / Priority
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -340,7 +372,7 @@ export function PropertyRecordsPage() {
               {loading &&
                 Array.from({ length: 8 }).map((_, idx) => (
                   <TableRow key={idx}>
-                    {Array.from({ length: 9 }).map((__, cellIdx) => (
+                    {Array.from({ length: 7 }).map((__, cellIdx) => (
                       <TableCell key={cellIdx} className="px-4 py-3.5">
                         <Skeleton className="h-4 w-full rounded" />
                       </TableCell>
@@ -350,7 +382,7 @@ export function PropertyRecordsPage() {
 
               {!loading && data?.items.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={9} className="px-4 py-10 text-center text-sm text-slate-violet">
+                  <TableCell colSpan={7} className="px-4 py-10 text-center text-sm text-slate-violet">
                     No matching property records found. Adjust your filters and try again.
                   </TableCell>
                 </TableRow>
@@ -363,7 +395,7 @@ export function PropertyRecordsPage() {
                     onClick={() => void openPropertyDrawer(item)}
                     className="cursor-pointer transition-colors hover:bg-soft-lavender/20"
                   >
-                    <TableCell className="px-4 py-3 font-mono text-xs font-bold text-deep-violet-ink">
+                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-electric-violet`}>
                       <div className="flex items-center gap-1.5">
                         <span>{item.property_id}</span>
                         {!item.gis_valid && (
@@ -376,26 +408,27 @@ export function PropertyRecordsPage() {
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="px-4 py-3 font-mono text-xs font-bold text-hyper-indigo">
+                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-deep-violet-ink`}>
                       {item.ward_no !== null ? `Ward ${item.ward_no}` : '—'}
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-xs font-medium text-deep-violet-ink">
+                    <TableCell className={`px-4 ${cellPad} text-xs font-medium text-deep-violet-ink`}>
                       <div>{item.property_type ?? '—'}</div>
                       <div className="text-[11px] text-slate-violet">
                         {item.construction_type ?? '—'} · Age {item.building_age ?? '—'}y
                       </div>
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-right font-mono text-xs text-slate-violet">
+                    <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs text-slate-violet`}>
                       {formatNumber(item.built_up_area_sqft)}
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-right font-mono text-xs font-semibold tabular-nums text-deep-violet-ink">
-                      {formatInr(item.recorded_tax)}
-                    </TableCell>
-                    <TableCell className="px-4 py-3 text-right font-mono text-xs font-semibold tabular-nums text-deep-violet-ink">
-                      {formatInr(item.estimated_tax)}
+                    {/* Stacked Recorded / Estimated Tax Cell per DESIGN_REVIEW.md */}
+                    <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs tabular-nums`}>
+                      <div className="text-deep-violet-ink">{formatInr(item.recorded_tax)}</div>
+                      <div className="font-semibold text-hyper-indigo">
+                        {formatInr(item.estimated_tax)}
+                      </div>
                     </TableCell>
                     <TableCell
-                      className={`px-4 py-3 text-right font-mono text-xs font-bold tabular-nums ${
+                      className={`px-4 ${cellPad} text-right font-mono text-xs font-bold tabular-nums ${
                         (item.tax_difference ?? 0) > 0
                           ? 'text-[#E11D48]'
                           : (item.tax_difference ?? 0) < 0
@@ -403,13 +436,16 @@ export function PropertyRecordsPage() {
                             : 'text-slate-violet'
                       }`}
                     >
-                      {formatSignedInr(item.tax_difference)}
+                      <div>{formatSignedInr(item.tax_difference)}</div>
+                      <div className="text-[11px] font-normal text-slate-violet">
+                        {formatPct(item.discrepancy_percentage, true)}
+                      </div>
                     </TableCell>
-                    <TableCell className="px-4 py-3">
-                      <AuditStatusBadge status={item.audit_status} />
-                    </TableCell>
-                    <TableCell className="px-4 py-3">
-                      <AuditPriorityBadge priority={item.audit_priority} />
+                    <TableCell className={`px-4 ${cellPad}`}>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <AuditStatusBadge status={item.audit_status} />
+                        <AuditPriorityBadge priority={item.audit_priority} />
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -455,7 +491,7 @@ export function PropertyRecordsPage() {
               {selectedDetail?.property_id ?? 'Property Details'}
             </SheetTitle>
             <SheetDescription className="text-xs text-slate-violet">
-              Member 2 calculation breakdown & discrepancy audit · Assessment Year{' '}
+              Member 2 calculation breakdown &amp; discrepancy audit · Assessment Year{' '}
               {selectedDetail?.assessment_year ?? 2026}
             </SheetDescription>
           </SheetHeader>
@@ -553,7 +589,7 @@ export function PropertyRecordsPage() {
               <div className="rounded-xl border border-whisper-lavender p-4 text-xs">
                 <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
                   <MapPin className="h-3.5 w-3.5 text-hyper-indigo" />
-                  Spatial & Physical Attributes (Demonstration Coordinates)
+                  Spatial &amp; Physical Attributes (Demonstration Coordinates)
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
@@ -585,6 +621,34 @@ export function PropertyRecordsPage() {
                     </span>
                   </div>
                 </div>
+              </div>
+
+              {/* Cross-Screen Action Buttons */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <Button
+                  asChild
+                  disabled={!selectedDetail.gis_valid}
+                  className="bg-electric-violet text-xs font-semibold text-pure-white hover:bg-hyper-indigo"
+                >
+                  <Link
+                    to={`/app/gis?property=${encodeURIComponent(selectedDetail.property_id)}`}
+                  >
+                    <MapPin className="mr-1.5 h-3.5 w-3.5" />
+                    Inspect on Map
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-whisper-lavender text-xs font-semibold text-deep-violet-ink"
+                >
+                  <Link
+                    to={`/app/assessments?property=${encodeURIComponent(selectedDetail.property_id)}`}
+                  >
+                    <Calculator className="mr-1.5 h-3.5 w-3.5" />
+                    Open in Tax Studio
+                  </Link>
+                </Button>
               </div>
             </div>
           )}

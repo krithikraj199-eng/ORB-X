@@ -9,7 +9,7 @@ Command executed after final edits:
 ```powershell
 & "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m pytest -v
 ```
-**Result:** **12 passed, 0 failed** (1 Starlette `httpx2` deprecation warning in `testclient.py`) in **5.58s**.
+**Result:** **18 passed, 0 failed** (1 Starlette `httpx2` deprecation warning in `testclient.py`) in **8.22s**.
 
 ### Verified Assertions & Metrics
 - **500-Row Column Parity (`test_exact_500_row_column_parity_and_summary_metrics`):**
@@ -22,19 +22,23 @@ Command executed after final edits:
 - **API & Persistence Coverage (`test_api_integration.py`, `test_foundation.py`):**
   - Verified `/api/health`, `/api/properties`, `/api/properties/{property_id}` (`P0001` & `404`), `/api/dashboard/summary`, `/api/gis/properties`, `/api/assessment/run`, `/api/audit/results`, `PATCH /api/audit/{audit_id}/verification` (decoupled from `audit_status` and preserved across re-assessment), `/api/audit/export` (`text/csv`, 60 lines for 59 `Under-assessed` rows), and `/api/data/validate` + `/api/data/upload` + `/api/data/history`.
   - Verified strict JSON `allow_nan=False` serialization across full 500-row payloads.
+- **Final Package Reconciliation & Guardrail Suite (`test_member2_final_reconciliation.py`):**
+  - Verified the `final_reference/` unittest suite, dataset shape/reproducibility variances, discrepancy/priority divergences documented in `MEMBER2_FINAL_COMPARISON.md`, temporary-database CSV upload & verification isolation, and `test_active_production_database_preserved_untouched` confirming `backend/civic_atlas.db` retains `500` properties and `SUM(estimated_tax) == 1550076.13`.
 
-## 2. Frontend Build & Lint Verification
+## 2. Frontend Build & Lint Verification (Phase 3 Checkpoint)
 Commands executed in `frontend/` after final edits:
-- `npm run build` (`tsc -b && vite build`): **0 errors** (`3501 modules transformed`, built in `1.37s`; note non-blocking bundle size chunk warning `1,172.87 kB` due to Recharts + Leaflet).
-- `npm run lint` (`oxlint`): **0 errors**, `6` non-blocking React compiler / fast-refresh warnings across 32 files.
+- `npm run build` (`tsc -b && vite build`): **0 errors**, **0 chunk warnings** (`3516 modules transformed`, built in `1.33s`; main entry `index-BK1FTrVz.js` = `348.00 kB` / `114.89 kB` gzip).
+- `npm run lint` (`oxlint`): **0 errors**, **2** generated shadcn export warnings (`buttonVariants`, `badgeVariants`) across `38` files in `93ms`.
 
-## 3. Live Browser & Chrome DevTools Verification (`127.0.0.1:5173`)
-Verified across `1440px` desktop and `390px` mobile viewports with hard reload (`ignoreCache: true`):
-- **Console errors:** `0` across `/app/overview`, `/app/gis`, `/app/properties`, `/app/assessments`, `/app/audit`, `/app/data`.
-- **Failed network requests:** `0` across all routes.
-- **DevTools issues after final fix:** `0` on `/app/gis`, `/app/properties`, `/app/audit`, `/app/overview`.
-- **Visual & Interactive Checks:**
-  - `/app/overview`: All KPIs (`500`, `20`, `317`, `94`, `₹90,612.39`), Recharts ward bar chart (`W1`–`W20`), audit donut chart, and category breakdown table render cleanly with zero mobile horizontal overflow (`scrollWidth = 391 <= innerWidth = 391`).
-  - `/app/gis`: Fixed initial CARTO watermark tile issue by switching default tiles to OpenStreetMap (`24/24` tiles HTTP `200`, `naturalWidth > 0`, crisp street detail, no `"API KEY REQUIRED"` watermark); all `500` markers plotted; marker `P0001` popup and inspector drawer verified.
-  - `/app/properties`: Search (`P0001`), table sorting/filtering, and property detail calculation drawer (`Built-Up Tax Area: 2,336 sqft`, `Age Depreciation: 4.5% (9 yrs)`, `Estimated Tax: ₹3,123.23`) verified.
-  - `/app/assessments` & `/app/audit` & `/app/data`: Verified `TAX_CONFIG` display, `Assessor Verification` drawer (`P0005`), and dataset import audit history (`processed_properties.csv`, `500 / 500`).
+## 3. Live Browser & Playwright E2E Verification (`127.0.0.1:5173`)
+Verified across all 9 routes at `1440×900` desktop and `390×844` mobile (`reduced_motion="reduce"`):
+- **Console errors / page errors / failed local requests:** `0` across all 9 routes.
+- **Responsive Overflow:** `0 px` horizontal overflow on desktop and mobile (`390×844`).
+- **Interactive Workflows Verified Live:**
+  - `/app/gis`: Cluster bubble click expansion (`36 -> 0` clusters on zoom-in), `Heatmap` discrepancy halo & `Layers` (`Ward Centroids (No Boundaries)`, `Light Canvas`), `Fullscreen Map` trigger, `P0001` search zoom & inspector cross-navigation (`Tax Studio`).
+  - `/app/overview`: `Under-assessed` click-through filter to `/app/properties?audit_status=Under-assessed`.
+  - `/app/assessments`: `P0001` `Base Rate` & `Construction Multiplier` calculation breakdown.
+  - `/app/audit`: Assessor verification save & clean restore roundtrip (`PATCH /api/audit/{audit_id}/verification`) + HTTP 200 `text/csv` report export.
+  - `/app/data`: Safe CSV schema dry-run validation (`POST /api/data/validate`) leaving active DB untouched.
+  - `/app/settings`: `Compact Table Row Density` persistence across reload in `localStorage`.
+  - `/`: Keyboard `Tab` focus and `prefers-reduced-motion` immediate hero `opacity: 1` rendering.

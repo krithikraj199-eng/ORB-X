@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useHealth } from '@/hooks/useHealth'
+import { usePreferences } from '@/hooks/usePreferences'
 import { cn } from '@/lib/utils'
 
 interface NavItem {
@@ -42,6 +43,7 @@ interface AppShellProps {
   headerActions?: ReactNode
   children: ReactNode
   defaultCollapsed?: boolean
+  fullBleed?: boolean
 }
 
 export function AppShell({
@@ -49,11 +51,21 @@ export function AppShell({
   subtitle,
   headerActions,
   children,
-  defaultCollapsed = false,
+  defaultCollapsed,
+  fullBleed = false,
 }: AppShellProps) {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+  const { preferences } = usePreferences()
+  const [collapsed, setCollapsed] = useState(
+    defaultCollapsed ?? preferences.defaultSidebarCollapsed
+  )
   const [mobileOpen, setMobileOpen] = useState(false)
   const { health, loading: healthLoading, error: healthError } = useHealth()
+  const initials = preferences.assessorLabel
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('') || 'MA'
 
   const renderNavLinks = (isCollapsed: boolean, onNavigate?: () => void) => (
     <nav aria-label="Primary Sidebar Navigation" className="flex flex-col gap-1 px-3">
@@ -154,11 +166,13 @@ export function AppShell({
             )}
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-electric-violet font-mono text-xs font-bold text-pure-white ring-1 ring-white/30">
-              EV
+              {initials}
             </span>
             {!collapsed && (
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-xs font-semibold text-pure-white">Demo Assessor</span>
+                <span className="truncate text-xs font-semibold text-pure-white">
+                  {preferences.assessorLabel}
+                </span>
                 <span className="truncate font-mono text-[10px] text-soft-lavender/80">
                   Demo Workspace Session
                 </span>
@@ -242,7 +256,14 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">{children}</main>
+        <main
+          className={cn(
+            'mx-auto w-full flex-1',
+            fullBleed ? 'max-w-none p-0' : 'max-w-[1600px] p-4 sm:p-6'
+          )}
+        >
+          {children}
+        </main>
       </div>
     </div>
     </TooltipProvider>

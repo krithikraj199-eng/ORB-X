@@ -16,6 +16,7 @@
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.88.0",
     "motion": "^15.0.1",

@@ -1,8 +1,8 @@
 # CIVIC ATLAS — Asset Manifest
 
-Tracks all visual assets, typography licenses, map attributions, design reference inspirations, and Stitch design exports used in **CIVIC ATLAS**.
+Tracks all visual assets, typography licenses, map attributions, design reference inspirations, original artwork files, and Stitch design exports used in **CIVIC ATLAS**.
 
-> **Evidentiary Integrity Notice:** Conceptual isometric city illustrations and 3D architectural graphics are artistic brand storytelling only and must **not** be represented as verified property records, official cadastral surveys, or real satellite evidence.
+> **Evidentiary Integrity Notice:** Conceptual isometric city sculptures and architectural SVG graphics are artistic brand storytelling only and must **not** be represented as verified property records, official cadastral surveys, or real satellite evidence. Application previews (`overview-preview.webp`, `gis-preview.webp`, `properties-preview.webp`) are real captures of the integrated demonstration platform (Assessment Year 2026).
 
 ---
 
@@ -10,24 +10,41 @@ Tracks all visual assets, typography licenses, map attributions, design referenc
 
 | Font Family | Role | Source | License |
 | :--- | :--- | :--- | :--- |
-| **Unbounded** | Oversized Welcome Display Headings | Google Fonts | SIL Open Font License 1.1 |
-| **Syne** | Brand Wordmark (`civic.atlas`) & Creative Titles | Google Fonts | SIL Open Font License 1.1 |
-| **Plus Jakarta Sans** | Application UI, Tables, Forms, Drawers | Google Fonts | SIL Open Font License 1.1 |
-| **Space Mono** | Parcel IDs, Coordinates, Tax Metrics | Google Fonts | SIL Open Font License 1.1 |
+| **Unbounded** (`700`, `800`) | Oversized Welcome Display Headings | Google Fonts | SIL Open Font License 1.1 |
+| **Syne** (`700`, `800`) | Brand Wordmark (`civic.atlas`) & Section Titles | Google Fonts | SIL Open Font License 1.1 |
+| **Plus Jakarta Sans** (`400`–`700`) | Application UI, Tables, Forms, Drawers | Google Fonts | SIL Open Font License 1.1 |
+| **Space Mono** (`400`, `700`) | Parcel IDs, Coordinates, Tax Telemetry | Google Fonts | SIL Open Font License 1.1 |
 
 ---
 
-## 2. Design Reference Inspirations (Studied, Not Copied)
+## 2. Original Artistic & Application Preview Assets (Phase 2)
+
+| Asset | File Path | Type / Size | Usage & Attribution |
+| :--- | :--- | :--- | :--- |
+| **3D Hero City Sculpture** | [civic-sculpture-hero.webp](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/assets/civic-sculpture-hero.webp) | WebP (`34.48 kB`, `1040×780`) | Conceptual isometric civic towers, Soft Lavender cadastral planes & Solar Orange pins generated cleanly for CIVIC ATLAS |
+| **Multi-Layer Isometric CAD SVG** | [HeroIsometricCity.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/HeroIsometricCity.tsx) | Layered Inline React SVG | Toggleable `VECTOR CAD` architecture schematic with radar rings, extruded plinth, stepped towers, and studio gradients |
+| **Interactive Audit Blueprint Card** | [SpatialAuditPreviewCard.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/SpatialAuditPreviewCard.tsx) | Layered Inline React SVG | Tilted card synced dynamically to capabilities `01`–`04` |
+| **Login Architectural Citadel SVG** | [LoginIsometricSculpture.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/LoginIsometricSculpture.tsx) | Layered Inline React SVG | Split-screen isometric tower illustration with floating Solar Orange beacon for `/login` |
+| **Brand Mark (`civic.atlas`)** | [CivicAtlasLogo.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/brand/CivicAtlasLogo.tsx) | Original SVG Logo | Lowercase `civic.atlas` + isometric diamond-pin mark |
+| **Genuine GIS Workspace Capture** | [gis-preview.webp](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/assets/previews/gis-preview.webp) | WebP (`100.80 kB`, `1080×675`) | Actual screenshot of `/app/gis` plotting 500 Member 2 demonstration parcels on OpenStreetMap |
+| **Genuine Overview Capture** | [overview-preview.webp](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/assets/previews/overview-preview.webp) | WebP (`46.94 kB`, `1080×675`) | Actual screenshot of `/app/overview` showing live Recharts analytics & Member 2 KPI totals |
+| **Genuine Property Drawer Capture** | [properties-preview.webp](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/assets/previews/properties-preview.webp) | WebP (`21.96 kB`, `1080×675`) | Actual screenshot of `/app/properties` calculation breakdown for `P0001` |
+
+> **3D Tooling Note:** Blender MCP returned `Could not connect to Blender. Make sure the Blender addon is running` during Phase 2 asset generation, so all 3D visual concepts were realized cleanly via the `34.48 kB` WebP render and layered interactive React SVGs.
+
+---
+
+## 3. Design Reference Inspirations (Studied, Not Copied)
 
 | Reference | Source URL | Usage Scope | Status |
 | :--- | :--- | :--- | :--- |
 | **Likely Story (2022 Awwwards SOTD)** | `https://www.awwwards.com/sites/likely-story-2022` | Welcome Page inspiration (electric purple canvas, oversized alternating display typography, asymmetric 3D compositions, hairline index) | Studied via browser inspection |
-| **Geographic Information System Dashboard (Istiak Ahmed)** | `https://dribbble.com/shots/22337688-Geographic-Information-System-Dashboard` | Operational Dashboard & GIS Workspace inspiration (indigo sidebar rail, desaturated basemap, floating HUD panels, pill map dock, legend & table) | Studied via browser inspection |
-| **Urbi Geospatial Intelligence** | `https://atlas.urbi.ae/` (and `https://urbi.ae`) | Spatial analytics concepts (floating KPI overlays, heatmaps, multi-layer city intelligence) | `atlas.urbi.ae` DNS unresolved (`ERR_NAME_NOT_RESOLVED`); capabilities referenced via search |
+| **Geographic Information System Dashboard (Istiak Ahmed)** | `https://dribbble.com/shots/22337688-Geographic-Information-System-Dashboard` | Operational Dashboard & GIS Workspace inspiration (indigo sidebar rail, clean surfaces, floating HUD panels) | Studied via browser inspection |
+| **Urbi Geospatial Intelligence** | `https://atlas.urbi.ae/` / `https://urbi.ae` | Spatial analytics inspiration (floating overlays, heatmaps, layered telemetry) | Referenced |
 
 ---
 
-## 3. Stitch High-Fidelity Screen Exports (`projects/2392713469003413504`)
+## 4. Stitch High-Fidelity Screen Exports (`projects/2392713469003413504`)
 
 | Screen | Stitch Screen ID | Exported PNG | Exported HTML |
 | :--- | :--- | :--- | :--- |
@@ -40,14 +57,3 @@ Tracks all visual assets, typography licenses, map attributions, design referenc
 | **Audit Intelligence Centre** | `169e1a3f10eb42a0911033b2c681c294` | [.stitch/designs/audit-intelligence-centre.png](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/audit-intelligence-centre.png) | [.stitch/designs/audit-intelligence-centre.html](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/audit-intelligence-centre.html) |
 | **Data Management** | `74b3e16f92204007a865d6f11cc0fda7` | [.stitch/designs/data-management.png](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/data-management.png) | [.stitch/designs/data-management.html](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/data-management.html) |
 | **Settings & Profile** | `7e9e161e8e984c1bb0d708daa72a45a6` | [.stitch/designs/settings-profile.png](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/settings-profile.png) | [.stitch/designs/settings-profile.html](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/settings-profile.html) |
-
----
-
-## 4. Original Vector & Runtime Dependencies
-
-| Asset / Dependency | Source / License | Usage & Attribution |
-| :--- | :--- | :--- |
-| `civic-atlas-logo` | Original CIVIC ATLAS SVG | Lowercase `civic.atlas` + isometric diamond-pin mark |
-| `welcome-isometric-city` & `login-isometric-city` | Original inline SVG + optional GSAP layers | Conceptual architectural city visuals (non-evidentiary) |
-| **Leaflet / React Leaflet** | BSD-2-Clause / Hippocratic-2.1 | Basemap attribution (`© OpenStreetMap contributors`) rendered in bottom-right map corner |
-| **Lucide React** / **shadcn/ui** / **Recharts** | ISC / MIT / MIT | Operational UI icons, customized components, and charts |

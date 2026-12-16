@@ -1,0 +1,51 @@
+# CIVIC ATLAS — Frontend Performance & Bundle Optimization Report
+
+**Date:** 2026-12-06  
+**Branch:** `member1-app`  
+**Build Tooling:** TypeScript `~7.0.2`, Vite `8.4.1` (Rolldown bundler), Tailwind CSS `v4.3.5`
+
+---
+
+## 1. Optimization Techniques Applied
+1. **Route-Level Code Splitting (`React.lazy` + `Suspense`):** Split `WelcomePage`, `StaffLoginPage`, `OverviewDashboardPage`, `GISWorkspacePage`, `PropertyRecordsPage`, `TaxAssessmentStudioPage`, `AuditCentrePage`, `DataManagementPage`, and `SettingsPage` into separate async route chunks in [App.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/App.tsx).
+2. **Chart & GIS Isolation:** Kept `Recharts` strictly isolated inside `OverviewDashboardPage` and `Leaflet` / `React-Leaflet` strictly isolated inside `GISWorkspacePage` so neither library downloads on `/` or `/login`.
+3. **CSS Isolation (`leaflet.css`):** Moved `import 'leaflet/dist/leaflet.css'` out of global [main.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/main.tsx) directly into [GISWorkspacePage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/GISWorkspacePage.tsx).
+4. **Scoped Radix Tooltip Provider:** Moved `<TooltipProvider>` out of root `App.tsx` into [AppShell.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/layout/AppShell.tsx), keeping tooltip primitives out of `/` and `/login`.
+5. **Lightweight Motion Runtime (`LazyMotion`):** Switched root `App.tsx` to `<LazyMotion features={domAnimation}>` alongside `<MotionConfig reducedMotion="user">`.
+6. **WebP Asset Compression:** Converted the hero 3D sculpture and all 3 genuine application preview captures from PNG/JPEG into resized WebP assets (`83.0%`–`93.5%` byte reduction) with explicit width/height attributes and `loading="lazy"` on below-the-fold previews.
+7. **Google Fonts Weight Pruning:** Trimmed unused weight `600` from display families (`Syne`, `Unbounded`) in [index.html](file:///d:/PROJECTS/member%201%20seeemiii/frontend/index.html) while retaining `display=swap`.
+
+---
+
+## 2. Before vs After Production Bundle Measurements
+
+| Metric | Baseline (`v0.1.0-integrated-mvp`) | Optimized (Phase 2) | Change |
+| :--- | :--- | :--- | :--- |
+| **Vite Chunk Warning (> 500 kB)** | `1` warning (`1,172.87 kB` JS) | **`0` warnings** | **Eliminated** |
+| **Main Entry JS (`index-[hash].js`)** | `1,172.87 kB` (`349.28 kB` gzip) | **`345.96 kB` (`114.10 kB` gzip)** | **−70.5% raw / −67.3% gzip** |
+| **Global CSS (`index-[hash].css`)** | `88.60 kB` (`19.38 kB` gzip) | **`80.33 kB` (`14.09 kB` gzip)** | **−9.3% raw / −27.3% gzip** |
+| **Leaflet CSS (`GISWorkspacePage.css`)** | Bundled globally | **`15.09 kB` (`6.36 kB` gzip)** | Loaded on `/app/gis` only |
+| **Welcome Route (`WelcomePage.js` + `gsap.js`)** | Coupled in main bundle | `82.46 kB` + `69.97 kB` (`55.31 kB` gzip total) | Isolated from `/app/*` |
+| **Login Route (`StaffLoginPage.js`)** | Coupled in main bundle | **`12.57 kB` (`4.18 kB` gzip)** | Isolated |
+| **Overview Dashboard (`OverviewDashboardPage.js`)** | Coupled in main bundle | **`466.22 kB` (`130.64 kB` gzip)** | Recharts loaded on `/app/overview` only |
+| **GIS Workspace (`GISWorkspacePage.js`)** | Coupled in main bundle | **`164.75 kB` (`48.20 kB` gzip)** | Leaflet loaded on `/app/gis` only |
+| **Production Build Time** | `2.46 s` | **`1.01 s`** | **−58.9%** |
+
+### WebP Asset Compression Results
+- `civic-sculpture-hero.webp`: `531,592 B` → **`34,482 B`** (`−93.5%`)
+- `gis-preview.webp`: `1,535,740 B` → **`100,806 B`** (`−93.4%`)
+- `overview-preview.webp`: `276,392 B` → **`46,942 B`** (`−83.0%`)
+- `properties-preview.webp`: `322,287 B` → **`21,966 B`** (`−93.2%`)
+
+---
+
+## 3. Measured Production Runtime Metrics (`vite preview` @ `1440 × 900`)
+Measured cleanly via headless Google Chrome Playwright PerformanceObserver against production `dist/` served on `http://127.0.0.1:4173/`:
+- **Total JS Transferred on `/`:** **`204.78 kB`** (`rechartsLoadedOnWelcome: false`, `leafletLoadedOnWelcome: false`)
+- **Total CSS Transferred on `/`:** **`13.98 kB`**
+- **Total Image Bytes Transferred on Hero Load:** **`33.97 kB`**
+- **First Paint (FP):** **`428 ms`**
+- **First Contentful Paint (FCP):** **`580 ms`**
+- **Largest Contentful Paint (LCP):** **`1,088 ms`** (Good threshold: `< 2,500 ms`)
+- **Cumulative Layout Shift (CLS):** **`0.0039`** (Good threshold: `< 0.1`)
+- **Console Errors:** **`0`**

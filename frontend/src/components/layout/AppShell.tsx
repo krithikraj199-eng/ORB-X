@@ -16,7 +16,7 @@ import { NavLink, Link } from 'react-router-dom'
 import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useHealth } from '@/hooks/useHealth'
 import { cn } from '@/lib/utils'
 
@@ -98,7 +98,8 @@ export function AppShell({
   )
 
   return (
-    <div className="flex min-h-dvh w-full bg-frost-grey text-deep-violet-ink">
+    <TooltipProvider>
+      <div className="flex min-h-dvh w-full bg-frost-grey text-deep-violet-ink">
       {/* Desktop Hyper Indigo Navigation Rail */}
       <aside
         className={cn(
@@ -159,7 +160,7 @@ export function AppShell({
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-xs font-semibold text-pure-white">Demo Assessor</span>
                 <span className="truncate font-mono text-[10px] text-soft-lavender/80">
-                  Phase 1 Staff Shell
+                  Demo Workspace Session
                 </span>
               </span>
             )}
@@ -244,5 +245,6 @@ export function AppShell({
         <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">{children}</main>
       </div>
     </div>
+    </TooltipProvider>
   )
 }

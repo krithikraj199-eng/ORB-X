@@ -1,44 +1,39 @@
 # CIVIC ATLAS — Member 2 Integration Test Report
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-16  
 **Branch:** `member1-app`  
-**Environment:** Windows, `.venv` Python `3.14.2`, Node `v24.13.0` / `npm 11.6.2`
+**Active Checkpoint:** `v0.6.0-final-integrated` (`member2-v2.0` / `2026.2-tn-demo-v2`)  
+**Environment:** Windows, `.venv` Python `3.14.2`
 
 ## 1. Automated Backend Verification (`pytest`)
-Command executed after final edits:
+Command executed after V2 cutover:
 ```powershell
 & "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m pytest -v
 ```
-**Result:** **18 passed, 0 failed** (1 Starlette `httpx2` deprecation warning in `testclient.py`) in **8.22s**.
+**Result:** **`29 passed, 0 failed`** (`1` Starlette `httpx2` deprecation warning in `testclient.py`) in **`24.01 s`**.
 
-### Verified Assertions & Metrics
-- **500-Row Column Parity (`test_exact_500_row_column_parity_and_summary_metrics`):**
-  - Exact match across all 500 records and 23 output columns between `processed_properties.csv` and live `preprocess_data -> calculate_tax -> detect_discrepancies`.
-  - Summary KPIs verified: `total_properties = 500`, `total_wards = 20`, `assessable_count = 317`, `missing_data_count = 183`, `discrepancy_flag_count = 94`, `matched_count = 223`, `under_assessed_count = 59`, `over_assessed_count = 35`, `recorded_tax_sum = 1509954.45`, `estimated_tax_sum = 1550076.13`, `net_tax_difference = 40121.68`, `potential_additional_tax = 90612.39`.
-  - Property types: `Residential: 327`, `Commercial: 118`, `Industrial: 55`; Priorities: `High: 94`, `Medium: 0`, `Low: 0`, `Needs Verification: 183`, `None: 223`.
-- **Formula & Boundary Coverage (`test_member2_engine.py`):**
-  - Verified `built_up_area_sqft` usage (ignoring `area_sqft`), `TAX_CONFIG` rates (`2.00` / `4.00` / `3.00`), multipliers (`1.20` / `1.00` / `0.70`), and `maximum_depreciation = 0.25`.
-  - Verified `recorded_tax == 0` (assessable), negative `recorded_tax` (`Missing data`), `built_up_area_sqft <= 0`, `building_age < 0`, unknown `property_type`, out-of-range coordinates (`lat = 145.0` -> `gis_valid = False` while tax still assessed), duplicate IDs (`keep="first"`), missing required columns (`valid = False`), blank ID rejection (`DatasetValidationError`), and custom `tolerance_percentage = 15.0` keeping `Matched` priority `"None"`.
-- **API & Persistence Coverage (`test_api_integration.py`, `test_foundation.py`):**
-  - Verified `/api/health`, `/api/properties`, `/api/properties/{property_id}` (`P0001` & `404`), `/api/dashboard/summary`, `/api/gis/properties`, `/api/assessment/run`, `/api/audit/results`, `PATCH /api/audit/{audit_id}/verification` (decoupled from `audit_status` and preserved across re-assessment), `/api/audit/export` (`text/csv`, 60 lines for 59 `Under-assessed` rows), and `/api/data/validate` + `/api/data/upload` + `/api/data/history`.
-  - Verified strict JSON `allow_nan=False` serialization across full 500-row payloads.
-- **Final Package Reconciliation & Guardrail Suite (`test_member2_final_reconciliation.py`):**
-  - Verified the `final_reference/` unittest suite, dataset shape/reproducibility variances, discrepancy/priority divergences documented in `MEMBER2_FINAL_COMPARISON.md`, temporary-database CSV upload & verification isolation, and `test_active_production_database_preserved_untouched` confirming `backend/civic_atlas.db` retains `500` properties and `SUM(estimated_tax) == 1550076.13`.
+## 2. Supplied Member 2 V2 Unit Tests (`unittest`)
+```powershell
+& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m unittest test_engine -v
+```
+**Result:** **`29 passed, 0 failed`** in **`0.153 s`**.
 
-## 2. Frontend Build & Lint Verification (Phase 3 Checkpoint)
+### Verified Assertions & Metrics (V2 Default + V1 Rollback Parity)
+- **Active V2 Roll & API Assertions (`test_api_integration.py`, `test_member2_v2_staged_integration.py`, `test_active_production_database_v2_cutover_verified`):**
+  - Confirmed `500` properties across `20` wards (`500` GIS-valid), `481` valid comparisons, `341` `Matched`, `90` `Under-assessed`, `50` `Over-assessed`, `19` `Missing data`, `140` `High` priority, `19` `Needs Verification`, `341` `None`.
+  - Financial aggregates verified: `recorded_tax_sum = 2626278.41`, `estimated_tax_sum = 2798365.77`, `comparable_estimated_tax_sum = 2700943.53`, `missing_recorded_estimated_tax_sum = 97422.24`, `assessable_net_tax_difference = 74665.12`, `potential_additional_tax = 159560.45`.
+  - Verified `/api/audit/export?audit_status=Under-assessed` returns `91` CSV lines (header + `90` rows).
+- **V1 Parity & Rollback Guardrails (`test_member2_engine.py`, `test_rollback_from_v2_to_v1_via_env_and_backup`):**
+  - Pinned V1 formula/column parity tests (`1509954.45` / `1550076.13`) to `engine_version="member2-v1.0"` and verified clean rollback using an isolated copy of `civic_atlas_pre_v2_cutover.db`.
+- **RBAC, Security & Isolation (`test_security_auth_rbac.py`):** Verified Argon2id hashing, login rate limiting, CSRF enforcement, RBAC matrix (`403` for Viewer mutations), cross-site origin rejection, and live session revocation.
+
+## 2. Frontend Build & Lint Verification
 Commands executed in `frontend/` after final edits:
-- `npm run build` (`tsc -b && vite build`): **0 errors**, **0 chunk warnings** (`3516 modules transformed`, built in `1.33s`; main entry `index-BK1FTrVz.js` = `348.00 kB` / `114.89 kB` gzip).
-- `npm run lint` (`oxlint`): **0 errors**, **2** generated shadcn export warnings (`buttonVariants`, `badgeVariants`) across `38` files in `93ms`.
+- `npm run build` (`tsc -b && vite build`): **0 errors**, **0 chunk warnings** (`3518` modules transformed, built in `1.53 s`; main entry `index-D8ZcN91y.js` = `351.22 kB` / `115.86 kB` gzip; `BarChart-DzEIZ0Kw.js` = `434.25 kB` lazy; `GISWorkspacePage-CbSvhpKf.js` = `182.86 kB` lazy).
+- `npm run lint` (`oxlint`): **0 errors**, **2** generated shadcn export warnings (`buttonVariants`, `badgeVariants`) across `40` files in `87 ms`.
 
 ## 3. Live Browser & Playwright E2E Verification (`127.0.0.1:5173`)
-Verified across all 9 routes at `1440×900` desktop and `390×844` mobile (`reduced_motion="reduce"`):
-- **Console errors / page errors / failed local requests:** `0` across all 9 routes.
-- **Responsive Overflow:** `0 px` horizontal overflow on desktop and mobile (`390×844`).
-- **Interactive Workflows Verified Live:**
-  - `/app/gis`: Cluster bubble click expansion (`36 -> 0` clusters on zoom-in), `Heatmap` discrepancy halo & `Layers` (`Ward Centroids (No Boundaries)`, `Light Canvas`), `Fullscreen Map` trigger, `P0001` search zoom & inspector cross-navigation (`Tax Studio`).
-  - `/app/overview`: `Under-assessed` click-through filter to `/app/properties?audit_status=Under-assessed`.
-  - `/app/assessments`: `P0001` `Base Rate` & `Construction Multiplier` calculation breakdown.
-  - `/app/audit`: Assessor verification save & clean restore roundtrip (`PATCH /api/audit/{audit_id}/verification`) + HTTP 200 `text/csv` report export.
-  - `/app/data`: Safe CSV schema dry-run validation (`POST /api/data/validate`) leaving active DB untouched.
-  - `/app/settings`: `Compact Table Row Density` persistence across reload in `localStorage`.
-  - `/`: Keyboard `Tab` focus and `prefers-reduced-motion` immediate hero `opacity: 1` rendering.
+Verified across all 9 routes on an isolated hot clone of the active V2 database at `1440×900`, `768×1024`, and `390×844`:
+- **Page errors / console errors / unexpected HTTP errors:** `0` across all 9 routes.
+- **Responsive Overflow:** `0 px` horizontal overflow across desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`).
+- **Interactive & Financial Checks:** Overview KPIs dynamically match backend V2 totals (`500` properties, `₹26,26,278` recorded, `₹27,98,366` estimated, `+₹1,59,560.45` potential additional tax), `/app/gis` renders `500` plotted markers, authenticated `/api/audit/export?audit_status=Under-assessed` returns `91` CSV lines (`90` rows + header), and `/api/data/validate` validates `raw_properties.csv` (`valid: true`, `500` unique rows).

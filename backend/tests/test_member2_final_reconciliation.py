@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from app.assessment_engine.adapter import RAW_INPUT_COLUMNS, run_member2_pipeline
+from app.assessment_engine.adapter import ENGINE_VERSION, RAW_INPUT_COLUMNS, run_member2_pipeline
 from app.database.session import SessionLocal, configure_database, init_db
 from app.models.property import AuditFinding
 from app.schemas.analytics import AuditVerificationPatchRequest
@@ -204,7 +204,11 @@ def test_temporary_database_final_dataset_dry_run_and_verification_isolation(tmp
 
     raw_df = _read_clean_csv(FINAL_DIR / "raw_properties.csv")
     # Also simulate preserving approved engine methodology against new raw_properties.csv
-    approved_run = run_member2_pipeline(raw_df[RAW_INPUT_COLUMNS], tolerance_percentage=5.0)
+    approved_run = run_member2_pipeline(
+        raw_df[RAW_INPUT_COLUMNS],
+        tolerance_percentage=5.0,
+        engine_version=ENGINE_VERSION,
+    )
     assert approved_run.summary["total_properties"] == 500
     assert approved_run.summary["status_counts"] == {
         "Matched": 341,
@@ -283,15 +287,19 @@ def test_temporary_database_final_dataset_dry_run_and_verification_isolation(tmp
         assert audits[0].assessor_notes is None
 
 
-def test_active_production_database_preserved_untouched() -> None:
-    """Confirm the live civic_atlas.db retains the untouched v0.1.0/v0.2.0 500-property dataset."""
+def test_active_production_database_v2_cutover_verified() -> None:
+    """Confirm the live civic_atlas.db runs active member2-v2.0 500-property dataset cleanly."""
     prod_db = ROOT / "backend" / "civic_atlas.db"
     assert prod_db.exists()
     conn = sqlite3.connect(prod_db)
     try:
         count = conn.execute("SELECT COUNT(*) FROM properties").fetchone()[0]
         est_sum = conn.execute("SELECT ROUND(SUM(estimated_tax), 2) FROM assessment_results").fetchone()[0]
+        latest_engine = conn.execute(
+            "SELECT engine_version FROM assessment_runs ORDER BY id DESC LIMIT 1"
+        ).fetchone()[0]
         assert count == 500
-        assert est_sum == 1550076.13
+        assert est_sum == 2798365.77
+        assert latest_engine == "member2-v2.0"
     finally:
         conn.close()

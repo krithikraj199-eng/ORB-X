@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from app.assessment_engine.adapter import (
+    ENGINE_VERSION,
     RAW_INPUT_COLUMNS,
     TAX_CONFIG,
     DatasetValidationError,
@@ -46,7 +47,7 @@ def _sample_row(**overrides) -> dict:
 def test_exact_500_row_column_parity_and_summary_metrics() -> None:
     expected_df = read_member2_csv(EXTRACTED_CSV)
     raw_df = expected_df[RAW_INPUT_COLUMNS].copy()
-    result = run_member2_pipeline(raw_df, tolerance_percentage=5.0)
+    result = run_member2_pipeline(raw_df, tolerance_percentage=5.0, engine_version=ENGINE_VERSION)
     actual_df = result.dataframe
 
     assert len(actual_df) == 500
@@ -119,7 +120,7 @@ def test_tax_formula_uses_built_up_area_rates_multipliers_and_depreciation_cap()
             ),
         ]
     )
-    out = run_member2_pipeline(df).dataframe.set_index("property_id")
+    out = run_member2_pipeline(df, engine_version=ENGINE_VERSION).dataframe.set_index("property_id")
     assert TAX_CONFIG["maximum_depreciation"] == 0.25
     assert out.loc["P1", "estimated_tax"] == 2280.0
     assert out.loc["P2", "depreciation_percentage"] == 0.25
@@ -145,7 +146,7 @@ def test_edge_cases_zero_negative_missing_unknown_and_coords() -> None:
             _sample_row(property_id="BAD_COORD", latitude=145.0, longitude=80.2, recorded_tax=2280.0),
         ]
     )
-    out = run_member2_pipeline(df).dataframe.set_index("property_id")
+    out = run_member2_pipeline(df, engine_version=ENGINE_VERSION).dataframe.set_index("property_id")
     assert out.loc["ZERO_REC", "audit_status"] == "Under-assessed"
     assert out.loc["ZERO_REC", "audit_priority"] == "High"
     assert out.loc["NEG_REC", "audit_status"] == "Missing data"

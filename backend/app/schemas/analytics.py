@@ -65,6 +65,8 @@ class DashboardSummaryResponse(BaseModel):
     recorded_tax_sum: float
     assessable_recorded_tax_sum: float
     estimated_tax_sum: float
+    comparable_estimated_tax_sum: float = 0.0
+    missing_recorded_estimated_tax_sum: float = 0.0
     net_tax_difference: float
     assessable_net_tax_difference: float
     potential_additional_tax: float

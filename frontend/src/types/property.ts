@@ -163,6 +163,8 @@ export interface DashboardSummaryResponse {
   recorded_tax_sum: number
   assessable_recorded_tax_sum: number
   estimated_tax_sum: number
+  comparable_estimated_tax_sum?: number
+  missing_recorded_estimated_tax_sum?: number
   net_tax_difference: number
   assessable_net_tax_difference: number
   potential_additional_tax: number

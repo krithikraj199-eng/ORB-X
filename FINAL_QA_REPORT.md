@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-16  
 **Branch:** `member1-app`  
-**Preserved Checkpoints:** `v0.1.0-integrated-mvp`, `v0.2.0-creative-frontend`, `v0.3.0-operational-intelligence`, `v0.4.0-secure-platform` (`a25e27a`)
+**Preserved Checkpoints:** `v0.1.0-integrated-mvp`, `v0.2.0-creative-frontend`, `v0.3.0-operational-intelligence`, `v0.4.0-secure-platform`, `v0.5.0-qa-verified`, `v0.6.0-final-integrated`
 
 ---
 
@@ -51,7 +51,18 @@ Executed on an isolated temporary SQLite database (`pw_phase5_qa.db`) across all
 
 | Issue | Severity | Blocks Release? | Notes |
 | :--- | :--- | :---: | :--- |
-| Member 2 `CIVIC_ATLAS_MEMBER2_FINAL_V2.zip` pending | **Medium** | **Yes (for V2 swap)** | Current MVP runs cleanly on verified `member2-v1.0` (`500` parcels). Integrate V2 only after formula/priority/schema fixes ([MEMBER2_FINAL_COMPARISON.md](file:///d:/PROJECTS/member%201%20seeemiii/MEMBER2_FINAL_COMPARISON.md)). |
+| Member 2 `CIVIC_ATLAS_MEMBER2_FINAL_V2.zip` integration | **Resolved (`v0.6.0`)** | **No (Completed)** | Verified V2 cutover complete on `backend/civic_atlas.db` (`member2-v2.0`, `2026.2-tn-demo-v2`); `29/29` Member 2 tests + `29/29` backend `pytest` + 9-screen V2 Playwright pass. |
 | Local SQLite `activity_logs` not cryptographically tamper-proof | **Low / Info** | No (Academic MVP) | Documented honestly; export to append-only syslog/DB for production compliance. |
 | Single-worker SQLite concurrency | **Medium (Scale)** | Production scale only | Run Uvicorn `--workers 1` for SQLite or migrate `CIVIC_ATLAS_DATABASE_URL` to PostgreSQL ([DEPLOYMENT_GUIDE.md](file:///d:/PROJECTS/member%201%20seeemiii/DEPLOYMENT_GUIDE.md)). |
+| Production TLS & reverse proxy provisioning | **Medium (Deploy)** | Public deployment only | Configure HTTPS (`CIVIC_ATLAS_COOKIE_SECURE=true`) + Nginx reverse proxy before exposing beyond localhost. |
 | Headless preview timings vary (`LCP 1.1s–2.2s`) | **Low** | No | Remains within `< 2.5 s` Good Core Web Vitals threshold on localhost preview. |
+
+---
+
+## 6. Post-Cutover `v0.6.0-final-integrated` Re-Verification (2026-12-16)
+- **Active Engine & DB Cutover:** Switched default to `member2-v2.0` (`2026.2-tn-demo-v2`) via transactional migration [migrate_v2.py](file:///d:/PROJECTS/member%201%20seeemiii/backend/app/migrate_v2.py) (`run-01e8c82866e7`, `500` parcels, `481` valid comparisons, `Rs. 2,626,278.41` recorded, `Rs. 2,798,365.77` all estimated, `Rs. 2,700,943.53` comparable estimated, `Rs. 159,560.45` potential additional tax).
+- **Supplied V2 Unit Tests:** `29 passed, 0 failed` (`0.153 s`).
+- **Backend `pytest -v`:** `29 passed, 0 failed` (`24.01 s`, includes `test_rollback_from_v2_to_v1_via_env_and_backup`).
+- **Frontend Build (`npm run build`) & Lint (`oxlint`):** `0` TypeScript errors (`1.53 s`, main entry `index-D8ZcN91y.js` `351.22 kB` / `115.86 kB` gzip, `0` chunk warnings); `0` lint errors (`2` shadcn warnings across `40` files in `87 ms`).
+- **Playwright 9-Screen V2 Verification:** Verified desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) across all 9 routes on an isolated V2 DB clone (`0` page errors, `0` console errors, `0` unexpected HTTP errors, `0 px` overflow, CSV export `91` lines, CSV validate `500` unique rows).
+- **Hot Backups (Untracked):** Pre-cutover `data/private/civic_atlas_pre_v2_cutover.db` + final integrated `data/private/civic_atlas_v0.6.0-final-integrated.db` (`PRAGMA integrity_check = ok`).

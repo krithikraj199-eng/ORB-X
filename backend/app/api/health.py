@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
-from app.assessment_engine.adapter import ENGINE_VERSION, METHODOLOGY_VERSION
+from app.assessment_engine.adapter import get_engine_metadata
 from app.database.session import get_db
 from app.models.property import DatasetImportHistory, Property
 from app.schemas.common import HealthResponse
@@ -25,6 +25,7 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     )
     is_demo = latest_import.is_demonstration_data if latest_import is not None else True
 
+    engine_ver, method_ver = get_engine_metadata()
     return HealthResponse(
         status="ok",
         service="civic-atlas-api",
@@ -35,6 +36,6 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
         gis_valid_count=int(gis_valid_count),
         is_demonstration_data=bool(is_demo),
         assessment_engine_mode="member2_live",
-        engine_version=ENGINE_VERSION,
-        methodology_version=METHODOLOGY_VERSION,
+        engine_version=engine_ver,
+        methodology_version=method_ver,
     )

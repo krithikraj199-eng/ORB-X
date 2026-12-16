@@ -294,6 +294,12 @@ export function OverviewDashboardPage() {
                     Comp. delta {formatSignedInr(summary.assessable_net_tax_difference)}
                   </span>
                 </div>
+                {(summary.missing_recorded_estimated_tax_sum ?? 0) > 0 && (
+                  <div className="mt-1.5 flex items-center justify-between border-t border-whisper-lavender/70 pt-1.5 font-mono text-[10px] text-slate-violet">
+                    <span>Comp: {formatInr(summary.comparable_estimated_tax_sum ?? 0, 0)}</span>
+                    <span>Miss-rec: {formatInr(summary.missing_recorded_estimated_tax_sum ?? 0, 0)}</span>
+                  </div>
+                )}
               </CardContent>
             </Card>
 

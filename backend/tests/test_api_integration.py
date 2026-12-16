@@ -40,12 +40,14 @@ def test_dashboard_summary_and_json_nan_safety(client: TestClient) -> None:
     dash = dash_res.json()
     assert dash["total_properties"] == 500
     assert dash["total_wards"] == 20
-    assert dash["assessable_count"] == 317
-    assert dash["missing_data_count"] == 183
-    assert dash["recorded_tax_sum"] == 1509954.45
-    assert dash["estimated_tax_sum"] == 1550076.13
-    assert dash["net_tax_difference"] == 40121.68
-    assert dash["potential_additional_tax"] == 90612.39
+    assert dash["assessable_count"] == 481
+    assert dash["missing_data_count"] == 19
+    assert dash["recorded_tax_sum"] == 2626278.41
+    assert dash["estimated_tax_sum"] == 2798365.77
+    assert dash["comparable_estimated_tax_sum"] == 2700943.53
+    assert dash["missing_recorded_estimated_tax_sum"] == 97422.24
+    assert dash["assessable_net_tax_difference"] == 74665.12
+    assert dash["potential_additional_tax"] == 159560.45
     assert len(dash["ward_breakdown"]) == 20
 
     # Strict JSON validation (allow_nan=False) on full 500-row payloads
@@ -116,7 +118,7 @@ def test_audit_export_csv_and_data_upload_workflow(client: TestClient) -> None:
     assert export_res.status_code == 200
     assert "text/csv" in export_res.headers["content-type"]
     lines = [line for line in export_res.text.strip().splitlines() if line]
-    assert len(lines) == 60  # header + 59 Under-assessed rows
+    assert len(lines) == 91  # header + 90 Under-assessed rows
 
     # Validate bad CSV missing required columns
     bad_csv = b"property_id,ward_no\nBAD_1,1\n"

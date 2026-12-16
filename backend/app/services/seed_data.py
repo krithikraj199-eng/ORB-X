@@ -13,10 +13,11 @@ from sqlalchemy.orm import Session
 
 from app.assessment_engine.adapter import (
     DEFAULT_TOLERANCE_PERCENTAGE,
-    ENGINE_VERSION,
-    METHODOLOGY_VERSION,
+    ENGINE_VERSION_V2,
     PipelineRunOutput,
     RAW_INPUT_COLUMNS,
+    get_active_engine_version,
+    get_engine_metadata,
     read_member2_csv,
     run_member2_pipeline,
 )
@@ -34,6 +35,20 @@ MEMBER2_SEED_CSV_PATH = (
     / "extracted"
     / "processed_properties.csv"
 )
+_V2_EXTRACTED_CSV = (
+    Path(__file__).resolve().parents[3]
+    / "member2_integration"
+    / "extracted"
+    / "CIVIC_ATLAS_MEMBER2_FINAL_V2%20%281%29"
+    / "raw_properties.csv"
+)
+_V2_FINAL_REF_CSV = (
+    Path(__file__).resolve().parents[3]
+    / "member2_integration"
+    / "final_reference"
+    / "raw_properties.csv"
+)
+MEMBER2_V2_SEED_CSV_PATH = _V2_EXTRACTED_CSV if _V2_EXTRACTED_CSV.exists() else _V2_FINAL_REF_CSV
 
 DEMONSTRATION_NOTICE = (
     "Demonstration property roll and TN-region coordinates integrated from Member 2 engine "
@@ -60,6 +75,7 @@ def persist_pipeline_dataset(
     summary_note: str | None = None,
     is_demonstration_data: bool = True,
     replace_existing: bool = True,
+    commit: bool = True,
 ) -> tuple[DatasetImportHistory, AssessmentRun]:
     """Persist validated Member 2 pipeline output cleanly inside a single DB transaction."""
     if replace_existing:
@@ -92,14 +108,15 @@ def persist_pipeline_dataset(
     db.add(import_record)
     db.flush()
 
+    engine_ver, method_ver = get_engine_metadata()
     run_record = AssessmentRun(
         run_id=f"run-{uuid.uuid4().hex[:12]}",
         dataset_id=import_record.id,
         assessment_year=_latest_assessment_year(pipeline_output.records),
         applied_config_json=json.dumps(pipeline_output.applied_config),
         tolerance_percentage=pipeline_output.tolerance_percentage,
-        engine_version=ENGINE_VERSION,
-        methodology_version=METHODOLOGY_VERSION,
+        engine_version=engine_ver,
+        methodology_version=method_ver,
         total_properties=summary["total_properties"],
         assessable_count=summary["assessable_count"],
         missing_data_count=summary["missing_data_count"],
@@ -143,7 +160,7 @@ def persist_pipeline_dataset(
                 construction_multiplier=row.get("construction_multiplier"),
                 depreciation_percentage=row.get("depreciation_percentage"),
                 estimated_tax=row.get("estimated_tax"),
-                engine_version=ENGINE_VERSION,
+                engine_version=engine_ver,
                 computed_at=now,
             )
         )
@@ -164,9 +181,12 @@ def persist_pipeline_dataset(
             )
         )
 
-    db.commit()
-    db.refresh(import_record)
-    db.refresh(run_record)
+    if commit:
+        db.commit()
+        db.refresh(import_record)
+        db.refresh(run_record)
+    else:
+        db.flush()
     return import_record, run_record
 
 
@@ -176,7 +196,12 @@ def seed_member2_dataset(db: Session, csv_path: Path | None = None) -> int:
     if existing_count > 0:
         return existing_count
 
-    target_csv = csv_path or MEMBER2_SEED_CSV_PATH
+    if csv_path is not None:
+        target_csv = csv_path
+    elif get_active_engine_version() == ENGINE_VERSION_V2 and MEMBER2_V2_SEED_CSV_PATH.exists():
+        target_csv = MEMBER2_V2_SEED_CSV_PATH
+    else:
+        target_csv = MEMBER2_SEED_CSV_PATH
     raw_csv_df = read_member2_csv(target_csv)
     raw_subset = raw_csv_df[[col for col in RAW_INPUT_COLUMNS if col in raw_csv_df.columns]].copy()
 
@@ -240,16 +265,17 @@ def recalculate_existing_dataset(
         tolerance_percentage=tolerance_percentage,
     )
 
+    engine_ver, method_ver = get_engine_metadata()
     now = _utc_now()
-    summary = pipeline_out.summary
+    summary = pipeline_output_dict = pipeline_out.summary
     run_record = AssessmentRun(
         run_id=f"run-{uuid.uuid4().hex[:12]}",
         dataset_id=latest_import.id if latest_import else None,
         assessment_year=_latest_assessment_year(pipeline_out.records),
         applied_config_json=json.dumps(pipeline_out.applied_config),
         tolerance_percentage=pipeline_out.tolerance_percentage,
-        engine_version=ENGINE_VERSION,
-        methodology_version=METHODOLOGY_VERSION,
+        engine_version=engine_ver,
+        methodology_version=method_ver,
         total_properties=summary["total_properties"],
         assessable_count=summary["assessable_count"],
         missing_data_count=summary["missing_data_count"],
@@ -274,14 +300,14 @@ def recalculate_existing_dataset(
 
         res = assessment_by_prop_ref.get(prop.id)
         if res is None:
-            res = AssessmentResult(property_ref_id=prop.id, engine_version=ENGINE_VERSION)
+            res = AssessmentResult(property_ref_id=prop.id, engine_version=engine_ver)
             db.add(res)
         res.run_ref_id = run_record.id
         res.tax_rate = row.get("tax_rate")
         res.construction_multiplier = row.get("construction_multiplier")
         res.depreciation_percentage = row.get("depreciation_percentage")
         res.estimated_tax = row.get("estimated_tax")
-        res.engine_version = ENGINE_VERSION
+        res.engine_version = engine_ver
         res.computed_at = now
 
         audit = audit_by_prop_ref.get(prop.id)

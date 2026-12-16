@@ -306,6 +306,8 @@ def get_dashboard_summary(db: Session) -> DashboardSummaryResponse:
             "recorded_tax_sum": 0.0,
             "assessable_recorded_tax_sum": 0.0,
             "estimated_tax_sum": 0.0,
+            "comparable_estimated_tax_sum": 0.0,
+            "missing_recorded_estimated_tax_sum": 0.0,
             "net_tax_difference": 0.0,
             "assessable_net_tax_difference": 0.0,
             "potential_additional_tax": 0.0,

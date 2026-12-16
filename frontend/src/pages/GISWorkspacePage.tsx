@@ -275,6 +275,7 @@ export function GISWorkspacePage() {
   const [auditStatus, setAuditStatus] = useState(() => searchParams.get('audit_status') ?? 'all')
 
   const [basemap, setBasemap] = useState<'osm' | 'light'>('osm')
+  const [tileError, setTileError] = useState(false)
   const [enableClustering, setEnableClustering] = useState(true)
   const [showHeatmap, setShowHeatmap] = useState(false)
   const [showWardCentroids, setShowWardCentroids] = useState(false)
@@ -641,7 +642,15 @@ export function GISWorkspacePage() {
             scrollWheelZoom
             className="z-0 h-full w-full"
           >
-            <TileLayer url={activeLayer.url} attribution={activeLayer.attribution} />
+            <TileLayer
+              key={basemap}
+              url={activeLayer.url}
+              attribution={activeLayer.attribution}
+              eventHandlers={{
+                tileerror: () => setTileError(true),
+                tileload: () => setTileError(false),
+              }}
+            />
             <MapViewportController
               bounds={data?.bounds ?? null}
               flyTarget={flyTarget}
@@ -1124,6 +1133,41 @@ export function GISWorkspacePage() {
         {/* ================================================================= */}
         {/* BOTTOM-LEFT SEMANTIC LEGEND + EPSG:4326                           */}
         {/* ================================================================= */}
+        {tileError && (
+          <div
+            role="status"
+            className="pointer-events-auto absolute bottom-20 left-4 z-10 max-w-xs rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-[11px] font-medium text-amber-950 shadow-md"
+          >
+            Basemap tiles could not be loaded (offline or blocked CDN). Spatial parcel markers and audit layers remain interactive.
+          </div>
+        )}
+
+        {!loading && !error && data && data.items.length === 0 && (
+          <div
+            role="status"
+            className="pointer-events-auto absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-whisper-lavender bg-pure-white/95 p-5 text-center shadow-xl backdrop-blur-md"
+          >
+            <div className="font-brand text-base font-bold text-deep-violet-ink">
+              No GIS-Valid Parcels Match Active Filters
+            </div>
+            <p className="mt-1 max-w-xs text-xs text-slate-violet">
+              Reset ward, property category, search, or audit status filters to display spatial markers.
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                setSearch('')
+                setWard('all')
+                setPropertyType('all')
+                setAuditStatus('all')
+              }}
+              className="mt-3 h-8 bg-electric-violet text-xs font-semibold text-pure-white hover:bg-hyper-indigo"
+            >
+              Clear Map Filters
+            </Button>
+          </div>
+        )}
         <div className="pointer-events-auto absolute bottom-4 left-4 z-10 rounded-2xl border border-whisper-lavender bg-pure-white/95 p-3 shadow-lg backdrop-blur-md">
           <div className="mb-1.5 flex items-center justify-between gap-4 font-mono text-[10px] font-bold uppercase tracking-wider text-deep-violet-ink">
             <span>

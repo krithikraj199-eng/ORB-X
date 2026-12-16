@@ -180,10 +180,32 @@ export function OverviewDashboardPage() {
       }
     >
       {error && (
-        <Alert variant="destructive" className="mb-5">
-          <ShieldAlert className="h-4 w-4" />
-          <AlertTitle>Dashboard Sync Error</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
+        <Alert variant="destructive" className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <AlertTitle>Dashboard Sync Error</AlertTitle>
+              <AlertDescription>{error}</AlertDescription>
+            </div>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void loadAll()}
+            className="h-8 border-current bg-pure-white text-xs font-semibold text-deep-violet-ink"
+          >
+            Retry Sync
+          </Button>
+        </Alert>
+      )}
+
+      {!loading && summary && summary.total_properties === 0 && (
+        <Alert className="mb-5 border-hyper-indigo/25 bg-soft-lavender/35 text-deep-violet-ink">
+          <AlertTitle className="font-brand text-sm font-bold">Empty Municipal Roll (0 Parcels)</AlertTitle>
+          <AlertDescription className="text-xs text-slate-violet">
+            The database currently contains zero property records. An Administrator can ingest a validated Member 2 CSV roll from Data Management.
+          </AlertDescription>
         </Alert>
       )}
 
@@ -268,8 +290,8 @@ export function OverviewDashboardPage() {
                   <span className="rounded-md bg-soft-lavender/50 px-2 py-0.5 font-mono font-bold text-deep-violet-ink">
                     {summary.latest_run?.engine_version ?? 'member2_live'}
                   </span>
-                  <span>
-                    Net {formatSignedInr(summary.net_tax_difference)}
+                  <span title="Net difference across comparable assessable properties only">
+                    Comp. delta {formatSignedInr(summary.assessable_net_tax_difference)}
                   </span>
                 </div>
               </CardContent>

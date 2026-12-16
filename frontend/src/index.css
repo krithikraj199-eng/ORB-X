@@ -115,6 +115,20 @@
     color: var(--foreground);
     font-family: var(--font-sans);
   }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:not([tabindex='-1']):focus-visible {
+    outline: 2px solid #5145F5;
+    outline-offset: 2px;
+  }
+  .bg-electric-violet :focus-visible,
+  .bg-hyper-indigo :focus-visible {
+    outline-color: #FFFFFF;
+  }
 }
 
 .tabular-nums {

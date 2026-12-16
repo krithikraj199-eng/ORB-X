@@ -35,6 +35,7 @@ frontend/.vite/
 data/private/
 data/uploads/
 *.zip
+member2_integration/extracted/CIVIC_ATLAS_MEMBER2_FINAL_V2*/
 *.shp
 *.dbf
 *.shx

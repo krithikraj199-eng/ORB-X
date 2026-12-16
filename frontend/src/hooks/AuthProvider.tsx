@@ -11,6 +11,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthenticatedUser | null>(null)
   const [loading, setLoading] = useState(true)
   const [sessionExpired, setSessionExpired] = useState(false)
+  const [justLoggedOut, setJustLoggedOut] = useState(false)
 
   const bindUnauthorizedHandler = useCallback(async () => {
     const api = await loadApiModule()
@@ -64,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const loggedIn = await api.loginStaff(identifier, password)
       setUser(loggedIn)
       setSessionExpired(false)
+      setJustLoggedOut(false)
       return loggedIn
     },
     [bindUnauthorizedHandler]
@@ -77,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null)
       api.setInMemoryCsrfToken(null)
       setSessionExpired(false)
+      setJustLoggedOut(true)
     }
   }, [])
 
@@ -89,12 +92,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       loading,
       sessionExpired,
+      justLoggedOut,
       login,
       logout,
       refreshSession,
       clearExpiredFlag,
     }),
-    [clearExpiredFlag, loading, login, logout, refreshSession, sessionExpired, user]
+    [clearExpiredFlag, justLoggedOut, loading, login, logout, refreshSession, sessionExpired, user]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

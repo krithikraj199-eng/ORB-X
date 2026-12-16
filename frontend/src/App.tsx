@@ -70,7 +70,7 @@ function ProtectedRoute({
   children: ReactNode
   allowedRoles?: StaffRole[]
 }) {
-  const { user, loading, sessionExpired } = useAuth()
+  const { user, loading, sessionExpired, justLoggedOut } = useAuth()
   const location = useLocation()
 
   if (loading) {
@@ -78,6 +78,9 @@ function ProtectedRoute({
   }
 
   if (!user) {
+    if (justLoggedOut) {
+      return <Navigate to="/login" replace />
+    }
     const nextPath = `${location.pathname}${location.search}`
     const query = new URLSearchParams({ next: nextPath })
     if (sessionExpired) query.set('expired', '1')

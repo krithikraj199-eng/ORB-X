@@ -51,6 +51,7 @@ def get_db() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     """Create all database tables if they do not exist."""
+    from app.models import auth as _auth_models  # noqa: F401
     from app.models import property as _property_models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)

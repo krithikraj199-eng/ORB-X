@@ -21,9 +21,9 @@ import { HeroIsometricCity } from '@/components/artwork/HeroIsometricCity'
 import { SpatialAuditPreviewCard } from '@/components/artwork/SpatialAuditPreviewCard'
 import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
 import { Button } from '@/components/ui/button'
-import { formatInr, formatNumber } from '@/lib/formatters'
-import { fetchDashboardSummary } from '@/services/api'
-import type { DashboardSummaryResponse } from '@/types/property'
+import { formatNumber } from '@/lib/formatters'
+import { fetchHealth } from '@/services/api'
+import type { HealthResponse } from '@/types/property'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -179,13 +179,13 @@ export function WelcomePage() {
   const [activeCapability, setActiveCapability] = useState(0)
   const [activePreview, setActivePreview] = useState<PreviewTabId>('gis')
   const [heroArtMode, setHeroArtMode] = useState<'sculpture' | 'cad'>('sculpture')
-  const [liveSummary, setLiveSummary] = useState<DashboardSummaryResponse | null>(null)
+  const [liveHealth, setLiveHealth] = useState<HealthResponse | null>(null)
 
   useEffect(() => {
     let active = true
-    fetchDashboardSummary()
+    fetchHealth()
       .then((data) => {
-        if (active) setLiveSummary(data)
+        if (active) setLiveHealth(data)
       })
       .catch(() => {
         // Welcome page gracefully omits live numbers if backend is offline
@@ -766,8 +766,8 @@ export function WelcomePage() {
 
               <span className="inline-flex items-center gap-2 rounded-full border border-hyper-indigo/25 bg-soft-lavender/45 px-3 py-1 font-mono text-[11px] font-bold text-deep-violet-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
-                {liveSummary
-                  ? `LIVE API TELEMETRY · ${formatNumber(liveSummary.total_properties)} PARCELS · ${liveSummary.total_wards} WARDS`
+                {liveHealth
+                  ? `LIVE API TELEMETRY · ${formatNumber(liveHealth.property_count)} PARCELS · ${liveHealth.total_wards} WARDS`
                   : 'GENUINE APPLICATION CAPTURE · DEMONSTRATION DATASET (2026)'}
               </span>
             </div>
@@ -801,23 +801,23 @@ export function WelcomePage() {
                     </div>
                   ))}
 
-                  {/* Live Verified API Snapshot (never fabricated) */}
-                  {liveSummary && (
+                  {/* Public API Readiness Snapshot (never exposes protected tax figures before login) */}
+                  {liveHealth && (
                     <div className="rounded-2xl border border-hyper-indigo/20 bg-soft-lavender/30 p-4 text-xs">
                       <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-hyper-indigo">
-                        LIVE MEMBER 2 ROLL TOTALS
+                        LIVE ENGINE TELEMETRY (PUBLIC)
                       </div>
                       <div className="mt-2 grid grid-cols-2 gap-2.5">
                         <div>
-                          <div className="text-slate-violet">Assessable</div>
+                          <div className="text-slate-violet">Registered Parcels</div>
                           <div className="font-mono font-bold text-deep-violet-ink">
-                            {liveSummary.assessable_count} / {liveSummary.total_properties}
+                            {formatNumber(liveHealth.property_count)} across {liveHealth.total_wards} wards
                           </div>
                         </div>
                         <div>
-                          <div className="text-slate-violet">Potential Add. Tax</div>
-                          <div className="font-mono font-bold text-[#BE123C]">
-                            {formatInr(liveSummary.potential_additional_tax)}
+                          <div className="text-slate-violet">Assessment Engine</div>
+                          <div className="font-mono font-bold text-deep-violet-ink">
+                            {liveHealth.engine_version} ({liveHealth.assessment_year})
                           </div>
                         </div>
                       </div>

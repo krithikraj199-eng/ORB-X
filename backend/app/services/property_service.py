@@ -582,14 +582,22 @@ def export_audit_csv(
             "assessor_notes",
         ]
     )
+    def _safe_csv_text(val: str | None) -> str:
+        if not val:
+            return ""
+        cleaned = val.replace("\r", " ").replace("\n", " ")
+        if cleaned[0] in ("=", "+", "-", "@", "\t"):
+            return f"'{cleaned}"
+        return cleaned
+
     for prop, assessment, audit in rows:
         writer.writerow(
             [
-                prop.property_id,
+                _safe_csv_text(prop.property_id),
                 prop.ward_no if prop.ward_no is not None else "",
-                prop.property_type or "",
-                prop.construction_type or "",
-                prop.usage_type or "",
+                _safe_csv_text(prop.property_type),
+                _safe_csv_text(prop.construction_type),
+                _safe_csv_text(prop.usage_type),
                 prop.built_up_area_sqft if prop.built_up_area_sqft is not None else "",
                 prop.building_age if prop.building_age is not None else "",
                 prop.assessment_year if prop.assessment_year is not None else "",
@@ -606,12 +614,12 @@ def export_audit_csv(
                 audit.discrepancy_percentage
                 if audit and audit.discrepancy_percentage is not None
                 else "",
-                audit.audit_status if audit else "Missing data",
-                audit.audit_priority if audit else "Needs Verification",
-                audit.audit_reason if audit else "",
+                _safe_csv_text(audit.audit_status if audit else "Missing data"),
+                _safe_csv_text(audit.audit_priority if audit else "Needs Verification"),
+                _safe_csv_text(audit.audit_reason if audit else ""),
                 prop.gis_valid,
-                audit.verification_status if audit else "Unreviewed",
-                audit.assessor_notes if audit and audit.assessor_notes else "",
+                _safe_csv_text(audit.verification_status if audit else "Unreviewed"),
+                _safe_csv_text(audit.assessor_notes if audit else ""),
             ]
         )
     return output.getvalue()

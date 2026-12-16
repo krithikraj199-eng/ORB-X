@@ -1,9 +1,12 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import { AuthProvider } from '@/hooks/AuthProvider'
 import { PreferencesProvider } from '@/hooks/PreferencesProvider'
+import { useAuth } from '@/hooks/useAuth'
 import { usePreferences } from '@/hooks/usePreferences'
+import type { StaffRole } from '@/types/property'
 
 const WelcomePage = lazy(() =>
   import('@/pages/WelcomePage').then((m) => ({ default: m.WelcomePage }))
@@ -60,6 +63,56 @@ function RouteLoadingFallback() {
   )
 }
 
+function ProtectedRoute({
+  children,
+  allowedRoles,
+}: {
+  children: ReactNode
+  allowedRoles?: StaffRole[]
+}) {
+  const { user, loading, sessionExpired } = useAuth()
+  const location = useLocation()
+
+  if (loading) {
+    return <RouteLoadingFallback />
+  }
+
+  if (!user) {
+    const nextPath = `${location.pathname}${location.search}`
+    const query = new URLSearchParams({ next: nextPath })
+    if (sessionExpired) query.set('expired', '1')
+    return <Navigate to={`/login?${query.toString()}`} replace />
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-frost-grey px-6">
+        <div className="max-w-md space-y-4 rounded-3xl border border-whisper-lavender bg-pure-white p-8 text-center shadow-sm">
+          <div className="mx-auto inline-flex rounded-full bg-status-flagged-bg px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-status-flagged-ink">
+            HTTP 403 · ROLE RESTRICTED
+          </div>
+          <h1 className="font-brand text-2xl font-bold text-deep-violet-ink">
+            Insufficient Role Permissions
+          </h1>
+          <p className="text-sm text-slate-violet">
+            Your signed-in role (<strong>{user.role}</strong>) does not have permission to open this operational module. Required role: <strong>{allowedRoles.join(' or ')}</strong>.
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/app/overview"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-electric-violet px-5 text-sm font-semibold text-pure-white transition-colors hover:bg-hyper-indigo"
+            >
+              Return to Overview Dashboard
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return <>{children}</>
+}
+
 function AppRoutes() {
   const { preferences } = usePreferences()
   return (
@@ -69,13 +122,62 @@ function AppRoutes() {
           <Routes>
             <Route path="/" element={<WelcomePage />} />
             <Route path="/login" element={<StaffLoginPage />} />
-            <Route path="/app/overview" element={<OverviewDashboardPage />} />
-            <Route path="/app/gis" element={<GISWorkspacePage />} />
-            <Route path="/app/properties" element={<PropertyRecordsPage />} />
-            <Route path="/app/assessments" element={<TaxAssessmentStudioPage />} />
-            <Route path="/app/audit" element={<AuditCentrePage />} />
-            <Route path="/app/data" element={<DataManagementPage />} />
-            <Route path="/app/settings" element={<SettingsPage />} />
+            <Route
+              path="/app/overview"
+              element={
+                <ProtectedRoute>
+                  <OverviewDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/gis"
+              element={
+                <ProtectedRoute>
+                  <GISWorkspacePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/properties"
+              element={
+                <ProtectedRoute>
+                  <PropertyRecordsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/assessments"
+              element={
+                <ProtectedRoute>
+                  <TaxAssessmentStudioPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/audit"
+              element={
+                <ProtectedRoute>
+                  <AuditCentrePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/data"
+              element={
+                <ProtectedRoute allowedRoles={['Administrator']}>
+                  <DataManagementPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/app/settings"
+              element={
+                <ProtectedRoute>
+                  <SettingsPage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
@@ -87,9 +189,11 @@ function AppRoutes() {
 export function App() {
   return (
     <LazyMotion features={domAnimation}>
-      <PreferencesProvider>
-        <AppRoutes />
-      </PreferencesProvider>
+      <AuthProvider>
+        <PreferencesProvider>
+          <AppRoutes />
+        </PreferencesProvider>
+      </AuthProvider>
     </LazyMotion>
   )
 }

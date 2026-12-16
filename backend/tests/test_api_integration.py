@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app.database.session import configure_database
+from app.database.session import SessionLocal, configure_database
 from app.main import app
+from app.services.auth_service import create_staff_user
 
 
 @pytest.fixture()
@@ -15,6 +16,21 @@ def client(tmp_path: Path):
     db_file = tmp_path / "api_integration.db"
     configure_database(f"sqlite:///{db_file}")
     with TestClient(app) as test_client:
+        with SessionLocal() as db:
+            create_staff_user(
+                db,
+                username="test_admin",
+                email="test_admin@civic.local",
+                full_name="Test Administrator",
+                role="Administrator",
+                password="EphemeralTestPassword!2026",
+            )
+        login_res = test_client.post(
+            "/api/auth/login",
+            json={"identifier": "test_admin", "password": "EphemeralTestPassword!2026"},
+        )
+        assert login_res.status_code == 200
+        test_client.headers.update({"X-CSRF-Token": login_res.json()["csrf_token"]})
         yield test_client
 
 

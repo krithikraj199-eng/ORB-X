@@ -1,17 +1,19 @@
 """CIVIC ATLAS FastAPI application entry point."""
 
-import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.admin import admin_router
 from app.api.analytics import dashboard_router, gis_router
+from app.api.auth import auth_router
 from app.api.data import data_router
 from app.api.health import router as health_router
 from app.api.operations import assessment_router, audit_router
 from app.api.properties import router as properties_router
+from app.core.config import get_settings
 from app.database.session import SessionLocal, init_db
 from app.services.seed_data import seed_member2_dataset
 
@@ -24,6 +26,8 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+settings = get_settings()
+
 app = FastAPI(
     title="CIVIC ATLAS — Municipal Property Tax GIS API",
     version="1.0.0",
@@ -34,16 +38,25 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-raw_origins = os.getenv("CIVIC_ATLAS_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
-allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization"],
+    allow_headers=["Content-Type", "X-CSRF-Token", "Authorization"],
 )
+
+
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault(
+        "Permissions-Policy", "geolocation=(), camera=(), microphone=()"
+    )
+    return response
 
 
 @app.exception_handler(HTTPException)
@@ -56,6 +69,8 @@ async def structured_http_exception_handler(_request: Request, exc: HTTPExceptio
 
 
 app.include_router(health_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(admin_router, prefix="/api")
 app.include_router(properties_router, prefix="/api")
 app.include_router(dashboard_router, prefix="/api")
 app.include_router(gis_router, prefix="/api")

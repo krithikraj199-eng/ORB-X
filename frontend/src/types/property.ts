@@ -290,3 +290,69 @@ export interface DataUploadResponse {
 export interface DataHistoryResponse {
   items: DatasetImportRecord[]
 }
+
+export type StaffRole = 'Administrator' | 'Municipal Assessor' | 'Auditor / Viewer'
+
+export interface AuthenticatedUser {
+  id: number
+  username: string
+  email: string
+  full_name: string
+  role: StaffRole
+  is_active: boolean
+  csrf_token: string
+  permissions: string[]
+  session_expires_at: string | null
+  last_login_at: string | null
+}
+
+export interface StaffUserSummary {
+  id: number
+  username: string
+  email: string
+  full_name: string
+  role: StaffRole
+  is_active: boolean
+  created_at: string
+  last_login_at: string | null
+}
+
+export interface StaffUserListResponse {
+  items: StaffUserSummary[]
+}
+
+export interface CreateStaffUserPayload {
+  username: string
+  email: string
+  full_name: string
+  role: StaffRole
+  password: string
+}
+
+export interface UpdateStaffUserPayload {
+  full_name?: string
+  role?: StaffRole
+  is_active?: boolean
+  reset_password?: string
+}
+
+export interface ActivityLogEntry {
+  id: number
+  user_id: number | null
+  username: string
+  role: string | null
+  action: string
+  resource_type: string | null
+  resource_id: string | null
+  result: string
+  detail: string | null
+  ip_address: string | null
+  created_at: string
+}
+
+export interface ActivityLogResponse {
+  total: number
+  page: number
+  page_size: number
+  items: ActivityLogEntry[]
+}

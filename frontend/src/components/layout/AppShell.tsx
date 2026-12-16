@@ -6,26 +6,30 @@ import {
   ChevronRight,
   Database,
   LayoutDashboard,
+  LogOut,
   Map as MapIcon,
   Menu,
   Settings,
   ShieldCheck,
 } from 'lucide-react'
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
 
 import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { useAuth } from '@/hooks/useAuth'
 import { useHealth } from '@/hooks/useHealth'
 import { usePreferences } from '@/hooks/usePreferences'
 import { cn } from '@/lib/utils'
+import type { StaffRole } from '@/types/property'
 
 interface NavItem {
   label: string
   to: string
   icon: typeof LayoutDashboard
   badge?: string
+  roles?: StaffRole[]
 }
 
 const PRIMARY_NAV: NavItem[] = [
@@ -34,7 +38,7 @@ const PRIMARY_NAV: NavItem[] = [
   { label: 'Property Records', to: '/app/properties', icon: Building2 },
   { label: 'Tax Assessment', to: '/app/assessments', icon: Calculator },
   { label: 'Audit Centre', to: '/app/audit', icon: ShieldCheck },
-  { label: 'Data Management', to: '/app/data', icon: Database },
+  { label: 'Data Management', to: '/app/data', icon: Database, roles: ['Administrator'] },
 ]
 
 interface AppShellProps {
@@ -54,22 +58,36 @@ export function AppShell({
   defaultCollapsed,
   fullBleed = false,
 }: AppShellProps) {
+  const navigate = useNavigate()
+  const { user, logout } = useAuth()
   const { preferences } = usePreferences()
   const [collapsed, setCollapsed] = useState(
     defaultCollapsed ?? preferences.defaultSidebarCollapsed
   )
   const [mobileOpen, setMobileOpen] = useState(false)
   const { health, loading: healthLoading, error: healthError } = useHealth()
-  const initials = preferences.assessorLabel
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('') || 'MA'
+  const displayName = user?.full_name || preferences.assessorLabel
+  const roleLabel = user?.role ?? 'Staff Session'
+  const initials =
+    displayName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('') || 'MA'
+
+  const visibleNav = PRIMARY_NAV.filter(
+    (item) => !item.roles || (user && item.roles.includes(user.role))
+  )
+
+  const handleSignOut = async () => {
+    await logout()
+    navigate('/login', { replace: true })
+  }
 
   const renderNavLinks = (isCollapsed: boolean, onNavigate?: () => void) => (
     <nav aria-label="Primary Sidebar Navigation" className="flex flex-col gap-1 px-3">
-      {PRIMARY_NAV.map((item) => {
+      {visibleNav.map((item) => {
         const Icon = item.icon
         const link = (
           <NavLink
@@ -158,10 +176,9 @@ export function AppShell({
             {!collapsed && <span>Settings</span>}
           </NavLink>
 
-          <Link
-            to="/login"
+          <div
             className={cn(
-              'flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5 transition-colors hover:bg-white/15',
+              'flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5',
               collapsed && 'justify-center px-1.5'
             )}
           >
@@ -169,16 +186,29 @@ export function AppShell({
               {initials}
             </span>
             {!collapsed && (
-              <span className="flex min-w-0 flex-col">
+              <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-xs font-semibold text-pure-white">
-                  {preferences.assessorLabel}
+                  {displayName}
                 </span>
                 <span className="truncate font-mono text-[10px] text-soft-lavender/80">
-                  Demo Workspace Session
+                  {roleLabel}
                 </span>
               </span>
             )}
-          </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            aria-label="Sign Out"
+            className={cn(
+              'flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-soft-lavender transition-colors hover:bg-white/15 hover:text-pure-white',
+              collapsed && 'justify-center px-0'
+            )}
+          >
+            <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {!collapsed && <span>Sign Out</span>}
+          </button>
         </div>
       </aside>
 
@@ -204,7 +234,30 @@ export function AppShell({
                     <CivicAtlasLogo variant="on-indigo" />
                   </SheetTitle>
                 </SheetHeader>
-                <div className="py-4">{renderNavLinks(false, () => setMobileOpen(false))}</div>
+                <div className="flex h-[calc(100%-70px)] flex-col justify-between py-4">
+                  {renderNavLinks(false, () => setMobileOpen(false))}
+                  <div className="space-y-2 border-t border-white/15 px-3 pt-3">
+                    <NavLink
+                      to="/app/settings"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-soft-lavender hover:bg-white/10 hover:text-pure-white"
+                    >
+                      <Settings className="h-4 w-4" aria-hidden="true" />
+                      <span>Settings</span>
+                    </NavLink>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false)
+                        void handleSignOut()
+                      }}
+                      className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-soft-lavender hover:bg-white/15 hover:text-pure-white"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      <span>Sign Out ({roleLabel})</span>
+                    </button>
+                  </div>
+                </div>
               </SheetContent>
             </Sheet>
 

@@ -1,21 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { isAxiosError } from 'axios'
 import gsap from 'gsap'
 import {
   ArrowLeft,
   ArrowRight,
   Building2,
-  Info,
+  Eye,
+  EyeOff,
   LayoutDashboard,
+  LockKeyhole,
   MapPin,
   ShieldCheck,
 } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { LoginIsometricSculpture } from '@/components/artwork/LoginIsometricSculpture'
 import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useAuth } from '@/hooks/useAuth'
 
 const DESTINATION_MODULES = [
   {
@@ -42,13 +46,32 @@ const DESTINATION_MODULES = [
 
 export function StaffLoginPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const { user, loading: authLoading, login, clearExpiredFlag } = useAuth()
   const leftStageRef = useRef<HTMLDivElement | null>(null)
 
-  const [assessorLabel, setAssessorLabel] = useState('Municipal Assessor')
+  const [identifier, setIdentifier] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [destination, setDestination] = useState<string>('/app/overview')
-  const [rememberLabel, setRememberLabel] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+
+  const expiredParam = searchParams.get('expired') === '1'
+  const rawNext = searchParams.get('next')
+  const isSafeInternalNext =
+    Boolean(rawNext) &&
+    rawNext!.startsWith('/app/') &&
+    !rawNext!.startsWith('//') &&
+    !rawNext!.includes('\\') &&
+    !rawNext!.includes('://')
+  const safeNextTarget = isSafeInternalNext ? rawNext! : destination
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      navigate(safeNextTarget, { replace: true })
+    }
+  }, [authLoading, navigate, safeNextTarget, user])
 
   useEffect(() => {
     const stage = leftStageRef.current
@@ -111,25 +134,43 @@ export function StaffLoginPage() {
     return () => mm.revert()
   }, [])
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    const trimmed = assessorLabel.trim()
-    if (!trimmed) {
-      setError('Enter an assessor display name or municipal badge label to open the demo workspace.')
+    const trimmedId = identifier.trim()
+    if (!trimmedId) {
+      setError('Enter your municipal username or staff email address.')
       return
     }
-    setError(null)
-    setSubmitting(true)
-    if (rememberLabel) {
-      try {
-        window.sessionStorage.setItem('civic_atlas_demo_assessor', trimmed)
-      } catch {
-        // ignore storage restriction cleanly
-      }
+    if (!password) {
+      setError('Enter your account password.')
+      return
     }
-    window.setTimeout(() => {
-      navigate(destination)
-    }, 180)
+
+    setError(null)
+    clearExpiredFlag()
+    setSubmitting(true)
+    try {
+      await login(trimmedId, password)
+      navigate(safeNextTarget, { replace: true })
+    } catch (err) {
+      if (isAxiosError(err)) {
+        const apiMessage =
+          (err.response?.data as { error?: { message?: string } } | undefined)?.error?.message
+        if (err.response?.status === 429) {
+          setError(
+            apiMessage || 'Too many failed login attempts. Wait a few minutes before retrying.'
+          )
+        } else if (err.response?.status === 401) {
+          setError(apiMessage || 'Invalid username/email or password.')
+        } else {
+          setError(apiMessage || 'Authentication service is unavailable. Verify FastAPI status.')
+        }
+      } else {
+        setError('Unable to complete sign-in. Verify backend connectivity.')
+      }
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -157,7 +198,7 @@ export function StaffLoginPage() {
           </Link>
         </div>
 
-        {/* Full Sculpture on Desktop, Compact Editorial Visual on Mobile */}
+        {/* Isometric Architectural Sculpture */}
         <div className="my-4 flex items-center justify-center lg:my-10">
           <div className="login-sculpture-wrap w-full max-w-[230px] sm:max-w-[300px] lg:max-w-[420px]">
             <LoginIsometricSculpture className="h-auto w-full" />
@@ -168,12 +209,12 @@ export function StaffLoginPage() {
           <span>Conceptual municipal architecture illustration</span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-bold text-pure-white">
             <span className="h-2 w-2 rounded-full bg-solar-orange" />
-            DEMO.READY
+            STAFF.AUTH
           </span>
         </div>
       </section>
 
-      {/* Right Demo Workspace Access Panel */}
+      {/* Right Authenticated Staff Sign-In Panel */}
       <section className="flex flex-col justify-between bg-pure-white p-6 sm:p-8 lg:p-12">
         <div className="hidden justify-end lg:flex">
           <Link
@@ -188,127 +229,163 @@ export function StaffLoginPage() {
         <div className="mx-auto w-full max-w-md space-y-6 py-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-hyper-indigo/25 bg-soft-lavender/50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-deep-violet-ink">
-              LOCAL WORKSPACE SESSION
+              <LockKeyhole className="h-3 w-3 text-hyper-indigo" aria-hidden="true" />
+              ARGON2ID · HTTPONLY SESSION
             </span>
             <h1 className="mt-3 font-brand text-3xl font-bold tracking-tight text-deep-violet-ink">
-              Demo Workspace Access
+              Municipal Staff Sign In
             </h1>
             <p className="mt-1.5 text-sm text-slate-violet">
-              Open the integrated CIVIC ATLAS geospatial workspace and Member 2 tax audit queue.
+              Sign in with your provisioned municipal staff credentials to access property rolls, GIS intelligence, and Member 2 tax audits.
             </p>
           </div>
 
-          <Alert className="border-hyper-indigo/25 bg-frost-grey text-deep-violet-ink">
-            <Info className="h-4 w-4 text-hyper-indigo" />
-            <AlertTitle className="text-xs font-bold uppercase tracking-wider text-hyper-indigo">
-              Demonstration Access Disclosure
-            </AlertTitle>
-            <AlertDescription className="text-xs leading-relaxed text-slate-violet">
-              Production password authentication is intentionally disabled in this local evaluation build. No hardcoded secrets or credentials are used or stored.
-            </AlertDescription>
-          </Alert>
+          {expiredParam && !error && (
+            <Alert className="border-amber-300 bg-amber-50 text-amber-950">
+              <AlertTitle className="text-xs font-bold uppercase tracking-wider">
+                Session Expired
+              </AlertTitle>
+              <AlertDescription className="text-xs">
+                Your server session expired or was signed out. Authenticate again to resume.
+              </AlertDescription>
+            </Alert>
+          )}
 
           {error && (
             <Alert
-              id="assessor-label-error"
+              id="login-form-error"
+              role="alert"
               className="border-status-flagged/35 bg-status-flagged-bg text-status-flagged-ink"
             >
               <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
             </Alert>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
               <label
-                htmlFor="assessor-label"
+                htmlFor="login-identifier"
                 className="block text-sm font-semibold text-deep-violet-ink"
               >
-                Assessor Display Label
+                Username or Staff Email
               </label>
               <Input
-                id="assessor-label"
-                name="assessorLabel"
-                value={assessorLabel}
+                id="login-identifier"
+                name="identifier"
+                type="text"
+                autoComplete="username"
+                value={identifier}
                 onChange={(e) => {
-                  setAssessorLabel(e.target.value)
+                  setIdentifier(e.target.value)
                   if (error) setError(null)
                 }}
                 aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'assessor-label-error' : undefined}
-                placeholder="e.g. Municipal Assessor · Ward Audit Team"
+                aria-describedby={error ? 'login-form-error' : undefined}
+                placeholder="username or staff@municipality.gov"
                 className="h-11 border-whisper-lavender bg-frost-grey/60 text-sm"
               />
             </div>
 
-            <div className="space-y-2">
-              <span className="block text-sm font-semibold text-deep-violet-ink">
-                Starting Workspace Module
-              </span>
-              <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Starting Workspace Module">
-                {DESTINATION_MODULES.map(({ path, label, Icon }) => {
-                  const active = destination === path
-                  return (
-                    <button
-                      key={path}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setDestination(path)}
-                      className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
-                        active
-                          ? 'border-electric-violet bg-soft-lavender/45 text-deep-violet-ink shadow-xs'
-                          : 'border-whisper-lavender bg-pure-white text-slate-violet hover:bg-frost-grey'
-                      }`}
-                    >
-                      <Icon
-                        className={`h-4 w-4 shrink-0 ${
-                          active ? 'text-electric-violet' : 'text-muted-mist'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{label}</span>
-                    </button>
-                  )
-                })}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="login-password"
+                className="block text-sm font-semibold text-deep-violet-ink"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Input
+                  id="login-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                    if (error) setError(null)
+                  }}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'login-form-error' : undefined}
+                  placeholder="Enter staff password"
+                  className="h-11 border-whisper-lavender bg-frost-grey/60 pr-11 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-violet transition-colors hover:bg-soft-lavender/40 hover:text-deep-violet-ink"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
               </div>
             </div>
 
-            <label className="flex min-h-[40px] cursor-pointer items-center gap-2.5 text-xs text-slate-violet">
-              <input
-                type="checkbox"
-                checked={rememberLabel}
-                onChange={(e) => setRememberLabel(e.target.checked)}
-                className="h-4 w-4 rounded border-whisper-lavender accent-electric-violet"
-              />
-              <span>Remember assessor label for this browser tab session</span>
-            </label>
+            {!rawNext && (
+              <div className="space-y-2 pt-1">
+                <span className="block text-sm font-semibold text-deep-violet-ink">
+                  Starting Workspace Module
+                </span>
+                <div
+                  className="grid grid-cols-2 gap-2"
+                  role="radiogroup"
+                  aria-label="Starting Workspace Module"
+                >
+                  {DESTINATION_MODULES.map(({ path, label, Icon }) => {
+                    const active = destination === path
+                    return (
+                      <button
+                        key={path}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setDestination(path)}
+                        className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
+                          active
+                            ? 'border-electric-violet bg-soft-lavender/45 text-deep-violet-ink shadow-xs'
+                            : 'border-whisper-lavender bg-pure-white text-slate-violet hover:bg-frost-grey'
+                        }`}
+                      >
+                        <Icon
+                          className={`h-4 w-4 shrink-0 ${
+                            active ? 'text-electric-violet' : 'text-muted-mist'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
 
-            <div className="space-y-2.5 pt-1">
+            <div className="pt-2">
               <Button
                 type="submit"
                 disabled={submitting}
                 className="min-h-[46px] w-full rounded-xl bg-electric-violet font-semibold text-pure-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-hyper-indigo active:scale-[0.985]"
               >
-                <span>
-                  {submitting ? 'Opening Workspace...' : 'Enter Demo Workspace'}
-                </span>
+                <span>{submitting ? 'Authenticating Session...' : 'Sign In to Workspace'}</span>
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => navigate('/app/gis')}
-                className="min-h-[44px] w-full rounded-xl border-whisper-lavender text-xs font-semibold text-deep-violet-ink hover:bg-frost-grey"
-              >
-                Skip Directly to GIS Intelligence Map
               </Button>
             </div>
           </form>
+
+          <p className="rounded-xl border border-whisper-lavender bg-frost-grey/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-violet">
+            Public self-registration is disabled. Initial administrator accounts are provisioned locally via{' '}
+            <code className="font-mono font-semibold text-deep-violet-ink">
+              python -m app.cli create-admin
+            </code>
+            .
+          </p>
         </div>
 
         <p className="text-center font-mono text-[11px] text-muted-mist">
-          Demo Workspace Access · Local SQLite Demonstration Roll (500 Properties)
+          Server-Side RBAC · HttpOnly Session + CSRF Protection
         </p>
       </section>
     </div>

@@ -59,7 +59,15 @@ Latest `npm run build` (`tsc -b && vite build`, **`1.33 s`**) after clean `oxlin
 
 ---
 
-## 4. Measured Production Runtime Metrics (`vite preview` @ `1440 × 900`)
+## 4. Phase 4 Authentication Bundle Optimization (`v0.4.0-secure-platform`)
+Adding eager API imports to root `AuthProvider` initially pulled `axios` into the main entry chunk (`348.00 kB` -> `412.66 kB`). Switching `AuthProvider.tsx` to lazy-load `@/services/api` via dynamic `import('@/services/api')` only when an active `civic_atlas_csrf` session hint exists or when `login()` / `logout()` is invoked restored the lean main bundle while keeping full CSRF, session-expiry, and Recharts/Leaflet code splitting intact:
+- **Optimized Main Entry JS (`index-DRxTO0i1.js`):** **`351.10 kB`** (`115.83 kB` gzip) — **`−61.56 kB` (`−14.9%`)** vs unoptimized Phase 4 build (`412.66 kB`)
+- **Deferred API/HTTP Client Chunks (`axios-CeBWbrF9.js` + `api-MgPfcWuj.js`):** **`58.53 kB` + `3.40 kB`** loaded cleanly on demand
+- **Production Build Time:** **`1.57 s`** (`0` chunk warnings)
+
+---
+
+## 5. Measured Production Runtime Metrics (`vite preview` @ `1440 × 900`)
 Measured cleanly via headless Google Chrome Playwright PerformanceObserver against Phase 2 production `dist/` served on `http://127.0.0.1:4173/`:
 - **Total JS Transferred on `/`:** **`204.78 kB`** (`rechartsLoadedOnWelcome: false`, `leafletLoadedOnWelcome: false`)
 - **Total CSS Transferred on `/`:** **`13.98 kB`**

@@ -53,6 +53,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { useAuth } from '@/hooks/useAuth'
 import { usePreferences } from '@/hooks/usePreferences'
 import {
   formatInr,
@@ -80,6 +81,8 @@ const VERIFICATION_OPTIONS: VerificationStatus[] = [
 ]
 
 export function AuditCentrePage() {
+  const { user } = useAuth()
+  const canVerifyFindings = user?.role === 'Administrator' || user?.role === 'Municipal Assessor'
   const { preferences } = usePreferences()
   const [searchParams] = useSearchParams()
 
@@ -520,7 +523,7 @@ export function AuditCentrePage() {
                         className="h-8 border-whisper-lavender text-xs font-semibold"
                       >
                         <FilePenLine className="mr-1 h-3.5 w-3.5" />
-                        Verify
+                        {canVerifyFindings ? 'Verify' : 'Inspect'}
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -589,6 +592,7 @@ export function AuditCentrePage() {
                   Human Verification Status
                 </label>
                 <Select
+                  disabled={!canVerifyFindings}
                   value={nextVerification}
                   onValueChange={(v) => setNextVerification(v as VerificationStatus)}
                 >
@@ -615,22 +619,29 @@ export function AuditCentrePage() {
                 <textarea
                   id="assessor-notes-input"
                   rows={4}
+                  disabled={!canVerifyFindings}
                   value={assessorNotes}
                   onChange={(e) => setAssessorNotes(e.target.value)}
                   placeholder="Enter physical inspection remarks, built-up measurement notes, or appeal context..."
-                  className="w-full rounded-xl border border-whisper-lavender bg-pure-white p-3 text-xs text-deep-violet-ink focus:border-hyper-indigo focus:outline-none"
+                  className="w-full rounded-xl border border-whisper-lavender bg-pure-white p-3 text-xs text-deep-violet-ink focus:border-hyper-indigo focus:outline-none disabled:bg-frost-grey disabled:text-slate-violet"
                 />
               </div>
 
-              <Button
-                type="button"
-                disabled={saving}
-                onClick={() => void handleSaveVerification()}
-                className="w-full bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
-              >
-                <CheckCircle2 className="mr-1.5 h-4 w-4" />
-                {saving ? 'Saving Verification...' : 'Save Human Verification'}
-              </Button>
+              {canVerifyFindings ? (
+                <Button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void handleSaveVerification()}
+                  className="w-full bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+                >
+                  <CheckCircle2 className="mr-1.5 h-4 w-4" />
+                  {saving ? 'Saving Verification...' : 'Save Human Verification'}
+                </Button>
+              ) : (
+                <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-[11px] text-amber-900">
+                  Read-only access: your role (<strong>{user?.role}</strong>) can inspect and export audit findings but cannot modify verification decisions.
+                </div>
+              )}
 
               {activeRow.gis_valid && (
                 <Button

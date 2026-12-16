@@ -39,12 +39,15 @@ import {
   fetchPropertyDetail,
   runAssessmentEngine,
 } from '@/services/api'
+import { useAuth } from '@/hooks/useAuth'
 import type {
   AssessmentResultsResponse,
   PropertySummary,
 } from '@/types/property'
 
 export function TaxAssessmentStudioPage() {
+  const { user } = useAuth()
+  const canExecuteAssessment = user?.role === 'Administrator' || user?.role === 'Municipal Assessor'
   const [searchParams] = useSearchParams()
   const [data, setData] = useState<AssessmentResultsResponse | null>(null)
   const [focusedParcel, setFocusedParcel] = useState<PropertySummary | null>(null)
@@ -144,13 +147,22 @@ export function TaxAssessmentStudioPage() {
           </div>
           <Button
             type="button"
-            disabled={running}
+            disabled={running || !canExecuteAssessment}
+            title={
+              canExecuteAssessment
+                ? 'Execute Member 2 assessment engine'
+                : 'Read-only access (Auditor / Viewer role cannot execute assessments)'
+            }
             onClick={() => void handleRunAssessment()}
             size="sm"
-            className="h-9 bg-electric-violet px-4 font-semibold text-pure-white hover:bg-hyper-indigo"
+            className="h-9 bg-electric-violet px-4 font-semibold text-pure-white hover:bg-hyper-indigo disabled:opacity-50"
           >
             <Play className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-            {running ? 'Running Engine...' : 'Run Assessment'}
+            {!canExecuteAssessment
+              ? 'Read-Only Role'
+              : running
+                ? 'Running Engine...'
+                : 'Run Assessment'}
           </Button>
           <Button
             variant="outline"

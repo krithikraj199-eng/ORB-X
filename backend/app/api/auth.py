@@ -87,6 +87,9 @@ def _enforce_same_origin_login(request: Request) -> None:
     host = request.headers.get("host")
     if host:
         allowed_origins.add(f"{request.url.scheme}://{host}")
+        forwarded_proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+        if forwarded_proto in {"http", "https"}:
+            allowed_origins.add(f"{forwarded_proto}://{host}")
 
     origin = (request.headers.get("origin") or "").strip().rstrip("/")
     if origin and origin not in allowed_origins:

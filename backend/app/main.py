@@ -4,7 +4,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.admin import admin_router
 from app.api.analytics import dashboard_router, gis_router
@@ -49,6 +50,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def security_headers_middleware(request: Request, call_next):
+    current = get_settings()
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
@@ -56,6 +58,17 @@ async def security_headers_middleware(request: Request, call_next):
     response.headers.setdefault(
         "Permissions-Policy", "geolocation=(), camera=(), microphone=()"
     )
+    response.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com data:; "
+        "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; "
+        "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    )
+    if current.is_production and current.cookie_secure:
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
     return response
 
 
@@ -77,3 +90,20 @@ app.include_router(gis_router, prefix="/api")
 app.include_router(data_router, prefix="/api")
 app.include_router(assessment_router, prefix="/api")
 app.include_router(audit_router, prefix="/api")
+
+_dist_dir = settings.frontend_dist_dir.resolve()
+_index_html = _dist_dir / "index.html"
+if settings.serve_frontend and _index_html.is_file():
+    _assets_dir = _dist_dir / "assets"
+    if _assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa_or_static(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        if full_path:
+            candidate = (_dist_dir / full_path).resolve()
+            if candidate.is_relative_to(_dist_dir) and candidate.is_file():
+                return FileResponse(candidate)
+        return FileResponse(_index_html)

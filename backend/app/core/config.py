@@ -2,6 +2,7 @@
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
 
@@ -40,6 +41,8 @@ class SecuritySettings:
     login_max_attempts: int
     login_window_seconds: int
     max_upload_bytes: int
+    serve_frontend: bool
+    frontend_dist_dir: Path
 
 
 def get_settings() -> SecuritySettings:
@@ -64,6 +67,10 @@ def get_settings() -> SecuritySettings:
     )
 
     cookie_secure = _parse_bool(os.getenv("CIVIC_ATLAS_COOKIE_SECURE"), default=is_prod)
+    serve_frontend = _parse_bool(os.getenv("CIVIC_ATLAS_SERVE_FRONTEND"), default=is_prod)
+    default_dist = Path(__file__).resolve().parents[3] / "frontend" / "dist"
+    raw_dist = os.getenv("CIVIC_ATLAS_FRONTEND_DIST_DIR")
+    frontend_dist_dir = Path(raw_dist).expanduser() if raw_dist else default_dist
 
     return SecuritySettings(
         env=env,
@@ -77,4 +84,6 @@ def get_settings() -> SecuritySettings:
         login_max_attempts=_parse_int(os.getenv("CIVIC_ATLAS_LOGIN_MAX_ATTEMPTS"), 5, minimum=1),
         login_window_seconds=_parse_int(os.getenv("CIVIC_ATLAS_LOGIN_WINDOW_SECONDS"), 300, minimum=10),
         max_upload_bytes=_parse_int(os.getenv("CIVIC_ATLAS_MAX_UPLOAD_BYTES"), 10 * 1024 * 1024, minimum=1024),
+        serve_frontend=serve_frontend,
+        frontend_dist_dir=frontend_dist_dir,
     )

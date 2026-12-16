@@ -23,6 +23,9 @@ def configure_database(database_url: str | None = None) -> Engine:
     """Bind SQLAlchemy engine and SessionLocal to the target database URL."""
     global engine
     url = database_url or os.getenv("CIVIC_ATLAS_DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
+    if url.startswith("sqlite:///") and not url.startswith("sqlite:///:memory:"):
+        db_path = Path(url.removeprefix("sqlite:///"))
+        db_path.parent.mkdir(parents=True, exist_ok=True)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine = create_engine(url, connect_args=connect_args, future=True)
 

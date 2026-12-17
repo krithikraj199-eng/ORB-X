@@ -22,12 +22,11 @@ class AuthContext:
 
 
 def extract_client_ip(request: Request) -> str:
-    """Resolve client IP from X-Forwarded-For only if set by proxy, else socket peer."""
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        first_hop = forwarded.split(",")[0].strip()
-        if first_hop:
-            return first_hop[:64]
+    """Resolve client IP from ASGI peer already validated by Uvicorn ProxyHeadersMiddleware.
+
+    Never reads raw client-supplied X-Forwarded-For directly inside handlers, preventing
+    callers from spoofing arbitrary leftmost IPs to bypass login rate limiting.
+    """
     if request.client and request.client.host:
         return request.client.host[:64]
     return "unknown"

@@ -437,3 +437,31 @@ def test_cross_site_login_live_revocation_role_downgrade_and_pw_change(tmp_path:
             assert staff_client.get("/api/properties").status_code == 401
             assert staff_client.get("/api/auth/me").status_code == 401
 
+
+def test_spoofed_forwarded_headers_cannot_bypass_login_rate_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CIVIC_ATLAS_LOGIN_MAX_ATTEMPTS", "2")
+    monkeypatch.setenv("CIVIC_ATLAS_LOGIN_WINDOW_SECONDS", "300")
+
+    with _build_client(tmp_path, "xff_spoof.db") as client:
+        _seed_three_roles()
+        # IP threshold = max_attempts * 3 = 6 across distinct identifiers.
+        # Rotating X-Forwarded-For on every request must NOT evade per-IP throttling.
+        for idx in range(6):
+            res = client.post(
+                "/api/auth/login",
+                json={"identifier": f"spray_user_{idx}", "password": "WrongPassword!2026"},
+                headers={"X-Forwarded-For": f"198.51.100.{idx + 1}"},
+            )
+            assert res.status_code == 401
+
+        blocked = client.post(
+            "/api/auth/login",
+            json={"identifier": "spray_user_final", "password": "WrongPassword!2026"},
+            headers={"X-Forwarded-For": "203.0.113.99"},
+        )
+        assert blocked.status_code == 429
+        assert blocked.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
+
+

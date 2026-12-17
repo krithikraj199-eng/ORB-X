@@ -55,17 +55,38 @@ ORB-X uses its existing 9 SQLAlchemy tables ([auth.py](backend/app/models/auth.p
 1. `staff_users`, `user_sessions`, `login_attempts`, `activity_logs`
 2. `dataset_import_history`, `assessment_runs`, `properties`, `assessment_results`, `audit_findings`
 
-**Important:** Render Free web services **do not include dashboard shell/SSH access**. Initialize the Neon database and provision staff accounts safely from your local Windows PowerShell using Neon's **Direct** (non-pooled) connection string for schema DDL/seeding:
+**Important:** Render Free web services **do not include dashboard shell/SSH access**. Complete Step 2.0 (isolated test branch verification), Step 2.1 (one-time production schema initialization), and Section 3 (account provisioning) from your local Windows PowerShell:
 
-### Step 2.1 — Initialize Schema & Seed 500 Synthetic Properties (One-Time, Idempotent)
+### Step 2.0 — Optional Isolated Neon Test Branch Verification (Zero Risk to `production`)
+In Neon Console → Project `holy-rain-15640204` → **Branches → Create branch** (choose parent `production` / `br-late-wildflower-biapq5db`, name e.g. `test-verify`, strictly ₹0 within Neon Free's branch allowance):
+
+```powershell
+# Ensure dependencies (including psycopg[binary]) are installed in .venv
+& ".\.venv\Scripts\python.exe" -m pip install -r backend\requirements.txt
+
+# Enter your temporary TEST branch URLs privately (never printed or saved to disk)
+$env:ORBX_TEST_DIRECT_URL = [System.Net.NetworkCredential]::new('', (Read-Host -Prompt "Paste Neon TEST branch DIRECT URL" -AsSecureString)).Password
+$env:ORBX_TEST_POOLED_URL = [System.Net.NetworkCredential]::new('', (Read-Host -Prompt "Paste Neon TEST branch POOLED URL" -AsSecureString)).Password
+
+Push-Location backend
+& "..\.venv\Scripts\python.exe" -m app.verify_live_postgres
+Pop-Location
+Remove-Item Env:ORBX_TEST_DIRECT_URL
+Remove-Item Env:ORBX_TEST_POOLED_URL
+```
+
+Once `[7/7]` passes, delete the temporary `test-verify` branch in Neon Console.
+
+### Step 2.1 — Initialize Schema & Seed 500 Synthetic Properties on `production` (Wait for Approval Before Running)
 Open Windows PowerShell inside `d:\PROJECTS\member 1 seeemiii`:
 
 ```powershell
-# Paste your Neon DIRECT connection URL (with pooling OFF in Neon Connect dialog) when prompted:
+# Paste your Neon production DIRECT connection URL (with pooling OFF in Neon Connect dialog) when prompted:
 $env:CIVIC_ATLAS_DATABASE_URL = [System.Net.NetworkCredential]::new('', (Read-Host -Prompt "Paste Neon DIRECT PostgreSQL URL" -AsSecureString)).Password
 
 Push-Location backend
 & "..\.venv\Scripts\python.exe" -m app.postgres_init
+& "..\.venv\Scripts\python.exe" -m app.postgres_init --verify-only
 Pop-Location
 Remove-Item Env:CIVIC_ATLAS_DATABASE_URL
 ```

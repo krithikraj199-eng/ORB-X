@@ -156,8 +156,10 @@ Actual memory was measured locally on Windows Python `3.14.2` across the complet
 
 ---
 
-## 6. Post-Deploy Verification Checklist Before Official `v1.0.0`
+## 6. Live Production Status & Post-Deploy QA Checklist Before Official `v1.0.0`
 
-1. Confirm Render Build logs show clean Docker ARM/x64 Linux build and `/api/health` returning `200 OK` (`database_connected: true`, `property_count: 500`, `engine_version: member2-v2.0`).
-2. Confirm **Render Dashboard → Metrics** memory remains cleanly below `512 MB` during login, GIS load, Tax Assessment Studio re-run, and CSV dry-run validation.
-3. Log in over public HTTPS as `orbx_admin` and `orbx_viewer`; inspect browser cookies (`HttpOnly; Secure; SameSite=Lax`), security headers (`HSTS`, `CSP`, `X-Frame-Options: DENY`), all 9 screens, mobile view (`Wi-Fi off`), and verify persistence across a Render manual restart / 15-minute wake cycle.
+**Live Official URL:** <https://orb-x.onrender.com> (deployed from `main` @ `0bedc37` on Render Free Singapore + Neon PostgreSQL 18 AWS Singapore).
+
+1. **Completed Live QA ([PRODUCTION_QA_REPORT.md](PRODUCTION_QA_REPORT.md)):** Verified `GET /api/health` (`200 OK`, `database_connected: true`, `500` parcels, `20` wards, `member2-v2.0`), all `9` screens, HTTPS headers (`HSTS`, `CSP`, `X-Frame-Options: DENY`), `HttpOnly` cookies, `CSRF`, `CORS`, both `orbx_admin` and restricted `orbx_viewer` (`403` RBAC), `54/54` OSM map tiles, `6` Theme Studio presets, and desktop/tablet/mobile responsiveness.
+2. **Confirmed Hotfix Ready (`hotfix/production-qa`):** Fixed `HEAD /` and `HEAD /api/health` (`405` → `200`) with regression tests in `test_foundation.py` and `test_release_production_config.py` (awaiting approval to push/merge/redeploy).
+3. **Remaining Before `v1.0.0`:** Confirm Neon `production` password rotation in Neon Console, inspect **Render Dashboard → Metrics** (`< 512 MB` RAM), and perform one controlled Render manual restart verification.

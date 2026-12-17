@@ -52,6 +52,14 @@ def test_production_settings_security_headers_and_spa_fallback(tmp_path: Path, m
             assert spa_res.status_code == 200
             assert "CIVIC_SPA_ROOT" in spa_res.text
 
+            head_root = client.head("/")
+            assert head_root.status_code == 200
+            assert head_root.content == b""
+
+            head_spa = client.head("/app/gis")
+            assert head_spa.status_code == 200
+            assert head_spa.content == b""
+
             asset_res = client.get("/assets/app.js")
             assert asset_res.status_code == 200
 

@@ -44,6 +44,10 @@ def test_health_endpoint(client: TestClient) -> None:
     assert body["is_demonstration_data"] is True
     assert body["assessment_engine_mode"] == "member2_live"
 
+    head_res = client.head("/api/health")
+    assert head_res.status_code == 200
+    assert head_res.content == b""
+
 
 def test_list_properties_pagination_and_filters(client: TestClient) -> None:
     res = client.get("/api/properties?page=1&page_size=25")

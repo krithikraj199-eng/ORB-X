@@ -12,7 +12,7 @@ from app.schemas.common import HealthResponse
 router = APIRouter(tags=["Health"])
 
 
-@router.get("/health", response_model=HealthResponse, summary="Check API and database readiness")
+@router.api_route("/health", methods=["GET", "HEAD"], response_model=HealthResponse, summary="Check API and database readiness")
 def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     db.execute(text("SELECT 1"))
     prop_count = db.scalar(select(func.count(Property.id))) or 0

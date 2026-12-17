@@ -1,9 +1,10 @@
-# CIVIC ATLAS — Development Status
+# ORB-X — Development Status
 
-**Active Branch:** `member1-app`  
-**Preserved Checkpoints:** `v0.1.0-integrated-mvp` (`fdcfa69`) · `v0.2.0-creative-frontend` (`3f3ad9c`) · `v0.3.0-operational-intelligence` (`e4cdc6f`) · `v0.4.0-secure-platform` (`a25e27a`) · `v0.5.0-qa-verified` (`1f0a9d1`) · `v0.6.0-final-integrated`  
-**Current Milestone:** Obsidian & Copper Visual Transformation & Theme Studio Complete (Awaiting Visual Identity Approval Before Final Tag/Push)  
-**Updated:** 2026-12-16
+**Production Branch & Deployed Commit:** `main` @ `0bedc37` (<https://orb-x.onrender.com>)  
+**Active QA Branch (Unpushed):** `hotfix/production-qa` (`HEAD /` & `HEAD /api/health` `405` → `200` fix + QA docs + permanent launch config)  
+**Preserved Checkpoints:** `v0.1.0-integrated-mvp` (`fdcfa69`) · `v0.2.0-creative-frontend` (`3f3ad9c`) · `v0.3.0-operational-intelligence` (`e4cdc6f`) · `v0.4.0-secure-platform` (`a25e27a`) · `v0.5.0-qa-verified` (`1f0a9d1`) · `v0.6.0-final-integrated` (`e30f978`) · `v1.0.0-rc.1` (`0b49f92`)  
+**Current Milestone:** Deployed Live on Render Free + Neon PostgreSQL 18 (`Singapore`) · Production QA Completed ([PRODUCTION_QA_REPORT.md](PRODUCTION_QA_REPORT.md))  
+**Updated:** 2026-12-18
 
 ---
 
@@ -27,4 +28,5 @@
 - **Active Member 2 Engine & Dataset:** [backend/app/assessment_engine/](backend/app/assessment_engine/adapter.py) runs **`member2-v2.0`** (`2026.2-tn-demo-v2`) by default against active `500`-property [civic_atlas.db](backend/civic_atlas.db) (`481` valid comparisons, `341` Matched, `90` Under-assessed, `50` Over-assessed, `19` Missing data, `Rs. 2,626,278.41` recorded, `Rs. 2,798,365.77` all estimated, `Rs. 2,700,943.53` comparable estimated, `Rs. 159,560.45` potential additional tax).
 - **Transactional Migration & Rollback Preserved:** Controlled cutover via [migrate_v2.py](backend/app/migrate_v2.py) (`run-01e8c82866e7`) preserved `staff_users`, `user_sessions`, `login_attempts`, and `activity_logs` while isolating V1 notes from replacement V2 parcels. Original `member2-v1.0` code remains selectable via `CIVIC_ATLAS_ENGINE_VERSION=member2-v1.0`.
 - **SQLite Hot Backups (Untracked):** Pre-cutover [civic_atlas_pre_v2_cutover.db](data/private/civic_atlas_pre_v2_cutover.db), V1 archive (`data/private/v1_archive_pre_cutover/`), and final V2 [civic_atlas_v0.6.0-final-integrated.db](data/private/civic_atlas_v0.6.0-final-integrated.db) (`PRAGMA integrity_check = ok`).
-- **Git Branch:** `member1-app` (local annotated tag `v0.6.0-final-integrated`; not pushed, merged into `main`, or deployed publicly).
+- **Live Render Free Telemetry (Owner-Observed Service Metrics):** Allocated `512 MB` RAM / `0.1` CPU; observed `~138 MB` peak RAM (`~27%` utilization, `~374 MB` headroom), `~0.078` peak CPU (`~0.002–0.02` typical), and `~1.75 MB` peak plotted outbound bandwidth under normal QA traffic.
+- **Git Branches & Production Deployment:** Published on <https://orb-x.onrender.com> from `main` (`0bedc37`) using Neon Free PostgreSQL 18 (`br-late-wildflower-biapq5db`); Neon password rotation completed and post-restart `/` + `/api/health`, `orbx_admin` / `orbx_viewer` auth + RBAC, `500`-parcel / `20`-ward parity, and V2 financial totals verified cleanly (`cross-restart active cookie survival` recorded honestly as unverified because no session was active prior to restart). Preserved `deployment/oracle-free`, `deployment/render-free`, `integrated-m1m2`, `mem1`, `mem2`, and all `7` milestone/RC tags; `hotfix/production-qa` (`HEAD` `405` → `200` fix + launch rules + QA docs) is ready for merge/redeploy approval before `v1.0.0`.

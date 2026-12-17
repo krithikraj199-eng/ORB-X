@@ -1,8 +1,10 @@
-"""Database session and SQLAlchemy configuration for CIVIC ATLAS."""
+"""Database session and SQLAlchemy configuration supporting SQLite and Neon PostgreSQL."""
 
 import os
 from collections.abc import Generator
 from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -19,15 +21,58 @@ engine: Engine
 SessionLocal = sessionmaker(autoflush=False, autocommit=False, expire_on_commit=False)
 
 
+def normalize_database_url(raw_url: str) -> str:
+    """Normalize SQLite or Neon/PostgreSQL URIs for SQLAlchemy + psycopg v3 with TLS."""
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql+psycopg2://"):
+        url = url.replace("postgresql+psycopg2://", "postgresql+psycopg://", 1)
+
+    if url.startswith("postgresql+psycopg://"):
+        parsed = urlsplit(url)
+        query_items = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        hostname = (parsed.hostname or "").lower()
+        is_local = hostname in {"localhost", "127.0.0.1", "::1", ""}
+        if not is_local and "sslmode" not in query_items:
+            query_items["sslmode"] = "require"
+        url = urlunsplit(
+            (parsed.scheme, parsed.netloc, parsed.path, urlencode(query_items), parsed.fragment)
+        )
+    return url
+
+
+def is_postgresql_url(url: str) -> bool:
+    """Return True when the normalized URL targets PostgreSQL."""
+    return url.startswith("postgresql")
+
+
 def configure_database(database_url: str | None = None) -> Engine:
-    """Bind SQLAlchemy engine and SessionLocal to the target database URL."""
+    """Bind SQLAlchemy engine and SessionLocal to the target SQLite or PostgreSQL URL."""
     global engine
-    url = database_url or os.getenv("CIVIC_ATLAS_DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
+    raw_url = database_url or os.getenv("CIVIC_ATLAS_DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
+    url = normalize_database_url(raw_url)
+
     if url.startswith("sqlite:///") and not url.startswith("sqlite:///:memory:"):
         db_path = Path(url.removeprefix("sqlite:///"))
         db_path.parent.mkdir(parents=True, exist_ok=True)
-    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    engine = create_engine(url, connect_args=connect_args, future=True)
+
+    engine_kwargs: dict[str, Any] = {"future": True}
+    if url.startswith("sqlite"):
+        engine_kwargs["connect_args"] = {"check_same_thread": False}
+    elif is_postgresql_url(url):
+        # Disable server-side prepared statements for PgBouncer/Neon transaction pooling safety
+        # and verify pooled connections cleanly after Neon free-tier scale-to-zero wakes.
+        engine_kwargs["connect_args"] = {"prepare_threshold": None}
+        engine_kwargs["pool_pre_ping"] = True
+        engine_kwargs["pool_recycle"] = 300
+        engine_kwargs["pool_size"] = 3
+        engine_kwargs["max_overflow"] = 2
+        engine_kwargs["pool_timeout"] = 30
+
+    engine = create_engine(url, **engine_kwargs)
 
     if url.startswith("sqlite"):
         @event.listens_for(engine, "connect")

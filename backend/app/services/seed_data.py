@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from app.assessment_engine.adapter import (
@@ -129,30 +129,36 @@ def persist_pipeline_dataset(
     db.add(run_record)
     db.flush()
 
+    props: list[Property] = []
     for row in pipeline_output.records:
-        prop = Property(
-            property_id=str(row["property_id"]),
-            ward_no=row.get("ward_no"),
-            property_type=row.get("property_type"),
-            latitude=row.get("latitude"),
-            longitude=row.get("longitude"),
-            gis_valid=bool(row.get("gis_valid", False)),
-            area_sqft=row.get("area_sqft"),
-            built_up_area_sqft=row.get("built_up_area_sqft"),
-            land_area_sqft=row.get("land_area_sqft"),
-            construction_type=row.get("construction_type"),
-            building_age=row.get("building_age"),
-            assessment_year=row.get("assessment_year"),
-            usage_type=row.get("usage_type"),
-            recorded_tax=row.get("recorded_tax"),
-            missing_data_flag=bool(row.get("missing_data_flag", False)),
-            created_at=now,
-            updated_at=now,
+        props.append(
+            Property(
+                property_id=str(row["property_id"]),
+                ward_no=row.get("ward_no"),
+                property_type=row.get("property_type"),
+                latitude=row.get("latitude"),
+                longitude=row.get("longitude"),
+                gis_valid=bool(row.get("gis_valid", False)),
+                area_sqft=row.get("area_sqft"),
+                built_up_area_sqft=row.get("built_up_area_sqft"),
+                land_area_sqft=row.get("land_area_sqft"),
+                construction_type=row.get("construction_type"),
+                building_age=row.get("building_age"),
+                assessment_year=row.get("assessment_year"),
+                usage_type=row.get("usage_type"),
+                recorded_tax=row.get("recorded_tax"),
+                missing_data_flag=bool(row.get("missing_data_flag", False)),
+                created_at=now,
+                updated_at=now,
+            )
         )
-        db.add(prop)
-        db.flush()
+    db.add_all(props)
+    db.flush()
 
-        db.add(
+    assessments: list[AssessmentResult] = []
+    audits: list[AuditFinding] = []
+    for prop, row in zip(props, pipeline_output.records, strict=True):
+        assessments.append(
             AssessmentResult(
                 property_ref_id=prop.id,
                 run_ref_id=run_record.id,
@@ -164,8 +170,7 @@ def persist_pipeline_dataset(
                 computed_at=now,
             )
         )
-
-        db.add(
+        audits.append(
             AuditFinding(
                 property_ref_id=prop.id,
                 run_ref_id=run_record.id,
@@ -180,6 +185,8 @@ def persist_pipeline_dataset(
                 updated_at=now,
             )
         )
+    db.add_all(assessments)
+    db.add_all(audits)
 
     if commit:
         db.commit()
@@ -192,6 +199,10 @@ def persist_pipeline_dataset(
 
 def seed_member2_dataset(db: Session, csv_path: Path | None = None) -> int:
     """Seed the database from Member 2's CSV via live engine execution if empty."""
+    bind = db.get_bind()
+    if bind is not None and bind.dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(48291042)"))
+
     existing_count = db.scalar(select(func.count(Property.id))) or 0
     if existing_count > 0:
         return existing_count

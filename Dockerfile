@@ -15,6 +15,9 @@ FROM python:3.14-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
     CIVIC_ATLAS_ENV=production \
     CIVIC_ATLAS_SERVE_FRONTEND=true \
     CIVIC_ATLAS_FRONTEND_DIST_DIR=/app/frontend/dist \
@@ -24,8 +27,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN groupadd --system civicatlas && useradd --system --gid civicatlas --create-home civicatlas
 
 WORKDIR /app
-COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --no-cache-dir --prefer-binary -r backend/requirements.txt
+COPY backend/requirements-prod.txt ./backend/requirements-prod.txt
+RUN pip install --no-cache-dir --prefer-binary -r backend/requirements-prod.txt
 
 COPY backend/ ./backend/
 COPY member2_integration/final_reference/raw_properties.csv ./member2_integration/final_reference/raw_properties.csv
@@ -40,8 +43,8 @@ WORKDIR /app/backend
 VOLUME ["/data"]
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\", \"8000\")}/api/health', timeout=3)"
 
-# Single worker avoids SQLite write-lock contention; trust forwarded headers only via $FORWARDED_ALLOW_IPS (defaults to 127.0.0.1,::1).
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers"]
+# Single worker saves RAM for 512 MB tiers and avoids SQLite lock contention; binds Render's $PORT when set.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-8000}\" --workers 1 --proxy-headers"]

@@ -5,7 +5,10 @@ import getpass
 import os
 import sys
 
+from sqlalchemy import func, select
+
 from app.database.session import SessionLocal, init_db
+from app.models.auth import StaffUser
 from app.schemas.auth import ALLOWED_ROLES
 from app.services.auth_service import create_staff_user
 
@@ -42,13 +45,31 @@ def main(argv: list[str] | None = None) -> int:
             default=None,
             help="Optional environment variable name supplying the password non-interactively",
         )
+        p.add_argument(
+            "--if-missing",
+            action="store_true",
+            help="Exit cleanly without error if the username or email already exists",
+        )
 
     args = parser.parse_args(argv)
     role = "Administrator" if args.command == "create-admin" else args.role
-    password = _resolve_password(args.password_env)
 
     init_db()
     with SessionLocal() as db:
+        if args.if_missing:
+            existing = db.scalar(
+                select(StaffUser).where(
+                    (func.lower(StaffUser.username) == args.username.strip().lower())
+                    | (func.lower(StaffUser.email) == args.email.strip().lower())
+                )
+            )
+            if existing is not None:
+                print(
+                    f"Skipped: account '{existing.username}' ({existing.email}) already exists with role '{existing.role}'."
+                )
+                return 0
+
+        password = _resolve_password(args.password_env)
         try:
             user = create_staff_user(
                 db,

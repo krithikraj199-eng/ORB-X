@@ -25,7 +25,7 @@ RUN groupadd --system civicatlas && useradd --system --gid civicatlas --create-h
 
 WORKDIR /app
 COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --no-cache-dir -r backend/requirements.txt
+RUN pip install --no-cache-dir --prefer-binary -r backend/requirements.txt
 
 COPY backend/ ./backend/
 COPY member2_integration/final_reference/raw_properties.csv ./member2_integration/final_reference/raw_properties.csv
@@ -43,5 +43,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
 
-# Single worker avoids SQLite write-lock contention; configure PostgreSQL before scaling workers.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips=*"]
+# Single worker avoids SQLite write-lock contention; trust forwarded headers only via $FORWARDED_ALLOW_IPS (defaults to 127.0.0.1,::1).
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers"]

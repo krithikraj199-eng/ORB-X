@@ -10,7 +10,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import inspect, select, text
 
 from app.assessment_engine.adapter import get_engine_metadata
-from app.database.session import SessionLocal, configure_database, engine, init_db
+from app.database.session import (
+    SessionLocal,
+    configure_database,
+    init_db,
+    inspect_postgresql_tls,
+)
 from app.main import app
 from app.models.auth import StaffUser
 from app.models.property import Property
@@ -43,15 +48,18 @@ def run_live_verification(direct_url: str, pooled_url: str | None = None) -> int
 
     init_db()
     with SessionLocal() as db:
-        ssl_row = db.execute(text("SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()")).first()
-        ssl_ok = bool(ssl_row[0]) if ssl_row else False
-        assert ssl_ok is True, "PostgreSQL connection is not using TLS/SSL!"
+        tls_info = inspect_postgresql_tls(db, require_tls=True)
 
         # Check all 9 tables exist
         tables = set(inspect(pg_direct).get_table_names())
         missing = EXPECTED_TABLES - tables
         assert not missing, f"Missing tables on PostgreSQL: {sorted(missing)}"
-        print(f"[2/7] Verified TLS=True and all {len(EXPECTED_TABLES)} application tables exist.")
+        print(
+            "[2/7] Verified client TLS=True "
+            f"(sslmode={tls_info['sslmode']}, channel_binding={tls_info['channel_binding']}, "
+            f"protocol={tls_info['tls_protocol']}, server_backend_ssl={tls_info['server_backend_ssl']}) "
+            f"and all {len(EXPECTED_TABLES)} application tables exist."
+        )
 
         count1 = seed_member2_dataset(db)
         count2 = seed_member2_dataset(db)
@@ -98,8 +106,10 @@ def run_live_verification(direct_url: str, pooled_url: str | None = None) -> int
     pg_pool = configure_database(active_runtime_url)
     print(f"[4/7] Switched runtime engine to pooled PostgreSQL host={pg_pool.url.host or 'postgres'}.")
 
-    # Verify rollback isolation in SQLAlchemy session
+    # Verify rollback isolation AND client-side TLS on the pooled connection
     with SessionLocal() as db:
+        pooled_tls = inspect_postgresql_tls(db, require_tls=True)
+        assert pooled_tls["tls_active"] is True
         first_prop = db.scalar(select(Property).where(Property.property_id == "P0004"))
         assert first_prop is not None
         orig_notes = "neon-rollback-check"
@@ -183,7 +193,7 @@ def run_live_verification(direct_url: str, pooled_url: str | None = None) -> int
         assert p4_after.status_code == 200 and p4_after.json()["verification_status"] == "Verified"
         print("[7/7] Verified session persistence and audit persistence across simulated restart.")
 
-    engine.dispose()
+    pg_pool.dispose()
     return 0
 
 

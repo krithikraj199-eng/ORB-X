@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -47,6 +47,81 @@ def normalize_database_url(raw_url: str) -> str:
 def is_postgresql_url(url: str) -> bool:
     """Return True when the normalized URL targets PostgreSQL."""
     return url.startswith("postgresql")
+
+
+def is_local_database_host(host: str | None) -> bool:
+    """Return True when target PostgreSQL host is local loopback."""
+    return (host or "").strip().lower() in {"localhost", "127.0.0.1", "::1", ""}
+
+
+def inspect_postgresql_tls(db: Session, *, require_tls: bool = False) -> dict[str, Any]:
+    """Verify client-to-server PostgreSQL TLS encryption via Psycopg pgconn.ssl_in_use."""
+    bind = db.get_bind()
+    if bind is None or bind.dialect.name != "postgresql":
+        return {
+            "tls_active": None,
+            "sslmode": None,
+            "channel_binding": None,
+            "tls_protocol": None,
+            "server_backend_ssl": None,
+        }
+
+    sa_conn = db.connection()
+    proxy_conn = sa_conn.connection
+    driver_conn = getattr(proxy_conn, "driver_connection", None) or getattr(
+        proxy_conn, "dbapi_connection", None
+    )
+    pgconn = getattr(driver_conn, "pgconn", None)
+    if pgconn is None:
+        raise RuntimeError("Underlying Psycopg pgconn handle unavailable for TLS verification.")
+
+    ssl_in_use = bool(getattr(pgconn, "ssl_in_use", False))
+
+    info_obj = getattr(driver_conn, "info", None)
+    params: dict[str, str] = {}
+    if info_obj is not None and callable(getattr(info_obj, "get_parameters", None)):
+        params = dict(info_obj.get_parameters())
+
+    sslmode = params.get("sslmode") or "prefer"
+    channel_binding = params.get("channel_binding")
+
+    # Psycopg 3.3.10 exposes pgconn.ssl_in_use; read ssl_attribute dynamically if available.
+    tls_protocol: str | None = None
+    ssl_attr = getattr(pgconn, "ssl_attribute", None)
+    if callable(ssl_attr):
+        raw_proto = ssl_attr(b"protocol")
+        if isinstance(raw_proto, bytes):
+            tls_protocol = raw_proto.decode("ascii", errors="ignore") or None
+        elif raw_proto:
+            tls_protocol = str(raw_proto)
+    elif ssl_in_use:
+        tls_protocol = "libpq TLS (ssl_attribute not exposed by psycopg 3.3.10)"
+
+    # On Neon serverless compute, pg_stat_ssl reflects the internal compute socket, not client TLS.
+    server_ssl: bool | None = None
+    try:
+        row = db.execute(text("SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()")).first()
+        if row is not None:
+            server_ssl = bool(row[0])
+    except Exception:
+        server_ssl = None
+
+    if require_tls and not ssl_in_use:
+        raise RuntimeError(
+            f"PostgreSQL client connection is not using TLS/SSL (pgconn.ssl_in_use=False, sslmode={sslmode})."
+        )
+    if require_tls and sslmode in {"disable", "allow", "prefer"}:
+        raise RuntimeError(
+            f"PostgreSQL sslmode='{sslmode}' is weaker than required 'sslmode=require'."
+        )
+
+    return {
+        "tls_active": ssl_in_use,
+        "sslmode": sslmode,
+        "channel_binding": channel_binding,
+        "tls_protocol": tls_protocol,
+        "server_backend_ssl": server_ssl,
+    }
 
 
 def configure_database(database_url: str | None = None) -> Engine:

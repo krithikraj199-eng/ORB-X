@@ -5,6 +5,9 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from types import SimpleNamespace
+
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import schema
 from sqlalchemy.dialects import postgresql
@@ -15,6 +18,7 @@ from app.database.session import (
     SessionLocal,
     configure_database,
     init_db,
+    inspect_postgresql_tls,
     normalize_database_url,
 )
 from app.main import app
@@ -164,3 +168,83 @@ def test_idempotent_seeding_cli_and_concurrent_requests(tmp_path: Path, monkeypa
         for i, (code, val) in enumerate(results):
             assert code == 200
             assert val == (500 if i % 2 == 0 else 6096)
+
+
+def test_inspect_postgresql_tls_encrypted_and_unencrypted_connections() -> None:
+    """Verify pgconn.ssl_in_use check passes on Neon TLS proxy and fails on unencrypted sockets."""
+
+    class _FakeExecResult:
+        def __init__(self, row):
+            self._row = row
+
+        def first(self):
+            return self._row
+
+    def _build_fake_pg_session(*, ssl_in_use: bool, sslmode: str, channel_binding: str | None = None, server_ssl: bool = False, ssl_attr_proto: bytes | None = None):
+        pgconn_attrs = {"ssl_in_use": ssl_in_use}
+        if ssl_attr_proto is not None:
+            pgconn_attrs["ssl_attribute"] = lambda key: ssl_attr_proto if key == b"protocol" else None
+
+        params = {"sslmode": sslmode}
+        if channel_binding is not None:
+            params["channel_binding"] = channel_binding
+
+        driver_conn = SimpleNamespace(
+            pgconn=SimpleNamespace(**pgconn_attrs),
+            info=SimpleNamespace(get_parameters=lambda: params),
+        )
+        sa_conn = SimpleNamespace(connection=SimpleNamespace(driver_connection=driver_conn))
+        return SimpleNamespace(
+            get_bind=lambda: SimpleNamespace(dialect=SimpleNamespace(name="postgresql")),
+            connection=lambda: sa_conn,
+            execute=lambda _stmt: _FakeExecResult((server_ssl,)),
+        )
+
+    # 1. Neon proxy pattern: client TLS active (ssl_in_use=True), server pg_stat_ssl=False, channel_binding=require
+    neon_session = _build_fake_pg_session(
+        ssl_in_use=True,
+        sslmode="require",
+        channel_binding="require",
+        server_ssl=False,
+    )
+    tls_ok = inspect_postgresql_tls(neon_session, require_tls=True)  # type: ignore[arg-type]
+    assert tls_ok["tls_active"] is True
+    assert tls_ok["sslmode"] == "require"
+    assert tls_ok["channel_binding"] == "require"
+    assert tls_ok["server_backend_ssl"] is False
+    assert tls_ok["tls_protocol"] is not None
+
+    # 2. When Psycopg exposes pgconn.ssl_attribute(b"protocol"), return negotiated TLS protocol directly
+    proto_session = _build_fake_pg_session(
+        ssl_in_use=True,
+        sslmode="verify-full",
+        channel_binding="require",
+        server_ssl=False,
+        ssl_attr_proto=b"TLSv1.3",
+    )
+    tls_proto = inspect_postgresql_tls(proto_session, require_tls=True)  # type: ignore[arg-type]
+    assert tls_proto["tls_protocol"] == "TLSv1.3"
+    assert tls_proto["sslmode"] == "verify-full"
+
+    # 3. Unencrypted client socket (ssl_in_use=False) must fail strictly
+    unencrypted_session = _build_fake_pg_session(
+        ssl_in_use=False,
+        sslmode="disable",
+        server_ssl=False,
+    )
+    with pytest.raises(RuntimeError, match="not using TLS/SSL"):
+        inspect_postgresql_tls(unencrypted_session, require_tls=True)  # type: ignore[arg-type]
+
+    # Non-strict mode reports tls_active=False instead of pretending TLS is enabled
+    unencrypted_report = inspect_postgresql_tls(unencrypted_session, require_tls=False)  # type: ignore[arg-type]
+    assert unencrypted_report["tls_active"] is False
+
+    # 4. Weak sslmode (prefer/allow/disable) must fail require_tls even if ssl_in_use=True
+    weak_session = _build_fake_pg_session(
+        ssl_in_use=True,
+        sslmode="prefer",
+        server_ssl=False,
+    )
+    with pytest.raises(RuntimeError, match="weaker than required"):
+        inspect_postgresql_tls(weak_session, require_tls=True)  # type: ignore[arg-type]
+

@@ -8,7 +8,13 @@ from urllib.parse import urlsplit
 
 from sqlalchemy import func, select, text
 
-from app.database.session import SessionLocal, engine, init_db
+from app.database import session as db_session
+from app.database.session import (
+    SessionLocal,
+    init_db,
+    inspect_postgresql_tls,
+    is_local_database_host,
+)
 from app.models.auth import StaffUser
 from app.models.property import AssessmentRun, Property
 from app.services.property_service import get_dashboard_summary
@@ -16,7 +22,7 @@ from app.services.seed_data import seed_member2_dataset
 
 
 def _redacted_target() -> str:
-    url = str(engine.url.render_as_string(hide_password=True))
+    url = str(db_session.engine.url.render_as_string(hide_password=True))
     parsed = urlsplit(url)
     if parsed.scheme.startswith("postgresql"):
         return f"{parsed.scheme}://{parsed.hostname or 'postgres'}{parsed.path}"
@@ -30,14 +36,15 @@ def initialize_and_verify(*, seed: bool = True, verify_only: bool = False) -> di
 
     with SessionLocal() as db:
         db.execute(text("SELECT 1"))
-        if engine.dialect.name == "postgresql":
-            ssl_row = db.execute(
-                text(
-                    "SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()"
-                )
-            ).first()
-            ssl_active = bool(ssl_row[0]) if ssl_row else None
+        active_engine = db_session.engine
+        if active_engine.dialect.name == "postgresql":
+            tls_info = inspect_postgresql_tls(
+                db,
+                require_tls=not is_local_database_host(active_engine.url.host),
+            )
+            ssl_active = tls_info["tls_active"]
         else:
+            tls_info = {}
             ssl_active = None
 
         before_count = db.scalar(select(func.count(Property.id))) or 0
@@ -50,9 +57,12 @@ def initialize_and_verify(*, seed: bool = True, verify_only: bool = False) -> di
         summary = get_dashboard_summary(db)
 
     return {
-        "dialect": engine.dialect.name,
+        "dialect": db_session.engine.dialect.name,
         "target": _redacted_target(),
         "tls_active": ssl_active,
+        "sslmode": tls_info.get("sslmode"),
+        "channel_binding": tls_info.get("channel_binding"),
+        "tls_protocol": tls_info.get("tls_protocol"),
         "properties_before": int(before_count),
         "properties_after": int(after_count),
         "staff_users": int(staff_count),

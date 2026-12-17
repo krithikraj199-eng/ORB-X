@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <g transform="translate(18 20) scale(1.25)">
+    <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="1.55"/>
+    <ellipse cx="32" cy="32" rx="10" ry="19" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.7"/>
+    <path d="M15.8 22.5C20.5 19.5 43.5 19.5 48.2 22.5" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.7" stroke-linecap="round"/>
+    <path d="M16.2 42.2C21.5 45.2 42.5 45.2 47.8 42.2" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.7" stroke-linecap="round"/>
+    <g transform="rotate(-35 32 32)"><ellipse cx="32" cy="32" rx="28" ry="10.2" stroke="currentColor" stroke-width="1.6"/></g>
+    <g transform="rotate(35 32 32)"><ellipse cx="32" cy="32" rx="28" ry="10.2" stroke="currentColor" stroke-width="1.6"/></g>
+    <circle cx="9.8" cy="16.4" r="2.4" fill="currentColor"/>
+    <circle cx="54.2" cy="16.4" r="2.4" fill="currentColor"/>
+    <path d="M16.5 39.2C23.5 36.4 40.5 36.4 47.5 39.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M20.2 37.8V28.2L26 25.8V37.2Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M27.4 37.2V21.8L36.6 17.6V37.2Z" fill="currentColor"/>
+    <path d="M38 37.2V25.8L43.8 28.2V37.8Z" stroke="currentColor" stroke-width="1.5"/>
+  </g>
+  <text x="118" y="64" fill="currentColor" font-family="Syne, system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="8">ORB-X</text>
+  <text x="120" y="88" fill="currentColor" font-family="Space Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="2.4">BEYOND MAPS. BEYOND DATA.</text>
+</svg>

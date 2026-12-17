@@ -1,0 +1,30 @@
+services:
+  civic-atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: civic-atlas
+    ports:
+      - "8000:8000"
+    environment:
+      CIVIC_ATLAS_ENV: production
+      CIVIC_ATLAS_SERVE_FRONTEND: "true"
+      CIVIC_ATLAS_DATABASE_URL: "sqlite:////data/civic_atlas.db"
+      CIVIC_ATLAS_ENGINE_VERSION: "member2-v2.0"
+      # Set CIVIC_ATLAS_COOKIE_SECURE=true when terminating HTTPS at a reverse proxy or PaaS edge.
+      CIVIC_ATLAS_COOKIE_SECURE: "${CIVIC_ATLAS_COOKIE_SECURE:-false}"
+      CIVIC_ATLAS_COOKIE_SAMESITE: "lax"
+      CIVIC_ATLAS_CORS_ORIGINS: "${CIVIC_ATLAS_CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+    volumes:
+      - civic_atlas_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  civic_atlas_data:
+    driver: local

@@ -1,0 +1,125 @@
+{
+  "projectId": "2392713469003413504",
+  "title": "CIVIC ATLAS — Municipal Property Tax GIS Platform",
+  "screens": [
+    {
+      "screenId": "bfaeb2f1520f44218ec7407fd28b9a15",
+      "slug": "welcome-page",
+      "title": "CIVIC ATLAS — Welcome Page",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 6072,
+      "assets": {
+        "png": ".stitch/designs/welcome-page.png",
+        "html": ".stitch/designs/welcome-page.html"
+      }
+    },
+    {
+      "screenId": "a63c70e6351a4f59ad98ebab22281f31",
+      "slug": "staff-login",
+      "title": "CIVIC ATLAS — Staff Login",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "assets": {
+        "png": ".stitch/designs/staff-login.png",
+        "html": ".stitch/designs/staff-login.html"
+      }
+    },
+    {
+      "screenId": "10059ba4fbb64b9f938218e964cbb709",
+      "slug": "overview-dashboard",
+      "title": "CIVIC ATLAS — Overview Dashboard",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2078,
+      "assets": {
+        "png": ".stitch/designs/overview-dashboard.png",
+        "html": ".stitch/designs/overview-dashboard.html"
+      }
+    },
+    {
+      "screenId": "4a80615a95a74546984b105f263bd087",
+      "slug": "gis-workspace",
+      "title": "CIVIC ATLAS — GIS Intelligence Workspace",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "assets": {
+        "png": ".stitch/designs/gis-workspace.png",
+        "html": ".stitch/designs/gis-workspace.html"
+      }
+    },
+    {
+      "screenId": "1629b102729f46d896a9412dc05ca92a",
+      "slug": "property-records",
+      "title": "CIVIC ATLAS — Property Records",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "assets": {
+        "png": ".stitch/designs/property-records.png",
+        "html": ".stitch/designs/property-records.html"
+      }
+    },
+    {
+      "screenId": "067fda9e694b4fec90cecfc8773e065c",
+      "slug": "tax-assessment-studio",
+      "title": "CIVIC ATLAS — Tax Assessment Studio",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2280,
+      "assets": {
+        "png": ".stitch/designs/tax-assessment-studio.png",
+        "html": ".stitch/designs/tax-assessment-studio.html"
+      }
+    },
+    {
+      "screenId": "169e1a3f10eb42a0911033b2c681c294",
+      "slug": "audit-intelligence-centre",
+      "title": "CIVIC ATLAS — Audit Intelligence Centre",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 3344,
+      "assets": {
+        "png": ".stitch/designs/audit-intelligence-centre.png",
+        "html": ".stitch/designs/audit-intelligence-centre.html"
+      }
+    },
+    {
+      "screenId": "74b3e16f92204007a865d6f11cc0fda7",
+      "slug": "data-management",
+      "title": "CIVIC ATLAS — Data Management",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2374,
+      "assets": {
+        "png": ".stitch/designs/data-management.png",
+        "html": ".stitch/designs/data-management.html"
+      }
+    },
+    {
+      "screenId": "7e9e161e8e984c1bb0d708daa72a45a6",
+      "slug": "settings-profile",
+      "title": "CIVIC ATLAS — Settings & Profile",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "assets": {
+        "png": ".stitch/designs/settings-profile.png",
+        "html": ".stitch/designs/settings-profile.html"
+      }
+    }
+  ],
+  "designSystem": {
+    "assetId": "17368825077145231783",
+    "displayName": "CIVIC ATLAS Design System",
+    "primaryColor": "#6200EE",
+    "secondaryColor": "#5145F5",
+    "tertiaryColor": "#FF783E",
+    "backgroundColor": "#F4F5FA",
+    "headlineFont": "SYNE",
+    "bodyFont": "PLUS_JAKARTA_SANS",
+    "labelFont": "SPACE_MONO"
+  }
+}

@@ -1,4 +1,4 @@
-# CIVIC ATLAS — Reusable Component Inventory
+# ORB-X — Reusable Component Inventory
 
 Built on **customized `shadcn/ui` primitives**, **Lucide React** icons, **Recharts**, and **React Leaflet**, wired strictly to centralized semantic CSS variables (`--ca-brand-primary`, `--ca-brand-secondary`, `--ca-brand-accent`, `--ca-brand-highlight`, `--ca-brand-neutral`, `--background`, `--card`, `--border`, and independent semantic audit tokens) with **Obsidian & Copper** (`#18181B` / `#B87333` / `#F5F5F4`) as default.
 
@@ -6,7 +6,7 @@ Built on **customized `shadcn/ui` primitives**, **Lucide React** icons, **Rechar
 
 ---
 
-| Category | Component Name | `shadcn/ui` Base / Library | CIVIC ATLAS Customization & Usage |
+| Category | Component Name | `shadcn/ui` Base / Library | ORB-X Customization & Usage |
 | :--- | :--- | :--- | :--- |
 | **Navigation** | `AppSidebarRail` (`AppShell.tsx`) | Custom + `Sheet`, `Tooltip` | Collapsible Charcoal (`#27272A` / `--ca-sidebar-bg`) vertical rail (`72px` icon-only / `240px` expanded), active copper ring pill, bottom Settings & copper-badged staff avatar, mobile drawer fallback. |
 | **Search** | `GlobalParcelSearch` | `Input` | Quick jump & typeahead parcel search filtering by Parcel ID (`Space Mono`), ward, or construction type across Dashboard, GIS, and Property Records. |

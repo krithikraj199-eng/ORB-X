@@ -1,14 +1,14 @@
-# Design System: CIVIC ATLAS
+# Design System: ORB-X (Optimized Revenue & Building Exploration)
 
-**Tagline:** Smarter cities. Clearer decisions.  
-**Stitch Project ID:** `2392713469003413504` · **Design System Asset ID:** `17368825077145231783`  
-**Domain:** Municipal Property Tax GIS Assessment & Audit Intelligence Platform
+**Tagline:** Beyond Maps. Beyond Data. *(Hero Headline: Smarter cities. Clearer decisions.)*  
+**Stitch Reference Project ID:** `2392713469003413504` · **Design System Asset ID:** `17368825077145231783`  
+**Category:** Urban Spatial Intelligence · Municipal Property Tax GIS Assessment & Audit Tool
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-CIVIC ATLAS unites two calibrated moods under one cohesive system across all 9 screens:
+ORB-X unites two calibrated moods under one cohesive system across all 9 screens:
 
 1. **Welcome & Authentication Showcase (Editorial & Architectural — Default Obsidian & Copper):**
    Full-bleed Obsidian Charcoal (`#18181B` -> `#09090B`) canvas anchored by oversized `Unbounded` & `Syne` display typography alternating Ivory (`#FAFAF9`) and Champagne Copper (`#E7B98D`), borderless isometric 3D Obsidian & Copper architectural city sculpture (`37.85 kB` WebP + dynamic CSS-token `HeroIsometricCity` SVG), warm hairline copper cadastral grid lines, Metallic Copper (`#B87333`) call-to-action buttons with WCAG AA `#18181B` ink, and hairline-divided numbered capability rows. *(Original Electric Violet theme preserved cleanly as an optional preset in Theme Studio.)*
@@ -39,7 +39,7 @@ CIVIC ATLAS unites two calibrated moods under one cohesive system across all 9 s
 ## 3. Typography Rules
 
 - **Display (`Unbounded` — 600, 700, 800):** Hero statement (`SMARTER CITIES. CLEARER DECISIONS.`) and major landing headings. *(Note: Stitch's built-in theme enum substitutes `Syne` in exported mockups; production Tailwind maps `font-display` directly to `Unbounded`.)*
-- **Brand & Editorial (`Syne` — 600, 700, 800):** `civic.atlas` lowercase logotype, feature spotlight headings, and operational view titles.
+- **Brand & Editorial (`Syne` — 600, 700, 800):** `ORB-X` metallic wordmark, feature spotlight headings, and operational view titles.
 - **Application UI (`Plus Jakarta Sans` — 400, 500, 600, 700):** Compact navigation, forms, tables, drawers, and tooltips (`13px–16px`).
 - **Technical & GIS (`Space Mono` — 400, 700):** Parcel IDs (`PCL-04-8821`), coordinates, ward codes, currency & area telemetry (`tabular-nums`).
 

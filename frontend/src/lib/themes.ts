@@ -1,5 +1,5 @@
 /**
- * Centralized CIVIC ATLAS design token engine, presets, WCAG contrast analyzer,
+ * Centralized ORB-X design token engine, presets, WCAG contrast analyzer,
  * and CSP-safe theme import/export validation.
  */
 

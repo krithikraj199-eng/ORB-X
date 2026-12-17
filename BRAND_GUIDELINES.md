@@ -1,25 +1,27 @@
-# CIVIC ATLAS — Brand Guidelines
+# ORB-X — Brand Guidelines
 
-**Product Name:** CIVIC ATLAS  
-**Tagline:** *Smarter cities. Clearer decisions.*  
-**Domain:** Municipal Property Tax GIS Assessment & Audit Intelligence
+**Product Name:** ORB-X (*Optimized Revenue & Building Exploration*)  
+**Tagline:** *Beyond Maps. Beyond Data.* (Welcome Hero Statement: *SMARTER CITIES. CLEARER DECISIONS.*)  
+**Category:** Urban Spatial Intelligence  
+**Academic Title:** Municipal Property Tax GIS Assessment & Audit Tool
 
 ---
 
 ## 1. Brand Positioning & Personality
 
-CIVIC ATLAS transforms complex municipal parcel registries, spatial geometry, and tax audit discrepancies into clear, accountable civic intelligence. It pairs **municipal trustworthiness** with **avant-garde spatial design** — rejecting dated enterprise clutter and generic SaaS templates.
+ORB-X transforms complex municipal parcel registries, spatial geometry, and tax audit discrepancies into clear, accountable urban spatial intelligence. It pairs **municipal trustworthiness** with **metallic Obsidian & Copper industrial craftsmanship** — rejecting dated enterprise clutter and generic SaaS templates.
 
 ---
 
-## 2. Logo System (`civic.atlas`)
+## 2. Logo System (`ORB-X`)
 
-- **Primary Logotype:** Lowercase `civic.atlas` rendered in **Syne Bold (700)** (`-0.03em` tracking) with a separating accent dot (`--ca-brand-accent`: Metallic Copper `#B87333` on hero/sidebar dark surfaces; Aged Bronze `--ca-brand-accent-ink` `#8C4E19` on Porcelain light surfaces).
-- **Logomark (Compact Icon):** An isometric parcel diamond enclosing a sharp vertical location pin rendered via centralized CSS variables (`--ca-brand-highlight`, `--ca-brand-accent`, `--ca-brand-primary`).
-- **Surface Rules:**
-  - *On Obsidian (`#18181B`) / Charcoal (`#27272A`) Hero & Rail:* Ivory (`#FAFAF9`) wordmark + Metallic Copper (`#B87333`) dot & Champagne Copper (`#E7B98D`) parcel ring.
-  - *On Porcelain White (`#F5F5F4`) / Card White (`#FFFFFF`):* Obsidian Ink (`#18181B`) wordmark + Aged Bronze Copper (`#8C4E19`) dot.
-  - *In Dark Mode (`#09090B` / `#27272A`):* Ivory (`#FAFAF9`) wordmark + Champagne Copper (`#E7B98D`) accent dot.
+- **Primary Full Lockup (`OrbXLogo` / `orbx-logo-full.svg`):** Uppercase **`ORB-X`** wordmark paired with the central 3-building architectural cluster grounded on a curved horizon arc inside spherical globe longitude curves and dual intersecting diagonal orbital satellite rings, underscored by **`BEYOND MAPS. BEYOND DATA.`**
+- **Core Emblem Rules (Approved Reference Compliance):**
+  - Central 3-tower building silhouette as the primary center icon (tall slanted-roof tower flanked by window-lit municipal blocks).
+  - Non-cross globe curvature + dual diagonal elliptical orbital rings with satellite tip spheres (zero cross symbol `+`, zero diamond pin).
+- **Required Production Variants (`frontend/src/assets/brand/` & `frontend/public/`):**
+  - `OrbXLogo.tsx` (`variant`: `'on-hero' | 'on-sidebar' | 'on-dark' | 'on-light' | 'monochrome'`, `compact`, `iconOnly`, `showTagline`)
+  - `orbx-logo-full.svg`, `orbx-icon.svg`, `orbx-logo-light.svg`, `orbx-logo-dark.svg`, `orbx-logo-mono.svg`, `favicon.svg`, `orbx-icon-192.png`, and `orbx-og-preview.png` (`1200×630` social share card).
 
 ---
 
@@ -50,7 +52,7 @@ CIVIC ATLAS transforms complex municipal parcel registries, spatial geometry, an
 | Role | Font Family | Weights | License | Usage |
 | :--- | :--- | :--- | :--- | :--- |
 | **Display Headlines** | `Unbounded` | 600, 700, 800 | SIL OFL 1.1 | Welcome hero (`SMARTER CITIES. CLEARER DECISIONS.`), oversized statements |
-| **Brand & Editorial** | `Syne` | 600, 700, 800 | SIL OFL 1.1 | `civic.atlas` logo, creative indices, operational section headings |
+| **Brand & Editorial** | `Syne` | 600, 700, 800 | SIL OFL 1.1 | `ORB-X` wordmark, creative indices, operational section headings |
 | **Application UI** | `Plus Jakarta Sans` | 400, 500, 600, 700 | SIL OFL 1.1 | Navigation, forms, drawers, modals, tables, tooltips |
 | **Technical & GIS** | `Space Mono` | 400, 700 | SIL OFL 1.1 | Parcel IDs, coordinates, currency totals, ward codes |
 

@@ -56,7 +56,7 @@ function RouteLoadingFallback() {
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-edge bg-surface px-8 py-6 shadow-xs">
         <div className="h-7 w-7 animate-spin rounded-full border-2 border-edge border-t-brand-accent" />
         <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">
-          Loading Civic Atlas Module...
+          Loading ORB-X Workspace...
         </p>
       </div>
     </div>

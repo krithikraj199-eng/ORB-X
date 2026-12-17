@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 
-import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
+import { OrbXLogo } from '@/components/brand/OrbXLogo'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -144,8 +144,8 @@ export function AppShell({
               collapsed && 'flex-col gap-3 px-2'
             )}
           >
-            <Link to="/" aria-label="CIVIC ATLAS Welcome Page">
-              <CivicAtlasLogo variant="on-indigo" compact={collapsed} />
+            <Link to="/" aria-label="ORB-X Welcome Page">
+              <OrbXLogo variant="on-sidebar" compact={collapsed} />
             </Link>
             <button
               type="button"
@@ -231,7 +231,7 @@ export function AppShell({
               <SheetContent side="left" className="w-64 border-none bg-[var(--ca-sidebar-bg)] p-0 text-[var(--ca-sidebar-fg)]">
                 <SheetHeader className="border-b border-white/15 px-5 py-4 text-left">
                   <SheetTitle className="text-[var(--ca-sidebar-fg)]">
-                    <CivicAtlasLogo variant="on-sidebar" />
+                    <OrbXLogo variant="on-sidebar" />
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex h-[calc(100%-70px)] flex-col justify-between py-4">

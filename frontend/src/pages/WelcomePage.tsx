@@ -20,7 +20,7 @@ import overviewPreviewWebp from '@/assets/previews/overview-preview.webp'
 import propertiesPreviewWebp from '@/assets/previews/properties-preview.webp'
 import { HeroIsometricCity } from '@/components/artwork/HeroIsometricCity'
 import { SpatialAuditPreviewCard } from '@/components/artwork/SpatialAuditPreviewCard'
-import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
+import { OrbXLogo } from '@/components/brand/OrbXLogo'
 import { Button } from '@/components/ui/button'
 import { usePreferences } from '@/hooks/usePreferences'
 import { formatEngineLabel, formatNumber } from '@/lib/formatters'
@@ -125,7 +125,7 @@ const PREVIEW_TABS: Array<{
     label: 'GIS Workspace',
     route: '/app/gis',
     image: gisPreviewWebp,
-    alt: 'Actual screenshot of the CIVIC ATLAS GIS Intelligence Workspace showing plotted parcel markers over OpenStreetMap',
+    alt: 'Actual screenshot of the ORB-X GIS Intelligence Workspace showing plotted parcel markers over OpenStreetMap',
     callouts: [
       {
         title: 'COORDINATE HYGIENE',
@@ -142,7 +142,7 @@ const PREVIEW_TABS: Array<{
     label: 'Executive Overview',
     route: '/app/overview',
     image: overviewPreviewWebp,
-    alt: 'Actual screenshot of the CIVIC ATLAS Executive Overview Dashboard displaying ward tax charts and audit breakdown',
+    alt: 'Actual screenshot of the ORB-X Executive Overview Dashboard displaying ward tax charts and audit breakdown',
     callouts: [
       {
         title: 'WARD TELEMETRY',
@@ -159,7 +159,7 @@ const PREVIEW_TABS: Array<{
     label: 'Property & Audit Drawer',
     route: '/app/properties',
     image: propertiesPreviewWebp,
-    alt: 'Actual screenshot of the CIVIC ATLAS Property Records table and calculation inspection drawer for parcel P0001',
+    alt: 'Actual screenshot of the ORB-X Property Records table and calculation inspection drawer for parcel P0001',
     callouts: [
       {
         title: 'FORMULA TRANSPARENCY',
@@ -351,8 +351,8 @@ export function WelcomePage() {
         />
         {/* Top Minimal Editorial Header */}
         <header className="relative z-20 mx-auto flex w-full max-w-[1380px] items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
-          <Link to="/" aria-label="CIVIC ATLAS Home" className="shrink-0">
-            <CivicAtlasLogo variant="on-hero" />
+          <Link to="/" aria-label="ORB-X Home" className="shrink-0">
+            <OrbXLogo variant="on-hero" showTagline />
           </Link>
 
           <nav
@@ -441,7 +441,7 @@ export function WelcomePage() {
           <div className="relative z-10 space-y-6 lg:col-span-6">
             <div className="hero-stagger-fade inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/8 px-4 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[var(--ca-hero-muted)]">
               <span className="h-2 w-2 rounded-full bg-brand-accent" />
-              MUNICIPAL GIS &amp; TAX AUDIT INTELLIGENCE
+              URBAN SPATIAL INTELLIGENCE · GIS &amp; TAX AUDIT
             </div>
 
             <h1 className="font-display text-[clamp(2.35rem,5.7vw,4.95rem)] font-extrabold leading-[0.94] tracking-[-0.03em]">
@@ -460,7 +460,7 @@ export function WelcomePage() {
             </h1>
 
             <p className="hero-stagger-fade max-w-xl text-base leading-relaxed text-[var(--ca-hero-muted)] sm:text-[17px]">
-              Unify municipal property records, geospatial parcel intelligence, Python tax estimation, automated discrepancy auditing, and field verification inside one purpose-built civic workspace.
+              ORB-X (Optimized Revenue &amp; Building Exploration) unifies municipal property rolls, geospatial parcel intelligence, Python tax estimation, automated discrepancy auditing, and field verification inside one urban spatial intelligence platform.
             </p>
 
             <div className="hero-stagger-fade flex flex-wrap items-center gap-4 pt-1">
@@ -607,7 +607,7 @@ export function WelcomePage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-ink-muted lg:col-span-5">
-              Every tax discrepancy flagged in CIVIC ATLAS flows deterministically through the server-side tax assessment pipeline while keeping human assessor verification decisions strictly separate.
+              Every tax discrepancy flagged in ORB-X flows deterministically through the server-side tax assessment pipeline while keeping human assessor verification decisions strictly separate.
             </p>
           </div>
 
@@ -768,7 +768,7 @@ export function WelcomePage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-edge" />
                 <span className="h-2.5 w-2.5 rounded-full bg-edge" />
                 <span className="ml-2 font-mono text-xs text-ink-muted">
-                  civic.atlas // {selectedPreview.route}
+                  orb-x // {selectedPreview.route}
                 </span>
               </div>
 
@@ -867,10 +867,10 @@ export function WelcomePage() {
       {/* =================================================================== */}
       <footer className="bg-hero text-[var(--ca-hero-muted)]">
         <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:px-10">
-          <div className="space-y-2">
-            <CivicAtlasLogo variant="on-hero" />
+          <div className="space-y-2.5">
+            <OrbXLogo variant="on-hero" showTagline />
             <p className="max-w-md text-xs leading-relaxed text-[var(--ca-hero-muted)]">
-              CIVIC ATLAS — Municipal Property Tax GIS Assessment &amp; Audit Tool. Academic demonstration with synthetic parcel data and hypothetical tax rates; conceptual artwork is non-evidentiary. Basemap data &copy; OpenStreetMap contributors.
+              ORB-X (Optimized Revenue &amp; Building Exploration) — Municipal Property Tax GIS Assessment &amp; Audit Tool. Academic demonstration with synthetic parcel data and hypothetical tax rates; conceptual artwork is non-evidentiary. Basemap data &copy; OpenStreetMap contributors.
             </p>
           </div>
 

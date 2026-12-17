@@ -63,7 +63,7 @@ function downloadTemplateCsv() {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = 'civic_atlas_template.csv'
+  link.download = 'orbx_property_template.csv'
   link.click()
   URL.revokeObjectURL(url)
 }

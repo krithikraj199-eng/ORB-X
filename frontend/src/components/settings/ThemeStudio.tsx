@@ -173,7 +173,7 @@ export function ThemeStudio() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `civic-atlas-theme-${draft.presetId}.json`
+    a.download = `orbx-theme-${draft.presetId}.json`
     a.click()
     URL.revokeObjectURL(url)
     setFeedback({ ok: true, msg: `Exported ${payload.presetId} configuration JSON.` })
@@ -378,7 +378,7 @@ export function ThemeStudio() {
                   }}
                 >
                   <div className="font-brand text-xs font-bold lowercase">
-                    civic<span style={{ color: previewColors.accent }}>.</span>atlas
+                    ORB<span style={{ color: previewColors.highlight }}>-</span>X
                   </div>
                   <div className="my-3 space-y-1.5 text-[10px]">
                     <div

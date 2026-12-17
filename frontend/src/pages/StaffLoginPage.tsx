@@ -15,7 +15,7 @@ import {
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { LoginIsometricSculpture } from '@/components/artwork/LoginIsometricSculpture'
-import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
+import { OrbXLogo } from '@/components/brand/OrbXLogo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -190,11 +190,11 @@ export function StaffLoginPage() {
         />
         <div className="login-hero-reveal flex items-center justify-between gap-4">
           <div>
-            <Link to="/" aria-label="CIVIC ATLAS Welcome Page">
-              <CivicAtlasLogo variant="on-hero" />
+            <Link to="/" aria-label="ORB-X Welcome Page">
+              <OrbXLogo variant="on-hero" showTagline />
             </Link>
-            <p className="mt-1.5 text-sm text-[var(--ca-hero-muted)]">
-              Smarter cities. Clearer decisions.
+            <p className="mt-2 text-xs font-medium tracking-wide text-[var(--ca-hero-muted)]">
+              Optimized Revenue &amp; Building Exploration · Urban Spatial Intelligence
             </p>
           </div>
           <Link
@@ -217,7 +217,7 @@ export function StaffLoginPage() {
           <span>Conceptual municipal architecture illustration</span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-bold text-[var(--ca-hero-fg)]">
             <span className="h-2 w-2 rounded-full bg-brand-accent" />
-            STAFF.AUTH
+            ORB-X · AUTH
           </span>
         </div>
       </section>

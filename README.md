@@ -1,10 +1,14 @@
-# CIVIC ATLAS — Municipal Property Tax GIS Assessment & Audit Tool
+# ORB-X — Municipal Property Tax GIS Assessment & Audit Tool
 
-**Tagline:** *Smarter cities. Clearer decisions.*
+**Full Form:** *Optimized Revenue & Building Exploration*  
+**Tagline:** *Beyond Maps. Beyond Data.*  
+**Category:** *Urban Spatial Intelligence*
 
-**CIVIC ATLAS** is a full-stack geospatial intelligence platform that connects municipal property rolls, interactive Leaflet GIS parcel telemetry, deterministic Python tax assessment (`member2-v2.0`), automated discrepancy auditing, and decoupled human assessor verification behind role-based staff authentication.
+**ORB-X** is a full-stack urban spatial intelligence platform that connects municipal property rolls, interactive Leaflet GIS parcel telemetry, deterministic Python tax assessment (`Assessment Engine v2.0` / `member2-v2.0`), automated discrepancy auditing, and decoupled human assessor verification behind role-based staff authentication.
 
-> **Academic Demonstration Disclosure:** All property rolls, coordinates (`EPSG:4326` across synthetic Wards `1`–`20` in the Chennai/TN region), and `TAX_CONFIG` rates/multipliers are synthetic academic demonstration inputs generated for verification (`assessment_year=2026`). CIVIC ATLAS carries no official municipal affiliation and intentionally does **not** fabricate official parcel polygons or administrative boundaries.
+> **Academic Demonstration Disclosure:** All property rolls, coordinates (`EPSG:4326` across synthetic Wards `1`–`20` in the Chennai/TN region), and `TAX_CONFIG` rates/multipliers are synthetic academic demonstration inputs generated for verification (`assessment_year=2026`). ORB-X carries no official municipal affiliation and intentionally does **not** fabricate official parcel polygons or administrative boundaries.
+>
+> **Retained Internal Compatibility Identifiers:** Existing environment variables (`CIVIC_ATLAS_*`), session/CSRF cookie names (`civic_atlas_session`, `civic_atlas_csrf`), local database filename (`civic_atlas.db`), browser preference key (`civic_atlas_preferences_v1`), Theme Studio JSON schema (`civic-atlas-theme-v1`), and health service field (`civic-atlas-api`) remain unchanged internally to preserve API, session, and deployment backwards compatibility.
 
 ---
 
@@ -34,7 +38,7 @@ Municipal property rolls frequently contain under-assessed structures, inconsist
 
 ## 3. Application Screenshots
 
-All screenshots below reflect the **Obsidian & Copper** default visual identity captured from the single-origin production build backed by the `member2-v2.0` (`500`-parcel) dataset.
+All screenshots below reflect the **ORB-X** **Obsidian & Copper** visual identity (`Beyond Maps. Beyond Data.`) captured from the single-origin production build backed by `Assessment Engine v2.0` (`500` synthetic parcels).
 
 | Welcome Page (`/`) | Staff Login (`/login`) | Overview Dashboard (`/app/overview`) |
 | :---: | :---: | :---: |
@@ -55,7 +59,7 @@ All screenshots below reflect the **Obsidian & Copper** default visual identity 
 ---
 
 ## 4. Team Contributions
-- **Member 1 (Full-Stack Platform, GIS UI, Security & Integration):** React 19 + Vite + TypeScript UI/UX, CIVIC ATLAS creative design system, React Leaflet GIS Workspace, Recharts analytics, FastAPI REST API, SQLAlchemy/SQLite persistence, Member 2 engine adapter & transactional V2 cutover (`migrate_v2.py`), Argon2id session auth + RBAC + CSRF, containerization (`Dockerfile`/`compose.yaml`), and automated Playwright/pytest suites.
+- **Member 1 (Full-Stack Platform, GIS UI, Security & Integration):** React 19 + Vite + TypeScript UI/UX, ORB-X Obsidian & Copper design system & orbital building logo, React Leaflet GIS Workspace, Recharts analytics, FastAPI REST API, SQLAlchemy/SQLite persistence, Member 2 engine adapter & transactional V2 cutover (`migrate_v2.py`), Argon2id session auth + RBAC + CSRF, containerization (`Dockerfile`/`compose.yaml`), and automated Playwright/pytest suites.
 - **Member 2 (Tax & Discrepancy Engine):** Python preprocessing, tax estimation (`TAX_CONFIG`), signed discrepancy & priority classification (`member2-v1.0` & corrected `member2-v2.0`), reproducible `500`-parcel dataset generation, and the `29`-test algorithmic `unittest` suite (`member2_integration/`).
 
 ---

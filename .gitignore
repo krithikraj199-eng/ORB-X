@@ -1,0 +1,49 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python / Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend Build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Databases & Local Runtime
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Private / Uploaded Datasets & Packages
+data/private/
+data/uploads/
+*.zip
+member2_integration/extracted/CIVIC_ATLAS_MEMBER2_FINAL_V2*/
+*.shp
+*.dbf
+*.shx
+
+# OS / Editor / Test Artifacts
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+.playwright-mcp/
+*.log

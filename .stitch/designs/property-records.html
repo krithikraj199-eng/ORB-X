@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Property Records — civic.atlas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#191c1f",
+            "tertiary-container": "#953300",
+            "background": "#f8f9fe",
+            "on-primary-container": "#d0beff",
+            "on-secondary-container": "#f2eeff",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "primary-fixed-dim": "#cfbdff",
+            "on-surface": "#191c1f",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e7e8ed",
+            "inverse-primary": "#cfbdff",
+            "secondary": "#4131e6",
+            "surface-tint": "#6d23f9",
+            "secondary-container": "#5b51ff",
+            "outline": "#7a7488",
+            "surface-dim": "#d8dadf",
+            "tertiary-fixed-dim": "#ffb599",
+            "tertiary-fixed": "#ffdbce",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#0f0069",
+            "surface-container-highest": "#e1e2e7",
+            "surface-bright": "#f8f9fe",
+            "inverse-on-surface": "#eff0f5",
+            "secondary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#5300cd",
+            "surface": "#f8f9fe",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#ffb79c",
+            "outline-variant": "#cbc3d9",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#e8ddff",
+            "tertiary": "#6e2400",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-secondary-fixed-variant": "#3116d9",
+            "surface-variant": "#e1e2e7",
+            "surface-container": "#edeef3",
+            "primary-container": "#6200ee",
+            "on-tertiary-fixed": "#370e00",
+            "on-primary-fixed": "#22005d",
+            "primary": "#4800b2",
+            "on-surface-variant": "#494456",
+            "inverse-surface": "#2e3134",
+            "surface-container-low": "#f2f3f8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Syne"],
+            "display": ["Syne"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Space Mono"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .status-verified {
+      color: #0D9488;
+      background-color: rgba(13, 148, 136, 0.10);
+      border-color: rgba(13, 148, 136, 0.25);
+    }
+    .status-pending {
+      color: #D97706;
+      background-color: rgba(217, 119, 6, 0.10);
+      border-color: rgba(217, 119, 6, 0.25);
+    }
+    .status-flagged {
+      color: #E11D48;
+      background-color: rgba(225, 29, 72, 0.10);
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+    .status-unmapped {
+      color: #475569;
+      background-color: rgba(71, 85, 105, 0.10);
+      border-color: rgba(71, 85, 105, 0.25);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbc3d9;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased h-screen overflow-hidden flex">
+<!-- 1. Left Vertical Navigation Rail -->
+<aside class="w-64 shrink-0 bg-primary-container text-on-primary flex flex-col justify-between h-full select-none">
+<div>
+<!-- Brand Mark -->
+<div class="px-5 py-5 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-on-primary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-lg" data-icon="layers">layers</span>
+</div>
+<div>
+<span class="font-headline text-xl font-bold lowercase tracking-tight text-on-primary block leading-none">civic.atlas</span>
+<span class="font-label text-[10px] text-on-primary-container tracking-wider uppercase">GIS Audit Suite</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav class="mt-4 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="map">map</span>
+<span>GIS Workspace</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-on-primary/15 text-on-primary shadow-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="table_rows" style="font-variation-settings: 'FILL' 1;">table_rows</span>
+<span>Property Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calculate">calculate</span>
+<span>Tax Assessment</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check">fact_check</span>
+<span>Audit Centre</span>
+</div>
+<span class="font-label text-[11px] font-bold px-2 py-0.5 rounded-full bg-on-primary text-primary-container">142</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="database">database</span>
+<span>Data Management</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Settings & Staff Avatar -->
+<div class="p-3 space-y-2 border-t border-on-primary/15">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-on-primary/10">
+<img class="w-9 h-9 rounded-full object-cover border border-on-primary/30 shrink-0" data-alt="A professional studio portrait of Elena Vance, a senior municipal GIS assessor in her late 30s wearing a tailored dark blazer, soft neutral lighting, clean modern enterprise light-mode aesthetic with subtle cool violet-grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj4iJYsvlk6ZfbZKIf7rDtxlzLUPh7Vyv7Yx28sTyztcqv-t594UkM_tWaXL8QkXW2jcuvglyy7CYwDEiX-D6f3NPY9IxXwuoLMUUsqCfC1ulLsOjm1s_Ocow8oIIOpZIx5HKcYz_H8I1WMs64-kw3gGNeXVueuZEGoyacmCaGvKxBIxI8-tlW18ghQJsMg2LynKHNp1Y_EjyfpF1c4SrOXuhwmkTG_04w66_tjk-cX-OiXV92ibC4KD9M2nw5Xw"/>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-on-primary truncate leading-tight">Elena Vance</p>
+<p class="text-xs text-on-primary-container truncate">Sr. GIS Assessor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Application Shell -->
+<div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+<!-- 2. Top Operational Header Bar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant/60 px-6 py-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-3.5">
+<h1 class="font-headline text-2xl font-bold text-on-surface tracking-tight">Property Records</h1>
+<span class="font-label text-xs font-medium px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed border border-secondary-fixed-dim">
+          Synthetic Sample Dataset
+        </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary active:scale-95 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+<span>Open in GIS Workspace</span>
+</button>
+</div>
+</header>
+<!-- 3. Search & Advanced Filter Toolbar -->
+<section class="bg-surface-container-low border-b border-outline-variant/60 px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+<div class="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+<!-- Global Search -->
+<div class="relative w-72">
+<span class="material-symbols-outlined text-outline text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="searchInput" placeholder="Search Parcel ID, address, owner..." type="text"/>
+</div>
+<!-- Ward Selector -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="wardFilter">
+<option value="ALL">All Wards</option>
+<option value="Ward 01">Ward 01 — Loop</option>
+<option value="Ward 04">Ward 04 — River North</option>
+<option value="Ward 07">Ward 07 — South Shore</option>
+<option value="Ward 12">Ward 12 — Pilsen</option>
+</select>
+<!-- Property Category Filter Pills -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant" id="categoryPills">
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-semibold bg-primary-container text-on-primary transition-colors" data-category="ALL">All</button>
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-category="Residential">Residential</button>
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-category="Commercial">Commercial</button>
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-category="Industrial">Industrial</button>
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-category="Mixed">Mixed</button>
+<button class="cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-category="Vacant">Vacant</button>
+</div>
+<!-- Assessment Status Filter -->
+<select class="text-sm bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="statusFilter">
+<option value="ALL">All Statuses</option>
+<option value="Verified">Verified</option>
+<option value="Pending Review">Pending Review</option>
+<option value="Flagged Discrepancy">Flagged Discrepancy</option>
+<option value="Unmapped">Unmapped</option>
+</select>
+</div>
+<!-- View-State Indicator Toggle -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shrink-0">
+<button class="view-btn px-2.5 py-1 rounded text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed transition-colors" data-view="table">Table View</button>
+<button class="view-btn px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-view="skeleton">Loading Skeleton</button>
+<button class="view-btn px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors" data-view="empty">Empty State</button>
+</div>
+</section>
+<!-- 4. Main Workspace Split -->
+<main class="flex-1 flex min-h-0 overflow-hidden">
+<!-- Left/Center Sortable Data Table Container -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
+<!-- Table View -->
+<div class="flex-1 overflow-auto custom-scrollbar min-w-0" id="tableView">
+<table class="w-full text-left border-collapse table-fixed">
+<thead class="sticky top-0 bg-surface-container-low border-b border-outline-variant/80 z-10">
+<tr class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant"><th class="w-[13%] py-2.5 cursor-pointer hover:text-on-surface select-none px-3"><div class="flex items-center gap-1"><span>Parcel ID</span><span class="material-symbols-outlined text-[14px]" data-icon="unfold_more">unfold_more</span></div></th><th class="w-[22%] py-2.5 cursor-pointer hover:text-on-surface select-none px-3"><div class="flex items-center gap-1"><span>Address &amp; Ward</span><span class="material-symbols-outlined text-[14px]" data-icon="unfold_more">unfold_more</span></div></th><th class="w-[13%] py-2.5 px-3">Category</th><th class="w-[11%] py-2.5 text-right px-3">Built-Up Area</th><th class="w-[14%] py-2.5 text-right px-3">Recorded / Est.</th><th class="w-[11%] py-2.5 text-right px-3">Tax Gap</th><th class="w-[16%] py-2.5 px-3">Status</th></tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm" id="recordsTableBody">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Loading Skeleton View (Hidden by default) -->
+<div class="hidden flex-1 p-6 space-y-3 overflow-auto" id="skeletonView">
+<div class="h-10 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-12 bg-surface-container-low rounded-lg animate-pulse"></div>
+</div>
+<!-- Empty State View (Hidden by default) -->
+<div class="hidden flex-1 flex flex-col items-center justify-center p-12 text-center" id="emptyView">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="search_off">search_off</span>
+</div>
+<h3 class="font-headline text-lg font-bold text-on-surface">No matching parcel records</h3>
+<p class="text-sm text-on-surface-variant max-w-sm mt-1">Adjust your search query, ward filter, or assessment status criteria to view synthetic municipal records.</p>
+<button class="mt-4 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors" id="resetFiltersBtn" type="button">
+            Reset All Filters
+          </button>
+</div>
+<!-- Bottom Pagination Bar -->
+<div class="border-t border-outline-variant/60 bg-surface-container-lowest px-6 py-3 flex items-center justify-between shrink-0 text-xs text-on-surface-variant">
+<p>Showing <span class="font-semibold text-on-surface">1–25</span> of <span class="font-semibold text-on-surface">1,240</span> synthetic records</p>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low disabled:opacity-40" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary font-semibold" type="button">1</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant hover:bg-surface-container-low" type="button">2</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant hover:bg-surface-container-low" type="button">3</button>
+<span class="px-1">...</span>
+<button class="px-2.5 py-1 rounded border border-outline-variant hover:bg-surface-container-low" type="button">50</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low" type="button">Next</button>
+</div>
+</div>
+</div>
+<!-- Right Slide-Over Property Details Drawer -->
+<aside class="shrink-0 bg-surface-container-lowest border-l border-outline-variant/70 flex flex-col h-full overflow-y-auto custom-scrollbar w-80" id="detailsDrawer">
+<!-- Drawer Header -->
+<div class="p-5 border-b border-outline-variant/60 flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label text-base font-bold text-on-surface" id="drawerParcelId">PCL-04-8821</span>
+<span class="font-label text-[11px] font-semibold px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed" id="drawerWardBadge">Ward 04</span>
+</div>
+<p class="font-label text-xs text-on-surface-variant mt-1" id="drawerCoords">41.8781° N, 87.6298° W</p>
+</div>
+<button class="p-1 rounded-lg text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Close Drawer" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Geometry Status & Mini Map Preview -->
+<div class="p-5 border-b border-outline-variant/60 space-y-3">
+<div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="pentagon">pentagon</span>
+<span id="drawerGeometry">Geometry: Verified Polygon • Synthetic Sample</span>
+</div>
+<div class="relative rounded-xl overflow-hidden border border-outline-variant/70 h-36 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, desaturated light-mode municipal GIS parcel map centered on River North Chicago, showing crisp street grids, soft lavender highlighted building footprint polygon, subtle slate contour lines, and high-key enterprise cartographic styling." data-location="Chicago, IL" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgT8QNEZ7q1I9VOzLYkYqYlUqFWdfok1aHh6jeb1beiV-jE34_YAnrfanGed6h-_iKjMeEamtsMoLSIvPu8LHTk3nZCOyThRR4gsCiXWy_o1y_BkgRNl2Jwx-sszsGqa6xPaxk4TB6zzkeb4mpd7dUnUUVpTCyifn7v2Iw9GhkgYN2dhrCCuqEzXDv2ZnzxnUxY49tHu3VbeIfVub7QPWuCEjtQn8TGM4jlWi3fvpI5sJGmyEyY9icFZ2jEqVORw"/>
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/90 backdrop-blur px-2 py-1 rounded text-[10px] font-label text-on-surface border border-outline-variant/60">
+              EPSG:4326
+            </div>
+</div>
+</div>
+<!-- Recorded vs Estimated Tax Comparison -->
+<div class="p-5 border-b border-outline-variant/60 space-y-3">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Tax Assessment Comparison</h3>
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/60 space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-xs text-on-surface-variant">Recorded Tax</p>
+<p class="font-label text-lg font-bold text-on-surface" id="drawerRecordedTax">$48,200</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant">Estimated Tax</p>
+<p class="font-label text-lg font-bold text-primary-container" id="drawerEstimatedTax">$64,950</p>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 74%"></div>
+<div class="bg-tertiary-container h-full" style="width: 26%"></div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/50">
+<span class="text-xs font-medium text-on-surface-variant">Identified Tax Gap</span>
+<span class="font-label text-sm font-bold text-error" id="drawerTaxGap">+$16,750</span>
+</div>
+</div>
+</div>
+<!-- Category & Property Details -->
+<div class="p-5 space-y-3 flex-1">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Parcel Telemetry</h3>
+<dl class="space-y-2.5 text-sm">
+<div class="flex justify-between py-1 border-b border-outline-variant/40">
+<dt class="text-on-surface-variant">Category</dt>
+<dd class="font-semibold text-on-surface" id="drawerCategory">Commercial Mixed-Use</dd>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant/40">
+<dt class="text-on-surface-variant">Street Address</dt>
+<dd class="font-semibold text-on-surface" id="drawerAddress">418 N Wabash Ave</dd>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant/40">
+<dt class="text-on-surface-variant">Built-Up Area</dt>
+<dd class="font-label font-semibold text-on-surface" id="drawerArea">18,420 sq ft</dd>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant/40">
+<dt class="text-on-surface-variant">Owner of Record</dt>
+<dd class="font-semibold text-on-surface" id="drawerOwner">Wabash Holdings LLC</dd>
+</div>
+<div class="flex justify-between py-1">
+<dt class="text-on-surface-variant">Status</dt>
+<dd id="drawerStatusBadge"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border status-flagged">Flagged Discrepancy</span></dd>
+</div>
+</dl>
+</div>
+<!-- Quick Action Buttons -->
+<div class="p-5 border-t border-outline-variant/60 bg-surface-container-low/50 grid grid-cols-2 gap-2.5 shrink-0">
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span>Inspect on Map</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="tune">tune</span>
+<span>Open in Tax Studio</span>
+</button>
+</div>
+</aside>
+</main>
+</div>
+<script>
+    const parcelRecords = [
+      {
+        id: "PCL-04-8821",
+        address: "418 N Wabash Ave",
+        ward: "Ward 04",
+        category: "Commercial",
+        categoryDetail: "Commercial Mixed-Use",
+        area: "18,420 sq ft",
+        recordedTax: "$48,200",
+        estimatedTax: "$64,950",
+        taxGap: "+$16,750",
+        status: "Flagged Discrepancy",
+        coords: "41.8781° N, 87.6298° W",
+        owner: "Wabash Holdings LLC"
+      },
+      {
+        id: "PCL-01-3310",
+        address: "205 W Wacker Dr",
+        ward: "Ward 01",
+        category: "Commercial",
+        categoryDetail: "Commercial Office",
+        area: "42,100 sq ft",
+        recordedTax: "$112,400",
+        estimatedTax: "$112,400",
+        taxGap: "$0",
+        status: "Verified",
+        coords: "41.8866° N, 87.6347° W",
+        owner: "Wacker Loop Partners"
+      },
+      {
+        id: "PCL-07-1194",
+        address: "7142 S Jeffery Blvd",
+        ward: "Ward 07",
+        category: "Residential",
+        categoryDetail: "Residential Multi-Unit",
+        area: "4,850 sq ft",
+        recordedTax: "$9,600",
+        estimatedTax: "$11,250",
+        taxGap: "+$1,650",
+        status: "Pending Review",
+        coords: "41.7652° N, 87.5764° W",
+        owner: "South Shore Realty Trust"
+      },
+      {
+        id: "PCL-12-5502",
+        address: "1824 S Halsted St",
+        ward: "Ward 12",
+        category: "Mixed",
+        categoryDetail: "Mixed Retail / Residential",
+        area: "7,300 sq ft",
+        recordedTax: "$18,900",
+        estimatedTax: "$24,100",
+        taxGap: "+$5,200",
+        status: "Flagged Discrepancy",
+        coords: "41.8574° N, 87.6465° W",
+        owner: "Pilsen Corridor Group"
+      },
+      {
+        id: "PCL-04-9012",
+        address: "620 N Kingsbury St",
+        ward: "Ward 04",
+        category: "Industrial",
+        categoryDetail: "Light Industrial",
+        area: "29,500 sq ft",
+        recordedTax: "$54,000",
+        estimatedTax: "$54,000",
+        taxGap: "$0",
+        status: "Verified",
+        coords: "41.8931° N, 87.6412° W",
+        owner: "North Branch Logistics"
+      },
+      {
+        id: "PCL-07-4409",
+        address: "2318 E 75th St",
+        ward: "Ward 07",
+        category: "Vacant",
+        categoryDetail: "Vacant Commercial Lot",
+        area: "0 sq ft",
+        recordedTax: "$2,150",
+        estimatedTax: "$2,150",
+        taxGap: "$0",
+        status: "Unmapped",
+        coords: "41.7589° N, 87.5681° W",
+        owner: "Municipal Land Bank"
+      },
+      {
+        id: "PCL-01-7782",
+        address: "115 S Franklin St",
+        ward: "Ward 01",
+        category: "Commercial",
+        categoryDetail: "Commercial Retail",
+        area: "14,200 sq ft",
+        recordedTax: "$38,500",
+        estimatedTax: "$41,200",
+        taxGap: "+$2,700",
+        status: "Pending Review",
+        coords: "41.8802° N, 87.6351° W",
+        owner: "Franklin Street Ventures"
+      }
+    ];
+
+    let selectedId = "PCL-04-8821";
+    let activeCategory = "ALL";
+
+    function getStatusClass(status) {
+      if (status === "Verified") return "status-verified";
+      if (status === "Pending Review") return "status-pending";
+      if (status === "Flagged Discrepancy") return "status-flagged";
+      return "status-unmapped";
+    }
+
+    function renderTable() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const ward = document.getElementById("wardFilter").value;
+      const status = document.getElementById("statusFilter").value;
+      const tbody = document.getElementById("recordsTableBody");
+
+      const filtered = parcelRecords.filter(r => {
+        const matchesSearch = r.id.toLowerCase().includes(search) || r.address.toLowerCase().includes(search) || r.owner.toLowerCase().includes(search);
+        const matchesWard = ward === "ALL" || r.ward === ward;
+        const matchesCat = activeCategory === "ALL" || r.category === activeCategory;
+        const matchesStatus = status === "ALL" || r.status === status;
+        return matchesSearch && matchesWard && matchesCat && matchesStatus;
+      });
+
+      tbody.innerHTML = filtered.map(r => {
+        const isSelected = r.id === selectedId;
+        const rowBg = isSelected ? "bg-primary-fixed/60" : "hover:bg-surface-container-low/70";
+        const gapColor = r.taxGap === "$0" ? "text-on-surface-variant" : "text-error font-semibold";
+        return `
+          <tr data-id="${r.id}" class="cursor-pointer transition-colors ${rowBg}">
+            <td class="py-3 px-4 font-label font-bold text-xs text-primary-container whitespace-nowrap">${r.id}</td>
+            <td class="py-3 px-4">
+              <div class="font-medium text-on-surface">${r.address}</div>
+              <div class="text-xs text-on-surface-variant">${r.ward}</div>
+            </td>
+            <td class="py-3 px-4 text-on-surface-variant">${r.category}</td>
+            <td class="py-3 px-4 text-right font-label text-xs text-on-surface">${r.area}</td>
+            <td class="py-3 px-4 text-right font-label text-xs text-on-surface">${r.recordedTax}</td>
+            <td class="py-3 px-4 text-right font-label text-xs text-on-surface">${r.estimatedTax}</td>
+            <td class="py-3 px-4 text-right font-label text-xs ${gapColor}">${r.taxGap}</td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getStatusClass(r.status)}">
+                ${r.status}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedId = row.dataset.id;
+          const record = parcelRecords.find(p => p.id === selectedId);
+          if (record) updateDrawer(record);
+          renderTable();
+        });
+      });
+    }
+
+    function updateDrawer(r) {
+      document.getElementById("drawerParcelId").textContent = r.id;
+      document.getElementById("drawerWardBadge").textContent = r.ward;
+      document.getElementById("drawerCoords").textContent = r.coords;
+      document.getElementById("drawerRecordedTax").textContent = r.recordedTax;
+      document.getElementById("drawerEstimatedTax").textContent = r.estimatedTax;
+      document.getElementById("drawerTaxGap").textContent = r.taxGap;
+      document.getElementById("drawerCategory").textContent = r.categoryDetail;
+      document.getElementById("drawerAddress").textContent = r.address;
+      document.getElementById("drawerArea").textContent = r.area;
+      document.getElementById("drawerOwner").textContent = r.owner;
+      document.getElementById("drawerStatusBadge").innerHTML = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${getStatusClass(r.status)}">${r.status}</span>`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("wardFilter").addEventListener("change", renderTable);
+    document.getElementById("statusFilter").addEventListener("change", renderTable);
+
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll(".cat-pill").forEach(b => {
+          b.className = "cat-pill px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors";
+        });
+        btn.className = "cat-pill px-2.5 py-1 rounded text-xs font-semibold bg-primary-container text-on-primary transition-colors";
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach(b => {
+          b.className = "view-btn px-2.5 py-1 rounded text-xs font-medium text-on-surface-variant hover:bg-surface-container-low transition-colors";
+        });
+        btn.className = "view-btn px-2.5 py-1 rounded text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed transition-colors";
+        document.getElementById("tableView").classList.toggle("hidden", view !== "table");
+        document.getElementById("skeletonView").classList.toggle("hidden", view !== "skeleton");
+        document.getElementById("emptyView").classList.toggle("hidden", view !== "empty");
+      });
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("wardFilter").value = "ALL";
+      document.getElementById("statusFilter").value = "ALL";
+      activeCategory = "ALL";
+      document.querySelector('.view-btn[data-view="table"]').click();
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body></html>

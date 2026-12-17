@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CIVIC ATLAS — Audit Intelligence Centre</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#5300cd",
+            "on-background": "#191c1f",
+            "inverse-surface": "#2e3134",
+            "on-tertiary-container": "#ffb79c",
+            "surface-tint": "#6d23f9",
+            "surface-container": "#edeef3",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "surface": "#f8f9fe",
+            "primary-fixed-dim": "#cfbdff",
+            "primary-fixed": "#e8ddff",
+            "primary-container": "#6200ee",
+            "tertiary-fixed-dim": "#ffb599",
+            "on-secondary-fixed": "#0f0069",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "outline": "#7a7488",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#953300",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-container": "#5b51ff",
+            "background": "#f8f9fe",
+            "surface-dim": "#d8dadf",
+            "inverse-on-surface": "#eff0f5",
+            "outline-variant": "#cbc3d9",
+            "on-tertiary-fixed": "#370e00",
+            "surface-container-highest": "#e1e2e7",
+            "surface-bright": "#f8f9fe",
+            "primary": "#4800b2",
+            "secondary": "#4131e6",
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-container-high": "#e7e8ed",
+            "secondary-fixed": "#e2dfff",
+            "tertiary": "#6e2400",
+            "inverse-primary": "#cfbdff",
+            "on-surface": "#191c1f",
+            "on-secondary-container": "#f2eeff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e1e2e7",
+            "on-primary-container": "#d0beff",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f2f3f8",
+            "on-surface-variant": "#494456",
+            "on-secondary-fixed-variant": "#3116d9",
+            "on-primary-fixed": "#22005d",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Syne"
+            ],
+            "display": [
+              "Syne"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Space Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Vertical Navigation Rail (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col justify-between py-6 px-3 z-40 w-64 border-r border-outline-variant dark:border-inverse-surface bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary">
+<div>
+<!-- Brand Header -->
+<div class="px-3 mb-8 flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-on-primary text-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<div>
+<div class="text-xl font-headline font-extrabold tracking-tight text-on-primary dark:text-on-primary leading-none">civic.atlas</div>
+<div class="text-[11px] font-label text-on-primary-container mt-1">GIS AUDIT v4.2</div>
+</div>
+</div>
+<!-- Primary Navigation Items -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>GIS Workspace</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_shared</span>
+<span>Property Records</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>Tax Assessment</span>
+</a>
+<!-- Active Navigation Item: Audit Centre -->
+<a class="flex items-center justify-between py-2.5 pr-3 rounded-full text-sm text-on-primary dark:text-on-primary font-bold border-l-4 border-on-primary pl-3 bg-on-primary/15 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span>Audit Centre</span>
+</span>
+<span class="px-2 py-0.5 text-[11px] font-label font-bold rounded-full bg-on-primary text-primary-container tabular-nums">142</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data Management</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Settings & Staff Avatar -->
+<div class="space-y-3 pt-4 border-t border-on-primary/15">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-sm font-medium text-on-primary-container dark:text-primary-fixed-dim pl-4 hover:bg-secondary-container dark:hover:bg-secondary hover:text-on-primary dark:hover:text-on-primary active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-on-primary/10">
+<img class="w-9 h-9 rounded-full object-cover border border-on-primary/30 shrink-0" data-alt="A clean, modern editorial portrait of Elena Vance, a senior female GIS assessor in her late 30s wearing minimalist dark-rimmed glasses and a structured charcoal blazer, set against a soft neutral studio backdrop with subtle lavender-violet ambient rim lighting, crisp high-key light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiyuEZ6dfe9rKvhbgkRQeSZ3uVSREv0CrCWJX2lul3kG72mAjG0PMKbQoNH5gBsbIzEoLfZGLq8WWz4dMfnVDwuZTKV7F_u0oTTtMiiclLZlDaCpaowzNWBXOiR4MmtoVLWEKYL48c8cNgvu60ltu0GNC5_8grDWC5qc_nkYf5ftsgvX6YJYE3bdOyPCcXeLutnWG23LZTquQL2WOFDwwEvt6GwE21GV-6DYIAe-dKrVXNS0twPAzu2X17thdQIQ"/>
+<div class="min-w-0">
+<p class="text-xs font-semibold text-on-primary truncate">Elena Vance</p>
+<p class="text-[11px] text-on-primary-container truncate">Sr. GIS Assessor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="ml-64 min-h-screen bg-surface-container-low">
+<!-- Top Operational Header Bar -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest/90 backdrop-blur-md px-8 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3.5">
+<h1 class="text-2xl font-headline font-extrabold tracking-tight text-on-surface">Audit Intelligence Centre</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Synthetic Audit Queue
+        </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Audit Report</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm active:scale-[0.98]" id="rescanBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">radar</span>
+<span>Re-scan Flagged Parcels</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-6 max-w-[1600px] mx-auto">
+<!-- Overview KPI Strip -->
+<section aria-label="Audit KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/60 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">Flagged Potential Discrepancies</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-3xl font-label font-bold text-on-surface tabular-nums">142</span>
+<span class="text-[11px] font-label font-bold px-2 py-0.5 rounded bg-error-container text-on-error-container">+12 this week</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/60 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">Verified Violations (Assessor Confirmed)</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-3xl font-label font-bold text-on-surface tabular-nums">38</span>
+<span class="text-[11px] font-label font-bold px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant">26.8% rate</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/60 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">Potential Additional Tax</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container">trending_up</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-3xl font-label font-bold text-primary-container tabular-nums">+$1.84M</span>
+<span class="text-[11px] font-label text-on-surface-variant">FY 2024–25 Est.</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/60 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">High-Priority Queue</span>
+<span class="text-[11px] font-label font-bold px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant">URGENT</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="text-3xl font-label font-bold text-on-surface tabular-nums">29 <span class="text-sm font-body font-medium text-on-surface-variant">parcels</span></span>
+<span class="text-[11px] font-label text-on-tertiary-fixed-variant">&gt;$10k delta</span>
+</div>
+</div>
+</section>
+<!-- Ward Analysis & Advanced Filter Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left Card (~60%): Ward-Wise Audit Analysis -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/60 shadow-sm flex flex-col justify-between">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface">Ward-Wise Audit Analysis</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Potential Discrepancies vs. Verified Violations across municipal wards</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+                Potential Discrepancies
+              </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+                Verified Violations
+              </span>
+</div>
+</div>
+<!-- Grouped Bar Chart -->
+<div class="relative h-48 pt-4 pb-6 px-2">
+<!-- Horizontal Dashed Gridlines -->
+<div class="absolute inset-x-2 top-4 bottom-6 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-dashed border-outline-variant/60 w-full relative"><span class="absolute -top-2.5 -left-1 text-[10px] font-label text-outline">30</span></div>
+<div class="border-b border-dashed border-outline-variant/60 w-full relative"><span class="absolute -top-2.5 -left-1 text-[10px] font-label text-outline">20</span></div>
+<div class="border-b border-dashed border-outline-variant/60 w-full relative"><span class="absolute -top-2.5 -left-1 text-[10px] font-label text-outline">10</span></div>
+<div class="border-b border-outline-variant w-full relative"><span class="absolute -top-2.5 -left-1 text-[10px] font-label text-outline">0</span></div>
+</div>
+<!-- Bars Container -->
+<div class="relative z-10 h-full pl-6 grid grid-cols-8 gap-3 items-end">
+<!-- W01 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 55%;" title="Potential: 16"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 20%;" title="Verified: 5"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W01</span>
+</div>
+<!-- W02 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 42%;" title="Potential: 12"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 15%;" title="Verified: 4"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W02</span>
+</div>
+<!-- W03 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 68%;" title="Potential: 21"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 28%;" title="Verified: 8"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W03</span>
+</div>
+<!-- W04 (Highest) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 92%;" title="Potential: 28"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 38%;" title="Verified: 11"></div>
+</div>
+<span class="text-[11px] font-label font-bold text-primary-container mt-2">W04</span>
+</div>
+<!-- W05 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 48%;" title="Potential: 14"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 12%;" title="Verified: 3"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W05</span>
+</div>
+<!-- W06 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 60%;" title="Potential: 18"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 18%;" title="Verified: 5"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W06</span>
+</div>
+<!-- W07 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 76%;" title="Potential: 23"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 24%;" title="Verified: 7"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W07</span>
+</div>
+<!-- W08 -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 h-full w-full justify-center">
+<div class="w-3 bg-error rounded-t-sm transition-all group-hover:opacity-85" style="height: 34%;" title="Potential: 10"></div>
+<div class="w-3 bg-primary-container rounded-t-sm transition-all group-hover:opacity-85" style="height: 10%;" title="Verified: 2"></div>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-2">W08</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Compact Filter Panel (~40%) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/60 shadow-sm flex flex-col justify-between space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-base font-headline font-bold text-on-surface">Queue Filters</h2>
+<button class="text-xs font-semibold text-primary-container hover:underline" id="resetFiltersBtn" type="button">Reset</button>
+</div>
+<!-- Priority Pills -->
+<div>
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-2">Priority</label>
+<div class="flex flex-wrap gap-2" id="priorityFilters">
+<button class="px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary transition-colors" data-priority="All" type="button">All</button>
+<button class="px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-priority="High" type="button">High</button>
+<button class="px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-priority="Medium" type="button">Medium</button>
+<button class="px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-priority="Low" type="button">Low</button>
+</div>
+</div>
+<!-- Classification Toggle -->
+<div>
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-2">Classification</label>
+<div class="gap-1.5 p-1 rounded-lg bg-surface-container flex" id="classificationFilters"><button class="py-1.5 px-3 rounded-md text-[11px] font-semibold bg-surface-container-lowest text-on-surface shadow-sm transition-all whitespace-nowrap" data-class="All" type="button">All</button><button class="flex-1 py-1.5 px-2.5 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-class="Potential Discrepancy" type="button">Potential Discrepancy</button><button class="flex-1 py-1.5 px-2.5 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-class="Verified Violation" type="button">Verified Violation</button></div>
+</div>
+<!-- Ward Dropdown & Parcel Search -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-1.5" for="wardSelect">Ward</label>
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-sm text-on-surface focus:border-primary-container focus:ring-primary-container" id="wardSelect">
+<option value="All">All Wards</option>
+<option value="Ward 01">Ward 01</option>
+<option value="Ward 03">Ward 03</option>
+<option value="Ward 04">Ward 04</option>
+<option value="Ward 06">Ward 06</option>
+<option value="Ward 07">Ward 07</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-1.5" for="parcelSearch">Parcel Search</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-2.5 top-2.5">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-lg border-outline-variant bg-surface-container-lowest text-sm text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-primary-container" id="parcelSearch" placeholder="Search Parcel ID or address..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Investigation Split -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+<!-- Left Wide Queue Table (~62%) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden xl:col-span-8">
+<div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface">Audit Results Table</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Select a parcel row to inspect LiDAR geometry &amp; audit history</p>
+</div>
+<span class="text-xs font-label text-on-surface-variant" id="tableCount">Showing 6 of 142</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead><tr class="bg-surface-container-low text-[11px] font-label uppercase tracking-wider text-on-surface-variant border-b border-outline-variant/50"><th class="py-3 px-3">Parcel ID</th><th class="py-3 px-2">Ward</th><th class="py-3 px-2">Priority</th><th class="py-3 px-2">Discrepancy Explanation</th><th class="py-3 px-2 text-right">Potential Tax</th><th class="py-3 px-3">Status</th></tr></thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm" id="auditTableBody"><tr class="cursor-pointer bg-primary-fixed/40 hover:bg-primary-fixed/60 transition-colors" data-parcel="PCL-04-8821"><td class="py-3 px-3 font-label font-bold text-primary-container whitespace-nowrap text-xs">PCL-04-8821</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 04</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-on-error-container">High</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">LiDAR rooftop annex +4,100 sq ft unrecorded</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$16,750</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border border-error text-error bg-surface-container-lowest">Potential Discrepancy</span></td></tr><tr class="cursor-pointer hover:bg-surface-container-low transition-colors" data-parcel="PCL-07-3109"><td class="py-3 px-3 font-label font-bold text-on-surface whitespace-nowrap text-xs">PCL-07-3109</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 07</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-on-error-container">High</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">Commercial rear warehouse expansion +6,400 sq ft</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$24,200</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-container text-on-primary">Verified Violation</span></td></tr><tr class="cursor-pointer hover:bg-surface-container-low transition-colors" data-parcel="PCL-03-5542"><td class="py-3 px-3 font-label font-bold text-on-surface whitespace-nowrap text-xs">PCL-03-5542</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 03</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">Medium</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">Unpermitted detached ADU structure (920 sq ft)</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$5,480</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border border-error text-error bg-surface-container-lowest">Potential Discrepancy</span></td></tr><tr class="cursor-pointer hover:bg-surface-container-low transition-colors" data-parcel="PCL-01-1984"><td class="py-3 px-3 font-label font-bold text-on-surface whitespace-nowrap text-xs">PCL-01-1984</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 01</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-on-error-container">High</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">Tax-exempt parcel operating retail storefront</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$19,300</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-container text-on-primary">Verified Violation</span></td></tr><tr class="cursor-pointer hover:bg-surface-container-low transition-colors" data-parcel="PCL-06-7410"><td class="py-3 px-3 font-label font-bold text-on-surface whitespace-nowrap text-xs">PCL-06-7410</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 06</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">Medium</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">Two-story rear addition missing from 2024 roll</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$8,120</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border border-error text-error bg-surface-container-lowest">Potential Discrepancy</span></td></tr><tr class="cursor-pointer hover:bg-surface-container-low transition-colors" data-parcel="PCL-04-6033"><td class="py-3 px-3 font-label font-bold text-on-surface whitespace-nowrap text-xs">PCL-04-6033</td><td class="py-3 px-2 text-on-surface whitespace-nowrap text-xs">Ward 04</td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-surface-container-high text-on-surface-variant">Low</span></td><td class="py-3 px-2 text-on-surface-variant max-w-[170px] truncate text-xs">Impervious surface deck &amp; carport enclosure</td><td class="py-3 px-2 text-right font-label font-bold text-on-surface tabular-nums whitespace-nowrap text-xs">+$2,150</td><td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border border-error text-error bg-surface-container-lowest">Potential Discrepancy</span></td></tr></tbody>
+</table>
+</div>
+</div>
+<!-- Right Manual Verification Workflow Drawer (~38%) -->
+<aside class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/60 shadow-sm space-y-5 xl:col-span-4">
+<!-- Parcel Header -->
+<div class="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant/50">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-xl font-label font-bold text-primary-container" id="drawerParcelId">PCL-04-8821</h3>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-on-error-container" id="drawerPriority">High</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-1" id="drawerAddress">Ward 04 • 418 N Wabash Ave</p>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-label uppercase text-on-surface-variant block">Est. Tax Delta</span>
+<span class="text-lg font-label font-bold text-on-surface tabular-nums" id="drawerTax">+$16,750</span>
+</div>
+</div>
+<!-- Geometry Status Badge -->
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-primary-fixed/40 border border-primary-fixed">
+<span class="inline-flex items-center gap-2 text-xs font-semibold text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">pentagon</span>
+              Geometry: Verified Polygon • Synthetic Sample
+            </span>
+<span class="text-[11px] font-label text-primary-container font-bold">Engine Flag • Synthetic</span>
+</div>
+<!-- Full Discrepancy Explanation Box -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-2">
+<div class="flex items-center gap-2 text-xs font-headline font-bold text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-error">warning</span>
+<span>Discrepancy Explanation</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant" id="drawerExplanation">
+              Q3 2024 aerial LiDAR point-cloud comparison detected a +4,100 sq ft enclosed rooftop annex constructed above the 3rd-floor commercial deck. Municipal tax roll (rev. Jan 2024) still reflects original 18,200 sq ft footprint with no active building permit on file.
+            </p>
+</div>
+<!-- Assessor Verification Actions -->
+<div class="space-y-2.5">
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant">Assessor Verification Actions</label>
+<div class="flex flex-col sm:flex-row gap-2.5">
+<button class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors active:scale-[0.98]" id="confirmViolationBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Confirm Verified Violation</span>
+</button>
+<button class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[16px]">assignment_ind</span>
+<span>Request Field Inspection</span>
+</button>
+</div>
+<button class="w-full py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors" type="button">
+              Dismiss Flag
+            </button>
+</div>
+<!-- Audit Notes Textarea -->
+<div>
+<label class="block text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-1.5" for="auditNotes">Audit Notes</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-xs text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-primary-container" id="auditNotes" placeholder="Enter assessor verification notes or field inspection findings..." rows="3"></textarea>
+</div>
+<!-- Chronological Audit History Timeline -->
+<div class="pt-2">
+<h4 class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant mb-3">Audit History</h4>
+<ol class="relative border-l border-outline-variant ml-2 space-y-4">
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-primary-container ring-4 ring-surface-container-lowest"></span>
+<p class="text-xs font-semibold text-on-surface">Assigned to Sr. GIS Assessor</p>
+<p class="text-[11px] font-label text-on-surface-variant mt-0.5">Oct 14, 2024 • 09:12 EST • Elena Vance</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-error ring-4 ring-surface-container-lowest"></span>
+<p class="text-xs font-semibold text-on-surface">Flagged by Assessment Engine v4.2</p>
+<p class="text-[11px] font-label text-on-surface-variant mt-0.5">Oct 13, 2024 • 22:45 EST • Delta +$16,750</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></span>
+<p class="text-xs font-semibold text-on-surface">Automated GIS LiDAR Scan</p>
+<p class="text-[11px] font-label text-on-surface-variant mt-0.5">Oct 12, 2024 • 14:20 EST • Q3 Orthophoto</p>
+</li>
+</ol>
+</div>
+</aside>
+</section>
+</div>
+</main>
+<script>
+    const parcelData = {
+      "PCL-04-8821": {
+        address: "Ward 04 • 418 N Wabash Ave",
+        priority: "High",
+        tax: "+$16,750",
+        explanation: "Q3 2024 aerial LiDAR point-cloud comparison detected a +4,100 sq ft enclosed rooftop annex constructed above the 3rd-floor commercial deck. Municipal tax roll (rev. Jan 2024) still reflects original 18,200 sq ft footprint with no active building permit on file."
+      },
+      "PCL-07-3109": {
+        address: "Ward 07 • 1920 S Halsted St",
+        priority: "High",
+        tax: "+$24,200",
+        explanation: "High-resolution orthophoto overlay confirms a +6,400 sq ft rear warehouse expansion completed in Q1 2024. Verified against electrical utility meter upgrade and commercial occupancy filings."
+      },
+      "PCL-03-5542": {
+        address: "Ward 03 • 842 E 47th Pl",
+        priority: "Medium",
+        tax: "+$5,480",
+        explanation: "Detached 920 sq ft accessory dwelling unit (ADU) identified in rear setback. No residential improvement permit recorded in municipal building registry."
+      },
+      "PCL-01-1984": {
+        address: "Ward 01 • 2215 W Division St",
+        priority: "High",
+        tax: "+$19,300",
+        explanation: "Parcel currently classified as tax-exempt institutional property, but ground-floor street-level imagery and business licensing indicate active commercial retail tenancy."
+      },
+      "PCL-06-7410": {
+        address: "Ward 06 • 7630 S Cottage Grove",
+        priority: "Medium",
+        tax: "+$8,120",
+        explanation: "Two-story rear structural addition (+1,450 sq ft) detected via oblique aerials. Missing from 2024 assessment roll."
+      },
+      "PCL-04-6033": {
+        address: "Ward 04 • 512 W Polk St",
+        priority: "Low",
+        tax: "+$2,150",
+        explanation: "Impervious surface deck and enclosed carport (+380 sq ft) identified along alley frontage."
+      }
+    };
+
+    const rows = document.querySelectorAll('#auditTableBody tr');
+    rows.forEach(row => {
+      row.addEventListener('click', () => {
+        rows.forEach(r => {
+          r.classList.remove('bg-primary-fixed/40', 'hover:bg-primary-fixed/60');
+          r.classList.add('hover:bg-surface-container-low');
+          r.querySelector('td').classList.remove('text-primary-container');
+          r.querySelector('td').classList.add('text-on-surface');
+        });
+        row.classList.add('bg-primary-fixed/40', 'hover:bg-primary-fixed/60');
+        row.classList.remove('hover:bg-surface-container-low');
+        row.querySelector('td').classList.add('text-primary-container');
+        row.querySelector('td').classList.remove('text-on-surface');
+
+        const id = row.dataset.parcel;
+        const data = parcelData[id];
+        if (data) {
+          document.getElementById('drawerParcelId').textContent = id;
+          document.getElementById('drawerAddress').textContent = data.address;
+          document.getElementById('drawerPriority').textContent = data.priority;
+          document.getElementById('drawerTax').textContent = data.tax;
+          document.getElementById('drawerExplanation').textContent = data.explanation;
+        }
+      });
+    });
+
+    // Priority pill toggle
+    const priorityBtns = document.querySelectorAll('#priorityFilters button');
+    priorityBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        priorityBtns.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      });
+    });
+
+    // Classification toggle
+    const classBtns = document.querySelectorAll('#classificationFilters button');
+    classBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        classBtns.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+      });
+    });
+  </script>
+</body></html>

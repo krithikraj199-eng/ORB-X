@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>civic.atlas — GIS Intelligence Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-container-high": "#e7e8ed",
+            "surface": "#f8f9fe",
+            "surface-bright": "#f8f9fe",
+            "outline": "#7a7488",
+            "background": "#f8f9fe",
+            "surface-variant": "#e1e2e7",
+            "on-error": "#ffffff",
+            "outline-variant": "#cbc3d9",
+            "surface-container": "#edeef3",
+            "tertiary": "#6e2400",
+            "inverse-on-surface": "#eff0f5",
+            "on-secondary-container": "#f2eeff",
+            "on-surface-variant": "#494456",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e1e2e7",
+            "on-tertiary-container": "#ffb79c",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#cfbdff",
+            "surface-dim": "#d8dadf",
+            "primary-container": "#6200ee",
+            "on-primary-container": "#d0beff",
+            "surface-container-low": "#f2f3f8",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#cfbdff",
+            "surface-tint": "#6d23f9",
+            "tertiary-fixed-dim": "#ffb599",
+            "on-primary-fixed": "#22005d",
+            "on-secondary-fixed-variant": "#3116d9",
+            "tertiary-fixed": "#ffdbce",
+            "on-primary-fixed-variant": "#5300cd",
+            "on-secondary-fixed": "#0f0069",
+            "on-tertiary-fixed": "#370e00",
+            "on-background": "#191c1f",
+            "secondary": "#4131e6",
+            "on-surface": "#191c1f",
+            "primary-fixed": "#e8ddff",
+            "secondary-fixed": "#e2dfff",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#953300",
+            "inverse-surface": "#2e3134",
+            "primary": "#4800b2",
+            "secondary-container": "#5b51ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Syne"],
+            "display": ["Syne"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Space Mono"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .heatmap-blob {
+      background: radial-gradient(circle, rgba(186,26,26,0.34) 0%, rgba(149,51,0,0.22) 38%, rgba(98,0,238,0.08) 70%, rgba(98,0,238,0) 100%);
+      filter: blur(18px);
+    }
+    .heatmap-blob-secondary {
+      background: radial-gradient(circle, rgba(149,51,0,0.28) 0%, rgba(207,189,255,0.18) 55%, rgba(98,0,238,0) 100%);
+      filter: blur(14px);
+    }
+    .parcel-halo {
+      box-shadow: 0 0 0 10px rgba(207, 189, 255, 0.55), 0 0 0 22px rgba(98, 0, 238, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-hidden h-screen w-screen flex select-none">
+<!-- 1. Collapsed Left Icon Navigation Rail -->
+<aside class="w-16 h-full bg-primary-container text-on-primary flex flex-col items-center justify-between py-4 z-40 shrink-0 shadow-lg">
+<!-- Top Brand Mark -->
+<div class="flex flex-col items-center gap-6 w-full">
+<a class="w-10 h-10 rounded-xl bg-on-primary/15 hover:bg-on-primary/25 flex items-center justify-center transition-colors duration-200 group" href="#" title="civic.atlas">
+<div class="relative flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-2xl material-symbols-filled">diamond</span>
+<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim border-2 border-primary-container"></span>
+</div>
+</a>
+<!-- Stacked Tool Icons -->
+<nav aria-label="Primary Workspace Navigation" class="flex flex-col items-center gap-2 w-full px-2">
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95" title="Overview">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+</button>
+<button class="w-11 h-11 rounded-xl flex items-center justify-center bg-on-primary text-primary-container shadow-md transition-all duration-150 active:scale-95 relative" title="GIS Workspace">
+<span class="material-symbols-outlined text-[22px] material-symbols-filled">map</span>
+<span class="absolute -left-2 w-1 h-5 rounded-r-full bg-tertiary-fixed-dim"></span>
+</button>
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95" title="Property Records">
+<span class="material-symbols-outlined text-[22px]">domain</span>
+</button>
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95" title="Tax Assessment">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</button>
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95 relative" title="Audit Centre">
+<span class="material-symbols-outlined text-[22px]">fact_check</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+</button>
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95" title="Data Management">
+<span class="material-symbols-outlined text-[22px]">database</span>
+</button>
+</nav>
+</div>
+<!-- Bottom Settings + Staff Avatar -->
+<div class="flex flex-col items-center gap-3 w-full px-2">
+<button class="w-11 h-11 rounded-xl flex items-center justify-center text-on-primary-container hover:text-on-primary hover:bg-on-primary/10 transition-all duration-150 active:scale-95" title="Settings">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+<button class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-on-primary/40 hover:ring-on-primary transition-all" title="Elena Vance — Senior Tax Assessor">
+<img class="w-full h-full object-cover" data-alt="Professional studio headshot portrait of a female municipal tax assessor in her thirties wearing smart modern blazer, soft neutral light-grey studio background, clean editorial lighting, high-contrast crisp focus, modern civic tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZI5LcyOUjYOuqENwXAketR55bxlI6ODSSIxoNSwkyhprh0RQ5PJW5xfuQB1yPDfeRmxktbrB70AEIK8_AlVfeDraroRp56AzFkt58RPo8W2v7n-dIf11q0XkMK-RF4kLoa34IufWjal5bqe0QGK0RngRge2VpR8zjlBTOt7D1PwKcAKrhg-__-i7lgcc_XOIHRD2_lo1fTX6C73-UgNyv-0IxVtlizWARwL4il8DqdrFaw-u5t75SbY278Y03gA"/>
+</button>
+</div>
+</aside>
+<!-- 2. Full-Bleed Desaturated Map Canvas (>85% viewport) -->
+<main class="relative flex-1 h-full overflow-hidden bg-surface-container-low">
+<!-- Desaturated Light Vector Street & Cadastral Basemap -->
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover opacity-55 grayscale contrast-95" data-alt="High-resolution light-mode desaturated vector city street and cadastral parcel basemap from a top-down orthophoto perspective. Crisp pale frost-grey city blocks, subtle white arterial roads, faint lavender-grey parcel grid lines, and clean minimal urban cartography without heavy labels, designed as a modern GIS workspace backdrop." data-location="Chicago" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5B7qh42kN761oNPRHWKWTsSap6JiG00prZEmiIY9fclbWglNWOhsKp9-83Hu9hVeIu0cK_p4a0l_x1CbARLu_JVfD-J89BJjrg0BgkJF5-BgUcSkgMxXYQszaII5UUhOjzvqtD5pBODoyKahICbO8_LLzWn_SS42fZ5A7cdc3y5M0q4V5YCHIRQddJKFRu1eu54YIOWhdUnS6W4LeVQxqakHWfN0Jjuk5hau3mCisNdS0vcPCTzMChQ1pHwYlBA"/>
+<div class="absolute inset-0 bg-surface-container-low/45 pointer-events-none"></div>
+</div>
+<!-- Subtle Ward Boundary Polygons & Cadastral Grid Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900">
+<!-- Ward 04 Boundary -->
+<polygon fill="rgba(98,0,238,0.03)" points="180,140 620,110 740,420 580,720 190,640" stroke="#7a7488" stroke-dasharray="6 4" stroke-width="1.5"></polygon>
+<!-- Ward 07 Boundary -->
+<polygon fill="rgba(65,49,230,0.02)" points="620,110 1180,150 1240,540 740,420" stroke="#7a7488" stroke-dasharray="6 4" stroke-width="1.5"></polygon>
+<!-- Ward 12 Boundary -->
+<polygon fill="rgba(149,51,0,0.02)" points="740,420 1240,540 1160,840 580,720" stroke="#7a7488" stroke-dasharray="6 4" stroke-width="1.5"></polygon>
+<!-- Ward Labels -->
+<text class="fill-on-surface-variant/60 font-label text-[11px] tracking-widest uppercase" x="260" y="210">WARD 04 • NORTH METRO</text>
+<text class="fill-on-surface-variant/60 font-label text-[11px] tracking-widest uppercase" x="860" y="200">WARD 07 • RIVERFRONT</text>
+<text class="fill-on-surface-variant/60 font-label text-[11px] tracking-widest uppercase" x="790" y="690">WARD 12 • SOUTH HARBOR</text>
+<!-- Highlighted Active Parcel Polygon (PCL-04-8821) -->
+<polygon fill="rgba(98,0,238,0.18)" points="595,380 658,368 672,422 608,436" stroke="#6200ee" stroke-width="2.5"></polygon>
+</svg>
+<!-- Semi-Transparent Assessment Discrepancy Heatmap Overlay -->
+<div class="absolute inset-0 pointer-events-none transition-opacity duration-300" id="heatmap-layer">
+<div class="heatmap-blob absolute w-80 h-80 rounded-full left-[36%] top-[32%]"></div>
+<div class="heatmap-blob-secondary absolute w-64 h-64 rounded-full left-[54%] top-[48%]"></div>
+<div class="heatmap-blob-secondary absolute w-56 h-56 rounded-full left-[24%] top-[52%]"></div>
+</div>
+<!-- Active Parcel Circular Selection Halo -->
+<div class="absolute left-[43.5%] top-[44.5%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10">
+<div class="w-12 h-12 rounded-full bg-primary-fixed/40 border-2 border-primary-container parcel-halo flex items-center justify-center animate-pulse">
+<div class="w-3.5 h-3.5 rounded-full bg-primary-container border-2 border-on-primary"></div>
+</div>
+</div>
+<!-- Parcel Marker Clusters with Numeric Badges -->
+<button class="absolute left-[29%] top-[36%] z-10 group flex items-center justify-center" onclick="selectCluster(412)">
+<span class="w-11 h-11 rounded-full bg-primary-container/90 text-on-primary font-label text-xs font-bold flex items-center justify-center shadow-lg ring-4 ring-primary-fixed/70 group-hover:scale-110 transition-transform" style="background-color: #0D9488; color: #ffffff;">412</span>
+</button>
+<button class="absolute left-[56%] top-[28%] z-10 group flex items-center justify-center" onclick="selectCluster(189)">
+<span class="w-10 h-10 rounded-full bg-secondary text-on-secondary font-label text-xs font-bold flex items-center justify-center shadow-lg ring-4 ring-secondary-fixed/80 group-hover:scale-110 transition-transform" style="background-color: #0D9488; color: #ffffff;">189</span>
+</button>
+<button class="absolute left-[38%] top-[63%] z-10 group flex items-center justify-center" onclick="selectCluster(94)">
+<span class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary font-label text-xs font-bold flex items-center justify-center shadow-lg ring-4 ring-tertiary-fixed/80 group-hover:scale-110 transition-transform" style="background-color: #D97706; color: #ffffff;">94</span>
+</button>
+<!-- Color-Coded Assessment Status Markers -->
+<!-- Verified -->
+<button class="map-marker marker-verified absolute left-[34%] top-[48%] z-10 w-4 h-4 rounded-full bg-secondary border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #0D9488;" title="PCL-04-8710 • Verified"></button>
+<button class="map-marker marker-verified absolute left-[61%] top-[39%] z-10 w-4 h-4 rounded-full bg-secondary border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #0D9488;" title="PCL-07-2204 • Verified"></button>
+<!-- Pending -->
+<button class="map-marker marker-pending absolute left-[48%] top-[35%] z-10 w-4 h-4 rounded-full bg-tertiary-container border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #D97706;" title="PCL-04-8802 • Pending Review"></button>
+<!-- Flagged Discrepancy -->
+<button class="map-marker marker-flagged absolute left-[45.5%] top-[47%] z-10 w-4 h-4 rounded-full bg-error border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #E11D48;" title="PCL-04-8821 • Flagged Discrepancy"></button>
+<button class="map-marker marker-flagged absolute left-[52%] top-[58%] z-10 w-4 h-4 rounded-full bg-error border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #E11D48;" title="PCL-12-1049 • Flagged Discrepancy"></button>
+<!-- Unmapped -->
+<button class="map-marker marker-unmapped absolute left-[64%] top-[53%] z-10 w-4 h-4 rounded-full bg-outline border-2 border-on-primary shadow-md hover:scale-125 transition-transform" style="background-color: #475569;" title="PCL-07-9912 • Unmapped"></button>
+<!-- 3. Top-Left Floating Search & Filter Bar -->
+<section class="absolute top-4 left-4 z-30 w-[calc(100%-2rem)] max-w-[660px] bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/70 rounded-xl shadow-lg p-3.5 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<h1 class="font-headline font-bold text-base tracking-tight text-on-surface">GIS Intelligence Workspace</h1>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">LIVE • 14,820 PARCELS</span>
+</div>
+<!-- Layer / Heatmap Toggle Controls -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim transition-colors" id="toggle-heatmap" onclick="toggleHeatmap()">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+<span>Heatmap</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high border border-outline-variant/60 transition-colors" id="toggle-layers" onclick="toggleLayers()">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span>Layers</span>
+</button>
+</div>
+</div>
+<!-- Search + Ward Dropdown + Status Pills -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-surface-container-low border border-outline-variant/70 rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container font-body" placeholder="Search Parcel ID, owner, or street address..." type="text" value="PCL-04-8821"/>
+</div>
+<select aria-label="Ward Filter" class="px-3 py-1.5 text-xs font-medium bg-surface-container-low border border-outline-variant/70 rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+<option>All Wards (14)</option>
+<option selected="">Ward 04 • North Metro</option>
+<option>Ward 07 • Riverfront</option>
+<option>Ward 12 • South Harbor</option>
+</select>
+</div>
+<!-- Assessment Status Pill Filters -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="font-label text-[10px] uppercase tracking-wider text-outline mr-1">Status:</span>
+<button class="status-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary transition-colors" onclick="filterStatus('all', this)">All</button>
+<button class="status-pill px-2.5 py-1 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="filterStatus('verified', this)">Verified</button>
+<button class="status-pill px-2.5 py-1 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="filterStatus('pending', this)">Pending</button>
+<button class="status-pill px-2.5 py-1 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="filterStatus('flagged', this)">Flagged</button>
+</div>
+<div class="absolute top-12 right-3.5 z-40 w-60 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/70 rounded-xl shadow-xl p-3 flex flex-col gap-2.5" id="layers-popover"><div class="flex items-center justify-between pb-1.5 border-b border-outline-variant/50"><span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Map Layers</span><span class="font-label text-[10px] text-outline">5 Active</span></div><label class="flex items-center justify-between text-xs text-on-surface cursor-pointer"><span>Desaturated Basemap</span><input checked="" class="rounded text-primary-container focus:ring-primary-container" type="checkbox"/></label><label class="flex items-center justify-between text-xs text-on-surface cursor-pointer"><span>Ward Boundaries</span><input checked="" class="rounded text-primary-container focus:ring-primary-container" type="checkbox"/></label><label class="flex items-center justify-between text-xs text-on-surface cursor-pointer"><span>Parcel Polygons</span><input checked="" class="rounded text-primary-container focus:ring-primary-container" type="checkbox"/></label><label class="flex items-center justify-between text-xs text-on-surface cursor-pointer"><span>Discrepancy Heatmap</span><input checked="" class="rounded text-primary-container focus:ring-primary-container" type="checkbox"/></label><label class="flex items-center justify-between text-xs text-on-surface cursor-pointer"><span>Marker Clusters</span><input checked="" class="rounded text-primary-container focus:ring-primary-container" type="checkbox"/></label></div></section>
+<!-- 4. Bottom-Left Floating Map Legend -->
+<section class="absolute bottom-4 left-4 z-30 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/70 rounded-xl shadow-lg p-3.5 max-w-[310px]">
+<div class="flex items-center justify-between mb-2.5">
+<span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Map Legend</span>
+<span class="font-label text-[10px] text-outline">EPSG:3857</span>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-on-primary shrink-0" style="background-color: #0D9488;"></span><span class="text-on-surface">Verified</span></div><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-on-primary shrink-0" style="background-color: #D97706;"></span><span class="text-on-surface">Pending Review</span></div><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-on-primary shrink-0" style="background-color: #E11D48;"></span><span class="text-on-surface">Flagged Discrepancy</span></div><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-on-primary shrink-0" style="background-color: #475569;"></span><span class="text-on-surface">Unmapped</span></div></div>
+<div class="mt-3 pt-2.5 border-t border-outline-variant/50 flex flex-col gap-2 text-xs">
+<div class="flex items-center justify-between gap-3">
+<span class="text-on-surface-variant">Ward Boundary</span>
+<span class="w-16 border-b-2 border-dashed border-outline"></span>
+</div>
+<div class="flex items-center justify-between gap-3">
+<span class="text-on-surface-variant">Discrepancy Heatmap</span>
+<div class="w-20 h-2 rounded-full bg-gradient-to-r from-primary-fixed via-tertiary-fixed-dim to-error"></div>
+</div>
+</div>
+</section>
+<!-- 5. Bottom-Center Floating Pill Map Dock -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/70 rounded-full shadow-lg px-2 py-1.5 flex items-center gap-1">
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Fullscreen">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Area Select">
+<span class="material-symbols-outlined text-[20px]">lasso_select</span>
+</button>
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center bg-primary-container text-on-primary shadow-sm transition-colors" title="Measure / Scale">
+<span class="material-symbols-outlined text-[20px]">straighten</span>
+</button>
+<div class="w-px h-5 bg-outline-variant/60 mx-1"></div>
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Zoom In">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Zoom Out">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button class="dock-btn w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Re-center Compass">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+</button>
+</div>
+<!-- 6. Right-Hand Floating Property Details Drawer -->
+<aside class="absolute top-4 right-4 z-30 w-[340px] max-h-[calc(100%-3rem)] overflow-y-auto bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant/70 rounded-xl shadow-xl p-4 flex flex-col gap-3.5">
+<!-- Selected Parcel Header -->
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline font-bold text-lg text-on-surface tracking-tight whitespace-nowrap font-mono">PCL-04-8821</h2>
+<span class="font-label text-[10px] px-2 py-0.5 rounded bg-surface-container text-on-surface-variant shrink-0 whitespace-nowrap">WARD 04</span>
+</div>
+<p class="font-label text-[11px] text-outline mt-0.5">41.8781° N, 87.6298° W</p><p class="font-label text-[10px] text-outline mt-0.5">Geometry: Verified Polygon • Synthetic Sample</p>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-error-container text-on-error-container shrink-0" style="background-color: rgba(225, 29, 72, 0.12); color: #E11D48;">
+          Flagged Discrepancy
+        </span>
+</div>
+<!-- Category Tag -->
+<div class="flex items-center gap-2 text-xs">
+<span class="px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-medium">Commercial Mixed-Use</span>
+<span class="text-on-surface-variant">418 N Wabash Ave</span>
+</div>
+<!-- Four-Metric Tax Summary -->
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="font-label text-[10px] uppercase text-outline block">Recorded Tax</span>
+<span class="font-headline font-bold text-base text-on-surface">$48,200</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="font-label text-[10px] uppercase text-outline block">Estimated Tax</span>
+<span class="font-headline font-bold text-base text-primary-container">$64,950</span>
+</div>
+<div class="p-2.5 rounded-lg bg-error-container/45 border border-error/20">
+<span class="font-label text-[10px] uppercase text-on-error-container block">Potential Gap</span>
+<span class="font-headline font-bold text-base text-error">+$16,750</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<span class="font-label text-[10px] uppercase text-outline block">Built-up Area</span>
+<span class="font-headline font-bold text-base text-on-surface">18,420 <span class="text-xs font-normal text-outline">sq ft</span></span>
+</div>
+</div>
+<!-- Mini Recorded-vs-Estimated Bar Comparison -->
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-on-surface">Assessment Comparison</span>
+<span class="font-label text-[11px] text-error font-bold">+34.7% Variance</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-[11px]">
+<span class="w-16 text-outline font-label">Recorded</span>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 74%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-[11px]">
+<span class="w-16 text-outline font-label">Estimated</span>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Latest Audit Discrepancy Note -->
+<div class="p-3 rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim/60 text-xs">
+<div class="flex items-center gap-1.5 font-semibold text-on-tertiary-fixed-variant mb-1">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>Latest Audit Discrepancy Note</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed">
+          Aerial LiDAR footprint detected a 4,100 sq ft rooftop annex added in Q3 2024 not reflected in current municipal tax roll.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 px-3 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary transition-colors active:scale-95">
+          Inspect Full Record
+        </button>
+<button class="py-2 px-3 rounded-lg bg-error-container text-on-error-container text-xs font-semibold hover:bg-error hover:text-on-error transition-colors active:scale-95">
+          Flag for Audit
+        </button>
+</div>
+</aside>
+<!-- Bottom-Right Basemap Attribution -->
+<div class="absolute bottom-2 right-4 z-20 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant/40 font-label text-[10px] text-on-surface-variant">
+      © OpenStreetMap contributors • civic.atlas GIS Engine
+    </div>
+</main>
+<script>
+    function toggleHeatmap() {
+      const layer = document.getElementById('heatmap-layer');
+      const btn = document.getElementById('toggle-heatmap');
+      const isHidden = layer.classList.contains('opacity-0');
+      if (isHidden) {
+        layer.classList.remove('opacity-0');
+        btn.classList.add('bg-primary-fixed', 'text-on-primary-fixed', 'border-primary-fixed-dim');
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      } else {
+        layer.classList.add('opacity-0');
+        btn.classList.remove('bg-primary-fixed', 'text-on-primary-fixed', 'border-primary-fixed-dim');
+        btn.classList.add('bg-surface-container', 'text-on-surface-variant');
+      }
+    }
+
+    function filterStatus(status, el) {
+      document.querySelectorAll('.status-pill').forEach(pill => {
+        pill.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold');
+        pill.classList.add('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      });
+      el.classList.remove('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      el.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold');
+
+      document.querySelectorAll('.map-marker').forEach(marker => {
+        if (status === 'all' || marker.classList.contains('marker-' + status)) {
+          marker.classList.remove('opacity-20', 'scale-75');
+        } else {
+          marker.classList.add('opacity-20', 'scale-75');
+        }
+      });
+    }
+
+    function selectCluster(count) {
+      // Lightweight visual feedback for cluster click
+      console.log('Cluster selected:', count);
+    }
+  </script>
+</body></html>

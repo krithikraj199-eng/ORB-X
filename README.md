@@ -10,6 +10,8 @@
 
 **ORB-X** is a full-stack urban spatial intelligence platform that connects municipal property rolls, interactive Leaflet GIS parcel telemetry, deterministic Python tax assessment (`Assessment Engine v2.0` / `member2-v2.0`), automated discrepancy auditing, and decoupled human assessor verification behind role-based staff authentication.
 
+> **Live Free-Tier Deployment:** **<https://orb-x.onrender.com>** (Single-origin **Render Free** Docker service in Singapore + **Neon Free PostgreSQL 18** in AWS Singapore; spins down after `15` min idle with `~30–60 s` cold wakeup). Launch directly via [ORB-X.url](ORB-X.url) or see [RENDER_DEPLOYMENT_GUIDE.md](RENDER_DEPLOYMENT_GUIDE.md) and [PRODUCTION_QA_REPORT.md](PRODUCTION_QA_REPORT.md).
+>
 > **Academic Demonstration Disclosure:** All property rolls, coordinates (`EPSG:4326` across synthetic Wards `1`–`20` in the Chennai/TN region), and `TAX_CONFIG` rates/multipliers are synthetic academic demonstration inputs generated for verification (`assessment_year=2026`). ORB-X carries no official municipal affiliation and intentionally does **not** fabricate official parcel polygons or administrative boundaries.
 >
 > **Retained Internal Compatibility Identifiers:** Existing environment variables (`CIVIC_ATLAS_*`), session/CSRF cookie names (`civic_atlas_session`, `civic_atlas_csrf`), local database filename (`civic_atlas.db`), browser preference key (`civic_atlas_preferences_v1`), Theme Studio JSON schema (`civic-atlas-theme-v1`), and health service field (`civic-atlas-api`) remain unchanged internally to preserve API, session, and deployment backwards compatibility.

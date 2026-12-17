@@ -1,0 +1,16 @@
+# ORB-X — Caddy Automatic HTTPS Reverse Proxy (Single-Origin FastAPI + React)
+# Proxies all HTTP/HTTPS traffic for the configured DuckDNS hostname to the
+# internal-only civic-atlas container (port 8000 is never published to the host).
+
+{$ORB_X_DOMAIN} {
+	encode zstd gzip
+
+	# Match CIVIC_ATLAS_MAX_UPLOAD_BYTES (10 MB CSV limit + multipart overhead)
+	request_body {
+		max_size 12MB
+	}
+
+	reverse_proxy civic-atlas:8000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

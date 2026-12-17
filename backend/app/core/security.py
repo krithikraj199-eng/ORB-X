@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import secrets
+import threading
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
@@ -16,6 +17,9 @@ _PASSWORD_HASHER = PasswordHasher(
     salt_len=16,
 )
 
+# Bound concurrent 64 MiB Argon2id allocations so 512 MB free containers avoid OOM spikes.
+_ARGON2_SEMAPHORE = threading.BoundedSemaphore(2)
+
 # Precomputed valid Argon2id hash used to equalize timing when a username is unknown.
 _DUMMY_VERIFY_HASH = _PASSWORD_HASHER.hash("civic-atlas-constant-time-dummy-password-94827")
 
@@ -24,7 +28,8 @@ def hash_password(plain_password: str) -> str:
     """Hash a plaintext password using Argon2id with a random per-user salt."""
     if not plain_password or len(plain_password) < 8:
         raise ValueError("Password must be at least 8 characters long.")
-    return _PASSWORD_HASHER.hash(plain_password)
+    with _ARGON2_SEMAPHORE:
+        return _PASSWORD_HASHER.hash(plain_password)
 
 
 def verify_password(plain_password: str, stored_hash: str) -> bool:
@@ -32,7 +37,8 @@ def verify_password(plain_password: str, stored_hash: str) -> bool:
     if not plain_password or not stored_hash:
         return False
     try:
-        return bool(_PASSWORD_HASHER.verify(stored_hash, plain_password))
+        with _ARGON2_SEMAPHORE:
+            return bool(_PASSWORD_HASHER.verify(stored_hash, plain_password))
     except (VerifyMismatchError, VerificationError, InvalidHashError):
         return False
 
@@ -40,7 +46,8 @@ def verify_password(plain_password: str, stored_hash: str) -> bool:
 def dummy_password_verify(plain_password: str) -> None:
     """Run Argon2id verification against a dummy hash on unknown accounts to prevent timing leaks."""
     try:
-        _PASSWORD_HASHER.verify(_DUMMY_VERIFY_HASH, plain_password or "fallback")
+        with _ARGON2_SEMAPHORE:
+            _PASSWORD_HASHER.verify(_DUMMY_VERIFY_HASH, plain_password or "fallback")
     except Exception:
         pass
 

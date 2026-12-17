@@ -1,0 +1,41 @@
+# ORB-X — Render Free Single-Origin Web Service + External Neon PostgreSQL Blueprint
+# Zero-cost configuration matching AWS Singapore Neon database.
+# Never commit real database URLs or passwords to this file.
+
+services:
+  - type: web
+    name: orb-x
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: CIVIC_ATLAS_ENV
+        value: production
+      - key: CIVIC_ATLAS_SERVE_FRONTEND
+        value: "true"
+      - key: CIVIC_ATLAS_COOKIE_SECURE
+        value: "true"
+      - key: CIVIC_ATLAS_COOKIE_SAMESITE
+        value: lax
+      - key: CIVIC_ATLAS_ENGINE_VERSION
+        value: member2-v2.0
+      - key: CIVIC_ATLAS_FRONTEND_DIST_DIR
+        value: /app/frontend/dist
+      - key: CIVIC_ATLAS_SESSION_TTL_MINUTES
+        value: "480"
+      - key: CIVIC_ATLAS_LOGIN_MAX_ATTEMPTS
+        value: "5"
+      - key: CIVIC_ATLAS_LOGIN_WINDOW_SECONDS
+        value: "300"
+      - key: CIVIC_ATLAS_MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: FORWARDED_ALLOW_IPS
+        value: 10.0.0.0/8,100.64.0.0/10,172.16.0.0/12,127.0.0.1
+      - key: CIVIC_ATLAS_DATABASE_URL
+        sync: false
+      - key: CIVIC_ATLAS_CORS_ORIGINS
+        sync: false

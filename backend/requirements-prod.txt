@@ -1,0 +1,11 @@
+# ORB-X Production Runtime Dependencies (optimized for 512 MB Render Free & ARM64 Docker)
+# Excludes test-only (pytest, httpx) and unused GIS bindings (geopandas, shapely, pyproj).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+argon2-cffi==25.1.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
+pandas==3.1.2
+numpy==2.5.5
+psycopg[binary]==3.3.10

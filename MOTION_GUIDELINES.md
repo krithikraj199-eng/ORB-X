@@ -2,7 +2,7 @@
 
 **Operational Micro-Motion:** `motion/react` (`LazyMotion` + `domAnimation` + `<MotionConfig reducedMotion="user">`)  
 **Editorial Choreography:** `gsap` + `gsap/ScrollTrigger` (`WelcomePage.tsx` & `StaffLoginPage.tsx`)  
-**Accessibility Standard:** OS `prefers-reduced-motion: reduce` enforced via both `gsap.matchMedia()` and `<MotionConfig reducedMotion="user">` + CSS fallback in [index.css](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/index.css)
+**Accessibility Standard:** OS `prefers-reduced-motion: reduce` enforced via both `gsap.matchMedia()` and `<MotionConfig reducedMotion="user">` + CSS fallback in [index.css](frontend/src/index.css)
 
 ---
 

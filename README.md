@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frontend/src/assets/brand/orbx-logo-dark.svg" alt="ORB-X Logo" width="360" />
+</p>
+
 # ORB-X — Municipal Property Tax GIS Assessment & Audit Tool
 
 **Full Form:** *Optimized Revenue & Building Exploration*  
@@ -68,6 +72,8 @@ All screenshots below reflect the **ORB-X** **Obsidian & Copper** visual identit
 - **Frontend:** React (`MIT`), Vite (`MIT`), TypeScript (`Apache-2.0`), Tailwind CSS (`MIT`), shadcn/ui + Radix UI (`MIT`), Lucide React (`ISC`), Recharts (`MIT`), Leaflet (`BSD-2-Clause`), React Leaflet (`Hippocratic-2.1`), Axios (`MIT`), Motion (`MIT`), GSAP (`Standard 'no charge' license` — non-commercial/standard app use; Club plugins not used).
 - **Backend:** FastAPI (`MIT`), Uvicorn (`BSD-3-Clause`), SQLAlchemy (`MIT`), Pydantic (`MIT`), Argon2-CFFI (`MIT`), Python-Multipart (`Apache-2.0`), Pandas (`BSD-3-Clause`), NumPy (`BSD-3-Clause`/`MIT`), GeoPandas (`BSD-3-Clause`), Shapely (`BSD-3-Clause`), PyProj (`MIT`), Pytest (`MIT`), HTTPX (`BSD-3-Clause`).
 - **Fonts & Basemaps:** Google Fonts (`Unbounded`, `Syne`, `Plus Jakarta Sans`, `Space Mono` — `SIL OFL 1.1`), OpenStreetMap contributors basemap tiles (attribution preserved in map controls).
+- **Full License & Redistribution Terms:** See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Member 2 Upload & PR Guide:** See [MEMBER2_CONTRIBUTION_GUIDE.md](MEMBER2_CONTRIBUTION_GUIDE.md).
 
 ---
 

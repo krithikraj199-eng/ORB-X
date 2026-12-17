@@ -7,19 +7,19 @@
 ---
 
 ## 1. Welcome Page (`/`) Craftsmanship Summary
-Built from Stitch Screen `bfaeb2f1520f44218ec7407fd28b9a15` into [WelcomePage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/WelcomePage.tsx):
+Built from Stitch Screen `bfaeb2f1520f44218ec7407fd28b9a15` into [WelcomePage.tsx](frontend/src/pages/WelcomePage.tsx):
 - **Full-Bleed Electric Violet Hero (`#6200EE`):** Features the custom `civic.atlas` brand mark, minimal top navigation with mobile drawer menu, oversized alternating display typography (`SMARTER` Pure White / `CITIES.` Deep Violet Ink / `CLEARER` Pure White / `DECISIONS.` Deep Violet Ink in `Unbounded`), subtle cadastral coordinate grid, and dual CTAs (`Explore Platform →` to `/app/overview`, `Staff Login` to `/login`).
-- **Original Isometric Hero Composition:** Integrates a custom studio-lit 3D miniature city sculpture ([civic-sculpture-hero.webp](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/assets/civic-sculpture-hero.webp)) seamlessly feathered onto `#6200EE` with layered SVG orbital rings and fiducial crosshairs, paired with a stationary interactive `3D SCULPTURE` / `VECTOR CAD` toggle that swaps in the hand-crafted multi-layer SVG architecture ([HeroIsometricCity.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/HeroIsometricCity.tsx)).
+- **Original Isometric Hero Composition:** Integrates a custom studio-lit 3D miniature city sculpture ([civic-sculpture-hero.webp](frontend/src/assets/civic-sculpture-hero.webp)) seamlessly feathered onto `#6200EE` with layered SVG orbital rings and fiducial crosshairs, paired with a stationary interactive `3D SCULPTURE` / `VECTOR CAD` toggle that swaps in the hand-crafted multi-layer SVG architecture ([HeroIsometricCity.tsx](frontend/src/components/artwork/HeroIsometricCity.tsx)).
 - **Editorial Product Introduction:** Five connected stage cards (`Municipal Property Records` → `Geographic Intelligence` → `Property Tax Estimation` → `Discrepancy Detection` → `Human Audit Verification`).
-- **Interactive 01–04 Feature Showcase:** Pairs [SpatialAuditPreviewCard.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/SpatialAuditPreviewCard.tsx) with four interactive numbered sections (`01 — Spatial Intelligence`, `02 — Property Assessment`, `03 — Audit Intelligence`, `04 — Data Management`) that dynamically switch schematic layers on hover, focus, or click.
+- **Interactive 01–04 Feature Showcase:** Pairs [SpatialAuditPreviewCard.tsx](frontend/src/components/artwork/SpatialAuditPreviewCard.tsx) with four interactive numbered sections (`01 — Spatial Intelligence`, `02 — Property Assessment`, `03 — Audit Intelligence`, `04 — Data Management`) that dynamically switch schematic layers on hover, focus, or click.
 - **Genuine Operational Previews:** Tabbed window (`GIS Workspace`, `Executive Overview`, `Property & Audit Drawer`) displaying actual compressed WebP captures of the running CIVIC ATLAS screens alongside live non-blocking `GET /api/dashboard/summary` metrics (`500` parcels, `20` wards, `317` assessable, `₹90,612.39` potential additional tax).
 - **Editorial Footer:** Project attribution, full platform route navigation, demonstration disclosure, and OpenStreetMap attribution.
 
 ---
 
 ## 2. Staff Login / Demo Workspace Access (`/login`)
-Built from Stitch Screen `a63c70e6351a4f59ad98ebab22281f31` into [StaffLoginPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/StaffLoginPage.tsx):
-- **Left Showcase Panel:** Electric Violet `#6200EE` cadastral canvas housing [LoginIsometricSculpture.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/artwork/LoginIsometricSculpture.tsx), brand lockup, and `DEMO.READY` telemetry pill; collapses cleanly to a compact banner on `< 1024px` viewports so the interactive form stays accessible immediately.
+Built from Stitch Screen `a63c70e6351a4f59ad98ebab22281f31` into [StaffLoginPage.tsx](frontend/src/pages/StaffLoginPage.tsx):
+- **Left Showcase Panel:** Electric Violet `#6200EE` cadastral canvas housing [LoginIsometricSculpture.tsx](frontend/src/components/artwork/LoginIsometricSculpture.tsx), brand lockup, and `DEMO.READY` telemetry pill; collapses cleanly to a compact banner on `< 1024px` viewports so the interactive form stays accessible immediately.
 - **Right Demo Workspace Form:** Explicitly discloses that production password authentication is intentionally disabled (`Demonstration Access Disclosure`), stores zero hardcoded secrets, validates the required `Assessor Display Label` (`aria-invalid="true"`, `aria-describedby="assessor-label-error"`), provides a 4-module `radiogroup` (`Overview`, `GIS Workspace`, `Audit Centre`, `Property Records`), and supports one-click entry to the GIS map.
 
 ---

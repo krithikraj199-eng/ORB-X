@@ -9,9 +9,9 @@
 ## 1. Automated Backend Security & Regression Tests (`pytest`)
 Executed via:
 ```powershell
-& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m pytest -v
+& ".venv\Scripts\python.exe" -m pytest -v
 ```
-**Result:** **24 passed, 0 failed** (`1` Starlette `httpx2` deprecation warning in `testclient.py`) in **21.32 s** (18 preserved foundation/engine/reconciliation tests + 6 comprehensive Phase 4 security/RBAC test functions in [test_security_auth_rbac.py](file:///d:/PROJECTS/member%201%20seeemiii/backend/tests/test_security_auth_rbac.py)).
+**Result:** **24 passed, 0 failed** (`1` Starlette `httpx2` deprecation warning in `testclient.py`) in **21.32 s** (18 preserved foundation/engine/reconciliation tests + 6 comprehensive Phase 4 security/RBAC test functions in [test_security_auth_rbac.py](backend/tests/test_security_auth_rbac.py)).
 
 ### Verified Phase 4 Security Cases
 - **`test_argon2id_hashing_and_short_password_rejection`:** Verifies `$argon2id$` digests, random per-user salting, valid/invalid password checks, and `< 8` char rejection.

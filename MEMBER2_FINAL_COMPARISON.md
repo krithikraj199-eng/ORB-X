@@ -4,8 +4,8 @@
 **Branch:** `member1-app` (`3f3ad9c`, `v0.2.0-creative-frontend`)  
 **Status:** **RECONCILED — PENDING METHODOLOGY APPROVAL** (Active database, production engine `backend/app/assessment_engine/`, and Member 2 files remain untouched)  
 **Reference Locations:**
-- **Original Approved Package (Active):** [member2_integration/extracted/](file:///d:/PROJECTS/member%201%20seeemiii/member2_integration/extracted/)
-- **Final Package (Inspected Untouched):** [member2_integration/final_reference/](file:///d:/PROJECTS/member%201%20seeemiii/member2_integration/final_reference/)
+- **Original Approved Package (Active):** [member2_integration/extracted/](member2_integration/extracted/)
+- **Final Package (Inspected Untouched):** [member2_integration/final_reference/](member2_integration/final_reference/)
 
 ---
 

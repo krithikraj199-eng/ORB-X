@@ -16,7 +16,7 @@
 ---
 
 ## 2. Clean-Directory Fresh Installation Verification
-Executed cleanly on `C:\Users\Asus\AppData\Local\Temp\civic_atlas_fresh_release_test` copied strictly from repository source files (`186` files — zero `.db`, `.env`, `.venv`, `node_modules`, or untracked extracted V2 directory):
+Executed cleanly on `%USERPROFILE%\AppData\Local\Temp\civic_atlas_fresh_release_test` copied strictly from repository source files (`186` files — zero `.db`, `.env`, `.venv`, `node_modules`, or untracked extracted V2 directory):
 - `python -m venv .venv` + `pip install -r backend/requirements.txt`: **PASS**
 - `npm ci` + `npm run build`: **PASS**
 - `python -m app.cli create-admin ... --password-env`: **PASS** (SQLite DB initialized outside code directory)

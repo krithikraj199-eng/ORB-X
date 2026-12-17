@@ -8,13 +8,13 @@
 ## 1. Automated Backend Verification (`pytest`)
 Command executed after V2 cutover:
 ```powershell
-& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m pytest -v
+& ".venv\Scripts\python.exe" -m pytest -v
 ```
 **Result:** **`29 passed, 0 failed`** (`1` Starlette `httpx2` deprecation warning in `testclient.py`) in **`24.01 s`**.
 
 ## 2. Supplied Member 2 V2 Unit Tests (`unittest`)
 ```powershell
-& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m unittest test_engine -v
+& ".venv\Scripts\python.exe" -m unittest test_engine -v
 ```
 **Result:** **`29 passed, 0 failed`** in **`0.153 s`**.
 

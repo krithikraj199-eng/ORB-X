@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-16  
 **Branch:** `member1-app`  
-**Target Module:** [GISWorkspacePage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/GISWorkspacePage.tsx) (`/app/gis`)  
-**Stitch Reference:** `4a80615a95a74546984b468...` ([gis-workspace.png](file:///d:/PROJECTS/member%201%20seeemiii/.stitch/designs/gis-workspace.png))
+**Target Module:** [GISWorkspacePage.tsx](frontend/src/pages/GISWorkspacePage.tsx) (`/app/gis`)  
+**Stitch Reference:** `4a80615a95a74546984b468...` ([gis-workspace.png](.stitch/designs/gis-workspace.png))
 
 ---
 
@@ -29,6 +29,6 @@
 ---
 
 ## 2. Browser & Visual Verification Results
-- **Desktop (`1440×900`):** Verified `36` initial cluster bubbles expanding cleanly on click (`36 -> 0` clusters on zoom-in, [phase3_gis_clusters_1440.png](file:///C:/Users/Asus/.gemini/antigravity/brain/482fd460-9edf-4913-a407-d17d13331132/phase3_gis_clusters_1440.png)), `Heatmap` + `Layers` popover (`Ward Centroids (No Boundaries)`, `Light Canvas`), `Fullscreen Map` trigger, and typeahead zoom onto `P0001` opening the floating inspector & cross-navigating to `/app/assessments?property=P0001` ([phase3_gis_p0001_heatmap_1440.png](file:///C:/Users/Asus/.gemini/antigravity/brain/482fd460-9edf-4913-a407-d17d13331132/phase3_gis_p0001_heatmap_1440.png)), `0 px` horizontal overflow, `0` console errors, and `0` failed requests.
-- **Mobile (`390×844`, `reduced_motion="reduce"`):** Verified clean HUD stacking and bottom-sheet accessibility ([phase3_gis_mobile_390.png](file:///C:/Users/Asus/.gemini/antigravity/brain/482fd460-9edf-4913-a407-d17d13331132/phase3_gis_mobile_390.png)) with `0 px` horizontal overflow.
+- **Desktop (`1440×900`):** Verified `36` initial cluster bubbles expanding cleanly on click (`36 -> 0` clusters on zoom-in, `phase3_gis_clusters_1440.png` *(local verification artifact)*), `Heatmap` + `Layers` popover (`Ward Centroids (No Boundaries)`, `Light Canvas`), `Fullscreen Map` trigger, and typeahead zoom onto `P0001` opening the floating inspector & cross-navigating to `/app/assessments?property=P0001` (`phase3_gis_p0001_heatmap_1440.png` *(local verification artifact)*), `0 px` horizontal overflow, `0` console errors, and `0` failed requests.
+- **Mobile (`390×844`, `reduced_motion="reduce"`):** Verified clean HUD stacking and bottom-sheet accessibility (`phase3_gis_mobile_390.png` *(local verification artifact)*) with `0 px` horizontal overflow.
 - **Production Chunk Isolation:** `GISWorkspacePage` (`181.56 kB` JS / `52.47 kB` gzip + `15.09 kB` CSS) remains lazy-loaded strictly on `/app/gis`.

@@ -7,7 +7,7 @@ Public visitors can explore `/` (**Welcome Page**) and verify live public readin
 
 1. **Provisioning Initial Admin Account (Local Setup):**
    ```powershell
-   & "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m app.cli create-admin `
+   & ".venv\Scripts\python.exe" -m app.cli create-admin `
      --username admin `
      --email admin@municipality.gov `
      --full-name "Municipal System Administrator"

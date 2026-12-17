@@ -5,10 +5,10 @@
 ## 1. Local Initial Administrator Provisioning (Safe CLI)
 Public registration is disabled. No hardcoded passwords or default credentials exist in source code.
 
-Create the initial **Administrator** interactively (password masked with `getpass`) from `d:\PROJECTS\member 1 seeemiii\backend`:
+Create the initial **Administrator** interactively (password masked with `getpass`) from `backend`:
 
 ```powershell
-& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m app.cli create-admin `
+& ".venv\Scripts\python.exe" -m app.cli create-admin `
   --username admin `
   --email admin@municipality.gov `
   --full-name "Municipal System Administrator"
@@ -17,7 +17,7 @@ Create the initial **Administrator** interactively (password masked with `getpas
 Create additional staff users locally (`Municipal Assessor` or `Auditor / Viewer`):
 
 ```powershell
-& "d:\PROJECTS\member 1 seeemiii\.venv\Scripts\python.exe" -m app.cli create-staff `
+& ".venv\Scripts\python.exe" -m app.cli create-staff `
   --username assessor1 `
   --email assessor1@municipality.gov `
   --full-name "Ward Field Assessor" `

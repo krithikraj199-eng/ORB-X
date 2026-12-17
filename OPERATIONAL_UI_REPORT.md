@@ -8,27 +8,27 @@
 
 ## 1. Operational Screen Upgrades Completed
 
-### Overview Dashboard ([OverviewDashboardPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/OverviewDashboardPage.tsx))
+### Overview Dashboard ([OverviewDashboardPage.tsx](frontend/src/pages/OverviewDashboardPage.tsx))
 - **5 Dynamic KPI Cards:** `Total Properties` (`500`, `20` wards), `Recorded Tax Roll` (`₹15,09,954`, `317` assessable / `183` missing roll), `Estimated Tax` (`₹15,50,076`, `member2-v1.0`), `Potential Additional Tax` (`₹90,612.39`, `59` Under-assessed), and `Flagged & Data Quality` (`94` flags + `183` missing data).
 - **Interactive Recharts Ward Chart:** Toggle between `Tax Roll Comparison` (`Recorded` vs `Estimated` across W1–W20) and stacked `Audit Counts`; clicking any ward bar navigates to `/app/properties?ward={ward_no}`.
 - **Live GIS Map Preview:** Plots genuine `longitude`/`latitude` scatter coordinates color-coded by audit status (`500` plotted, `13.00–13.15° N · 80.15–80.30° E`) without loading Leaflet into `/app/overview`.
 - **Clickable Category, Status & Top Audit Findings Bento Row:** Interactive progress bars, multi-segment audit distribution card, and top 4 Under-assessed findings feed linked straight to filtered `/app/properties`, `/app/audit`, and `/app/gis?property=...`.
 
-### Property Records ([PropertyRecordsPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/PropertyRecordsPage.tsx))
+### Property Records ([PropertyRecordsPage.tsx](frontend/src/pages/PropertyRecordsPage.tsx))
 - Synced URL query parameters (`?search=`, `?ward=`, `?property_type=`, `?audit_status=`).
 - Added quick category pills (`All Categories`, `Residential`, `Commercial`, `Industrial`), stacked `Recorded / Est.` currency cell (`DESIGN_REVIEW.md` improvement), `compactDensity` preference support, and cross-screen `Inspect on Map` / `Open in Tax Studio` drawer links.
 
-### Tax Assessment Studio ([TaxAssessmentStudioPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/TaxAssessmentStudioPage.tsx))
+### Tax Assessment Studio ([TaxAssessmentStudioPage.tsx](frontend/src/pages/TaxAssessmentStudioPage.tsx))
 - Implemented 3 hero financial comparison cards for any selected or deep-linked (`?property=P0001`) parcel alongside the detailed `Calculation Breakdown` ledger (`built_up_area_sqft`, `tax_rate`, `construction_multiplier`, `depreciation_percentage`, `estimated_tax`) and `Assessment Methodology & Run Metadata` card.
 - Preserved live `POST /api/assessment/run` execution with configurable tolerance (`Tol %`).
 
-### Audit Intelligence Centre ([AuditCentrePage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/AuditCentrePage.tsx))
+### Audit Intelligence Centre ([AuditCentrePage.tsx](frontend/src/pages/AuditCentrePage.tsx))
 - Added clickable Recharts `Ward-Wise Audit Discrepancy Analysis` grouped bar chart (`Under-assessed` vs `Over-assessed` across W1–W20), URL-synced filter panel, and decoupled `Assessor Verification` drawer (`PATCH /api/audit/{audit_id}/verification`).
 
-### Data Management ([DataManagementPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/DataManagementPage.tsx))
+### Data Management ([DataManagementPage.tsx](frontend/src/pages/DataManagementPage.tsx))
 - Added 4-step visual `Validation Pipeline` tracker, 3 diagnostic cards (`Duplicate Detection`, `Missing Value Detection`, `Invalid Coordinate Detection`), downloadable `civic_atlas_template.csv`, dry-run validation preview, transactional upload commit, and import audit history.
 
-### Settings & Profile ([SettingsPage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/SettingsPage.tsx), [usePreferences.ts](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/hooks/usePreferences.ts) & [PreferencesProvider.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/hooks/PreferencesProvider.tsx))
+### Settings & Profile ([SettingsPage.tsx](frontend/src/pages/SettingsPage.tsx), [usePreferences.ts](frontend/src/hooks/usePreferences.ts) & [PreferencesProvider.tsx](frontend/src/hooks/PreferencesProvider.tsx))
 - Implemented live workspace preferences persisted in `localStorage`: editable `Assessor Display Name` synced to `AppShell`, `Reduce Motion` wired to `<MotionConfig>` & GSAP/Leaflet/Recharts, `High-Contrast Map Markers` wired to GIS pins/clusters, `Compact Table Row Density`, and `Collapsed Sidebar by Default`.
 
 ---

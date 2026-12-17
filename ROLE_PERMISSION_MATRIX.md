@@ -1,6 +1,6 @@
 # CIVIC ATLAS — Role & Permission Matrix
 
-Enforced independently inside FastAPI endpoint dependencies ([deps.py](file:///d:/PROJECTS/member%201%20seeemiii/backend/app/api/deps.py)) AND reflected in frontend route/UI controls ([App.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/App.tsx), [AppShell.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/layout/AppShell.tsx)).
+Enforced independently inside FastAPI endpoint dependencies ([deps.py](backend/app/api/deps.py)) AND reflected in frontend route/UI controls ([App.tsx](frontend/src/App.tsx), [AppShell.tsx](frontend/src/components/layout/AppShell.tsx)).
 
 ---
 

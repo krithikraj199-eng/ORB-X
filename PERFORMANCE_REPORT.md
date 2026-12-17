@@ -7,13 +7,13 @@
 ---
 
 ## 1. Optimization Techniques Applied
-1. **Route-Level Code Splitting (`React.lazy` + `Suspense`):** Split `WelcomePage`, `StaffLoginPage`, `OverviewDashboardPage`, `GISWorkspacePage`, `PropertyRecordsPage`, `TaxAssessmentStudioPage`, `AuditCentrePage`, `DataManagementPage`, and `SettingsPage` into separate async route chunks in [App.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/App.tsx).
+1. **Route-Level Code Splitting (`React.lazy` + `Suspense`):** Split `WelcomePage`, `StaffLoginPage`, `OverviewDashboardPage`, `GISWorkspacePage`, `PropertyRecordsPage`, `TaxAssessmentStudioPage`, `AuditCentrePage`, `DataManagementPage`, and `SettingsPage` into separate async route chunks in [App.tsx](frontend/src/App.tsx).
 2. **Chart & GIS Isolation:** Kept `Recharts` strictly isolated inside `OverviewDashboardPage` and `Leaflet` / `React-Leaflet` strictly isolated inside `GISWorkspacePage` so neither library downloads on `/` or `/login`.
-3. **CSS Isolation (`leaflet.css`):** Moved `import 'leaflet/dist/leaflet.css'` out of global [main.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/main.tsx) directly into [GISWorkspacePage.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/pages/GISWorkspacePage.tsx).
-4. **Scoped Radix Tooltip Provider:** Moved `<TooltipProvider>` out of root `App.tsx` into [AppShell.tsx](file:///d:/PROJECTS/member%201%20seeemiii/frontend/src/components/layout/AppShell.tsx), keeping tooltip primitives out of `/` and `/login`.
+3. **CSS Isolation (`leaflet.css`):** Moved `import 'leaflet/dist/leaflet.css'` out of global [main.tsx](frontend/src/main.tsx) directly into [GISWorkspacePage.tsx](frontend/src/pages/GISWorkspacePage.tsx).
+4. **Scoped Radix Tooltip Provider:** Moved `<TooltipProvider>` out of root `App.tsx` into [AppShell.tsx](frontend/src/components/layout/AppShell.tsx), keeping tooltip primitives out of `/` and `/login`.
 5. **Lightweight Motion Runtime (`LazyMotion`):** Switched root `App.tsx` to `<LazyMotion features={domAnimation}>` alongside `<MotionConfig reducedMotion="user">`.
 6. **WebP Asset Compression:** Converted the hero 3D sculpture and all 3 genuine application preview captures from PNG/JPEG into resized WebP assets (`83.0%`–`93.5%` byte reduction) with explicit width/height attributes and `loading="lazy"` on below-the-fold previews.
-7. **Google Fonts Weight Pruning:** Trimmed unused weight `600` from display families (`Syne`, `Unbounded`) in [index.html](file:///d:/PROJECTS/member%201%20seeemiii/frontend/index.html) while retaining `display=swap`.
+7. **Google Fonts Weight Pruning:** Trimmed unused weight `600` from display families (`Syne`, `Unbounded`) in [index.html](frontend/index.html) while retaining `display=swap`.
 
 ---
 

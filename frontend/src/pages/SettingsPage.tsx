@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 
+import { ThemeStudio } from '@/components/settings/ThemeStudio'
 import { AppShell } from '@/components/layout/AppShell'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -27,6 +28,11 @@ import {
 import { useAuth } from '@/hooks/useAuth'
 import { useHealth } from '@/hooks/useHealth'
 import { usePreferences } from '@/hooks/usePreferences'
+import {
+  formatEngineLabel,
+  formatEngineModeLabel,
+  formatOperationalDetail,
+} from '@/lib/formatters'
 import {
   changeOwnPassword,
   createStaffUser,
@@ -164,7 +170,7 @@ export function SettingsPage() {
           variant="outline"
           size="sm"
           onClick={() => resetPreferences()}
-          className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink"
+          className="h-9 border-edge bg-surface font-semibold text-ink"
         >
           <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
           Reset UI Preferences
@@ -172,42 +178,44 @@ export function SettingsPage() {
       }
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <ThemeStudio />
+
         {/* Authenticated Profile & Password Card */}
-        <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+        <Card className="border-edge bg-surface shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-              <User className="h-4 w-4 text-hyper-indigo" />
+            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+              <User className="h-4 w-4 text-brand-accent-ink" />
               Authenticated Staff Session
             </CardTitle>
-            <span className="rounded-full bg-soft-lavender/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-electric-violet">
+            <span className="rounded-full bg-brand-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand-accent-ink">
               {user?.role ?? 'Staff'}
             </span>
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-whisper-lavender bg-frost-grey/60 p-3.5">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-edge bg-canvas/60 p-3.5">
               <div>
-                <div className="font-mono text-[10px] uppercase text-slate-violet">Full Name</div>
-                <div className="font-semibold text-deep-violet-ink">{user?.full_name}</div>
+                <div className="font-mono text-[10px] uppercase text-ink-muted">Full Name</div>
+                <div className="font-semibold text-ink">{user?.full_name}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase text-slate-violet">Username</div>
-                <div className="font-mono font-bold text-deep-violet-ink">{user?.username}</div>
+                <div className="font-mono text-[10px] uppercase text-ink-muted">Username</div>
+                <div className="font-mono font-bold text-ink">{user?.username}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase text-slate-violet">Staff Email</div>
-                <div className="truncate text-deep-violet-ink">{user?.email}</div>
+                <div className="font-mono text-[10px] uppercase text-ink-muted">Staff Email</div>
+                <div className="truncate text-ink">{user?.email}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase text-slate-violet">Permissions</div>
-                <div className="font-mono font-semibold text-hyper-indigo">
+                <div className="font-mono text-[10px] uppercase text-ink-muted">Permissions</div>
+                <div className="font-mono font-semibold text-brand-accent-ink">
                   {user?.permissions.length ?? 0} scopes granted
                 </div>
               </div>
             </div>
 
-            <form onSubmit={handlePasswordChange} className="space-y-3 border-t border-whisper-lavender pt-3">
-              <div className="flex items-center gap-1.5 font-semibold text-deep-violet-ink">
-                <KeyRound className="h-3.5 w-3.5 text-hyper-indigo" />
+            <form onSubmit={handlePasswordChange} className="space-y-3 border-t border-edge pt-3">
+              <div className="flex items-center gap-1.5 font-semibold text-ink">
+                <KeyRound className="h-3.5 w-3.5 text-brand-accent-ink" />
                 Update Account Password (Argon2id)
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -217,7 +225,7 @@ export function SettingsPage() {
                   placeholder="Current password"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="h-9 border-whisper-lavender bg-frost-grey/60 text-xs"
+                  className="h-9 border-edge bg-canvas/60 text-xs"
                 />
                 <Input
                   type="password"
@@ -225,7 +233,7 @@ export function SettingsPage() {
                   placeholder="New password (min 10 chars)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="h-9 border-whisper-lavender bg-frost-grey/60 text-xs"
+                  className="h-9 border-edge bg-canvas/60 text-xs"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -233,14 +241,14 @@ export function SettingsPage() {
                   type="submit"
                   size="sm"
                   disabled={pwBusy}
-                  className="h-9 bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+                  className="h-9 bg-brand-accent font-semibold text-brand-accent-fg hover:opacity-90"
                 >
                   {pwBusy ? 'Updating...' : 'Change Password'}
                 </Button>
                 {pwFeedback && (
                   <span
                     className={`inline-flex items-center gap-1 font-semibold ${
-                      pwFeedback.ok ? 'text-[#0D9488]' : 'text-status-flagged-ink'
+                      pwFeedback.ok ? 'text-status-verified-ink' : 'text-status-flagged-ink'
                     }`}
                   >
                     {pwFeedback.ok && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -253,18 +261,18 @@ export function SettingsPage() {
         </Card>
 
         {/* Accessibility & Visual Controls */}
-        <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+        <Card className="border-edge bg-surface shadow-xs">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-              <Sliders className="h-4 w-4 text-hyper-indigo" />
-              Appearance &amp; Accessibility Preferences
+            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+              <Sliders className="h-4 w-4 text-brand-accent-ink" />
+              Accessibility &amp; Workspace Behavior
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-whisper-lavender p-3 hover:bg-frost-grey/60">
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-edge p-3 hover:bg-canvas/60">
               <div>
-                <div className="font-semibold text-deep-violet-ink">Reduce Motion</div>
-                <div className="text-[11px] text-slate-violet">
+                <div className="font-semibold text-ink">Reduce Motion</div>
+                <div className="text-[11px] text-ink-muted">
                   Disables chart transitions, map flyTo animations &amp; Motion springs
                 </div>
               </div>
@@ -272,15 +280,15 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={preferences.reduceMotion}
                 onChange={(e) => updatePreferences({ reduceMotion: e.target.checked })}
-                className="h-4 w-4 accent-electric-violet"
+                className="h-4 w-4 accent-[var(--ca-brand-accent)]"
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-whisper-lavender p-3 hover:bg-frost-grey/60">
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-edge p-3 hover:bg-canvas/60">
               <div>
-                <div className="font-semibold text-deep-violet-ink">High-Contrast Map Markers</div>
-                <div className="text-[11px] text-slate-violet">
-                  Increases GIS marker radius and Deep Violet Ink outline contrast
+                <div className="font-semibold text-ink">High-Contrast Map Markers</div>
+                <div className="text-[11px] text-ink-muted">
+                  Increases GIS marker radius and Obsidian outline contrast
                 </div>
               </div>
               <input
@@ -289,14 +297,14 @@ export function SettingsPage() {
                 onChange={(e) =>
                   updatePreferences({ highContrastMarkers: e.target.checked })
                 }
-                className="h-4 w-4 accent-electric-violet"
+                className="h-4 w-4 accent-[var(--ca-brand-accent)]"
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-whisper-lavender p-3 hover:bg-frost-grey/60">
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-edge p-3 hover:bg-canvas/60">
               <div>
-                <div className="font-semibold text-deep-violet-ink">Compact Table Row Density</div>
-                <div className="text-[11px] text-slate-violet">
+                <div className="font-semibold text-ink">Compact Table Row Density</div>
+                <div className="text-[11px] text-ink-muted">
                   Tighter row spacing in Property Records and Audit Centre
                 </div>
               </div>
@@ -304,14 +312,14 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={preferences.compactDensity}
                 onChange={(e) => updatePreferences({ compactDensity: e.target.checked })}
-                className="h-4 w-4 accent-electric-violet"
+                className="h-4 w-4 accent-[var(--ca-brand-accent)]"
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-whisper-lavender p-3 hover:bg-frost-grey/60">
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-edge p-3 hover:bg-canvas/60">
               <div>
-                <div className="font-semibold text-deep-violet-ink">Collapsed Sidebar by Default</div>
-                <div className="text-[11px] text-slate-violet">
+                <div className="font-semibold text-ink">Collapsed Sidebar by Default</div>
+                <div className="text-[11px] text-ink-muted">
                   Launch operational routes with the compact 72px icon rail
                 </div>
               </div>
@@ -321,48 +329,48 @@ export function SettingsPage() {
                 onChange={(e) =>
                   updatePreferences({ defaultSidebarCollapsed: e.target.checked })
                 }
-                className="h-4 w-4 accent-electric-violet"
+                className="h-4 w-4 accent-[var(--ca-brand-accent)]"
               />
             </label>
           </CardContent>
         </Card>
 
         {/* Engine Metadata Card */}
-        <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+        <Card className="border-edge bg-surface shadow-xs">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-              <ShieldCheck className="h-4 w-4 text-hyper-indigo" />
+            <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+              <ShieldCheck className="h-4 w-4 text-brand-accent-ink" />
               Active Backend &amp; Engine Status
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2.5 text-xs">
-            <div className="flex justify-between border-b border-whisper-lavender pb-2">
-              <span className="text-slate-violet">Engine Mode</span>
-              <span className="font-mono font-bold text-deep-violet-ink">
-                {health?.assessment_engine_mode ?? 'member2_live'}
+            <div className="flex justify-between border-b border-edge pb-2">
+              <span className="text-ink-muted">Engine Mode</span>
+              <span className="font-mono font-bold text-ink">
+                {formatEngineModeLabel(health?.assessment_engine_mode)}
               </span>
             </div>
-            <div className="flex justify-between border-b border-whisper-lavender pb-2">
-              <span className="text-slate-violet">Engine Version</span>
-              <span className="font-mono font-bold text-deep-violet-ink">
-                {health?.engine_version ?? 'member2-v1.0'}
+            <div className="flex justify-between border-b border-edge pb-2">
+              <span className="text-ink-muted">Engine Version</span>
+              <span className="font-mono font-bold text-ink">
+                {formatEngineLabel(health?.engine_version)}
               </span>
             </div>
-            <div className="flex justify-between border-b border-whisper-lavender pb-2">
-              <span className="text-slate-violet">Methodology Version</span>
-              <span className="font-mono font-bold text-deep-violet-ink">
-                {health?.methodology_version ?? '2026.1-tn-demo'}
+            <div className="flex justify-between border-b border-edge pb-2">
+              <span className="text-ink-muted">Methodology Version</span>
+              <span className="font-mono font-bold text-ink">
+                {health?.methodology_version ?? '2026.2-tn-demo-v2'}
               </span>
             </div>
-            <div className="flex justify-between border-b border-whisper-lavender pb-2">
-              <span className="text-slate-violet">Persisted Parcels</span>
-              <span className="font-mono font-bold text-deep-violet-ink">
+            <div className="flex justify-between border-b border-edge pb-2">
+              <span className="text-ink-muted">Persisted Parcels</span>
+              <span className="font-mono font-bold text-ink">
                 {health?.property_count ?? 0} across {health?.total_wards ?? 20} wards
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-violet">Assessment Year</span>
-              <span className="font-mono font-bold text-deep-violet-ink">
+              <span className="text-ink-muted">Assessment Year</span>
+              <span className="font-mono font-bold text-ink">
                 {health?.assessment_year ?? 2026}
               </span>
             </div>
@@ -370,18 +378,18 @@ export function SettingsPage() {
         </Card>
 
         {/* Disclosure Card */}
-        <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+        <Card className="border-edge bg-surface shadow-xs">
           <CardHeader>
-            <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+            <CardTitle className="font-brand text-base font-bold text-ink">
               Security &amp; Dataset Governance Disclosure
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-xs leading-relaxed text-slate-violet">
+          <CardContent className="space-y-3 text-xs leading-relaxed text-ink-muted">
             <p>
               Server sessions use opaque 256-bit tokens hashed with SHA-256 in SQLite alongside HttpOnly, SameSite=Lax cookies and X-CSRF-Token double-submit checks.
             </p>
             <p>
-              The default 500-property roll remains demonstration data in the Tamil Nadu region (13.00–13.15°N, 80.15–80.30°E) with zero fabricated parcel polygons.
+              The default 500-property roll is a synthetic academic dataset in the Tamil Nadu region (13.00–13.15°N, 80.15–80.30°E) using hypothetical municipal tax rates and zero fabricated parcel polygons.
             </p>
           </CardContent>
         </Card>
@@ -390,10 +398,10 @@ export function SettingsPage() {
       {/* Administrator-Only Staff Governance & Security Activity Logs */}
       {isAdmin && (
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-6">
+          <Card className="border-edge bg-surface shadow-xs xl:col-span-6">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-                <Users className="h-4 w-4 text-hyper-indigo" />
+              <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+                <Users className="h-4 w-4 text-brand-accent-ink" />
                 Staff Account Directory (Administrator)
               </CardTitle>
             </CardHeader>
@@ -404,9 +412,9 @@ export function SettingsPage() {
                 </Alert>
               )}
 
-              <form onSubmit={handleCreateUser} className="space-y-2.5 rounded-xl border border-whisper-lavender bg-frost-grey/60 p-3.5">
-                <div className="flex items-center gap-1.5 font-semibold text-deep-violet-ink">
-                  <UserPlus className="h-3.5 w-3.5 text-hyper-indigo" />
+              <form onSubmit={handleCreateUser} className="space-y-2.5 rounded-xl border border-edge bg-canvas/60 p-3.5">
+                <div className="flex items-center gap-1.5 font-semibold text-ink">
+                  <UserPlus className="h-3.5 w-3.5 text-brand-accent-ink" />
                   Provision Staff Account
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -414,22 +422,22 @@ export function SettingsPage() {
                     placeholder="Username"
                     value={newUsername}
                     onChange={(e) => setNewUsername(e.target.value)}
-                    className="h-8 bg-pure-white text-xs"
+                    className="h-8 bg-surface text-xs"
                   />
                   <Input
                     placeholder="staff@municipality.gov"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="h-8 bg-pure-white text-xs"
+                    className="h-8 bg-surface text-xs"
                   />
                   <Input
                     placeholder="Full Name"
                     value={newFullName}
                     onChange={(e) => setNewFullName(e.target.value)}
-                    className="h-8 bg-pure-white text-xs"
+                    className="h-8 bg-surface text-xs"
                   />
                   <Select value={newRole} onValueChange={(v) => setNewRole(v as StaffRole)}>
-                    <SelectTrigger className="h-8 bg-pure-white text-xs">
+                    <SelectTrigger className="h-8 bg-surface text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -447,30 +455,30 @@ export function SettingsPage() {
                     placeholder="Initial password (min 10 chars)"
                     value={newUserPassword}
                     onChange={(e) => setNewUserPassword(e.target.value)}
-                    className="h-8 flex-1 bg-pure-white text-xs"
+                    className="h-8 flex-1 bg-surface text-xs"
                   />
                   <Button
                     type="submit"
                     size="sm"
                     disabled={creatingUser}
-                    className="h-8 bg-electric-violet text-pure-white hover:bg-hyper-indigo"
+                    className="h-8 bg-brand-accent text-brand-accent-fg hover:opacity-90"
                   >
                     {creatingUser ? 'Adding...' : 'Create User'}
                   </Button>
                 </div>
               </form>
 
-              <div className="divide-y divide-whisper-lavender rounded-xl border border-whisper-lavender">
+              <div className="divide-y divide-edge rounded-xl border border-edge">
                 {staffUsers.map((member) => (
                   <div key={member.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                     <div className="min-w-0">
-                      <div className="font-semibold text-deep-violet-ink">
+                      <div className="font-semibold text-ink">
                         {member.full_name}{' '}
-                        <span className="font-mono text-[11px] text-slate-violet">
+                        <span className="font-mono text-[11px] text-ink-muted">
                           ({member.username})
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-violet">
+                      <div className="text-[11px] text-ink-muted">
                         {member.role} · {member.email}
                       </div>
                     </div>
@@ -480,7 +488,7 @@ export function SettingsPage() {
                       variant="outline"
                       disabled={member.id === user?.id}
                       onClick={() => void handleToggleUserActive(member)}
-                      className="h-7 border-whisper-lavender text-[11px]"
+                      className="h-7 border-edge text-[11px]"
                     >
                       {member.is_active ? 'Active · Disable' : 'Disabled · Enable'}
                     </Button>
@@ -490,27 +498,29 @@ export function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-6">
+          <Card className="border-edge bg-surface shadow-xs xl:col-span-6">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-                <Activity className="h-4 w-4 text-hyper-indigo" />
+              <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+                <Activity className="h-4 w-4 text-brand-accent-ink" />
                 Recent Security &amp; Operational Activity Log
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-xs">
-              <p className="text-[11px] text-slate-violet">
+              <p className="text-[11px] text-ink-muted">
                 Lightweight SQLite operational log separated from property tax audit findings (not cryptographically tamper-proof).
               </p>
-              <div className="max-h-80 divide-y divide-whisper-lavender overflow-y-auto rounded-xl border border-whisper-lavender">
+              <div className="max-h-80 divide-y divide-edge overflow-y-auto rounded-xl border border-edge">
                 {activityLogs.map((log) => (
                   <div key={log.id} className="flex items-start justify-between gap-3 p-2.5">
                     <div className="min-w-0">
-                      <div className="font-mono text-[11px] font-bold text-deep-violet-ink">
+                      <div className="font-mono text-[11px] font-bold text-ink">
                         {log.action}{' '}
-                        <span className="font-normal text-slate-violet">by {log.username}</span>
+                        <span className="font-normal text-ink-muted">by {log.username}</span>
                       </div>
                       {log.detail && (
-                        <div className="truncate text-[11px] text-slate-violet">{log.detail}</div>
+                        <div className="truncate text-[11px] text-ink-muted">
+                          {formatOperationalDetail(log.detail)}
+                        </div>
                       )}
                     </div>
                     <span
@@ -525,7 +535,7 @@ export function SettingsPage() {
                   </div>
                 ))}
                 {activityLogs.length === 0 && (
-                  <div className="p-4 text-center text-slate-violet">No activity events logged yet.</div>
+                  <div className="p-4 text-center text-ink-muted">No activity events logged yet.</div>
                 )}
               </div>
             </CardContent>

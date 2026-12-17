@@ -20,7 +20,7 @@ Municipal property rolls frequently contain under-assessed structures, inconsist
 ---
 
 ## 2. Major Features & Application Screens
-1. **Welcome Page (`/`):** Editorial Electric Violet (`#6200EE`) landing showcase with oversized `Unbounded` typography, original isometric artwork (`NON-EVIDENTIARY VISUAL`), interactive 4-stage platform showcase, and GSAP/Motion animations honoring `prefers-reduced-motion`.
+1. **Welcome Page (`/`):** Editorial Obsidian Charcoal (`#18181B`) & Metallic Copper (`#B87333`) landing showcase with oversized `Unbounded` typography (`#FAFAF9` & Champagne Copper `#E7B98D`), custom 3D Obsidian/Travertine city sculpture (`NON-EVIDENTIARY VISUAL`), interactive 4-stage platform showcase, and GSAP/Motion animations honoring `prefers-reduced-motion`.
 2. **Staff Login (`/login`):** Split-screen authentication view backed by Argon2id password verification, `HttpOnly` server-side session cookies, CSRF tokens, same-origin login validation, and brute-force rate limiting.
 3. **Overview Dashboard (`/app/overview`):** Dynamic KPIs, ward-wise comparisons, Recharts analytics, data-quality separation (`comparable` vs `missing recorded_tax` estimates), and live GIS preview.
 4. **GIS Intelligence Workspace (`/app/gis`):** Full-viewport React Leaflet map with clustered markers, OpenStreetMap basemap toggle, discrepancy thermal halos (non-boundary), search-to-zoom, ward/category/status filters, and property inspector drawer.
@@ -28,23 +28,29 @@ Municipal property rolls frequently contain under-assessed structures, inconsist
 6. **Tax Assessment Studio (`/app/assessments`):** Transparent calculation breakdown (`Built-up Area × Base Rate × Construction Multiplier × (1 - Depreciation)`) and configurable tolerance execution (`±5%` default).
 7. **Audit Intelligence Centre (`/app/audit`):** Prioritized discrepancy queue (`High`, `Medium`, `Low`, `Needs Verification`, `None`), ward discrepancy bar charts, decoupled human verification workflow, and RFC-4180 CSV export.
 8. **Data Management (`/app/data`):** Drag-and-drop CSV dry-run validation, duplicate & coordinate reporting, transactional ingestion, and import history (`Administrator` only).
-9. **Settings & Profile (`/app/settings`):** Accessible preferences (`reduced motion`, compact density), active session management, password updates, and `Administrator` user/activity ledger controls.
+9. **Settings, Profile & Theme Studio (`/app/settings`):** Accessible preferences (`reduced motion`, compact density), **Theme Studio** (`Obsidian & Copper` default plus 5 alternative presets, Light/Dark/System modes, custom HEX pickers with live WCAG AA recommendations, and JSON import/export), active session management, password updates, and `Administrator` user/activity ledger controls.
 
 ---
 
 ## 3. Application Screenshots
 
-| Welcome Page (`/`) | Overview Dashboard (`/app/overview`) |
-| :---: | :---: |
-| ![Welcome Page](docs/screenshots/welcome-page.png) | ![Overview Dashboard](docs/screenshots/overview-dashboard.png) |
+All screenshots below reflect the **Obsidian & Copper** default visual identity captured from the single-origin production build backed by the `member2-v2.0` (`500`-parcel) dataset.
 
-| GIS Intelligence Workspace (`/app/gis`) | Tax Assessment Studio (`/app/assessments`) |
-| :---: | :---: |
-| ![GIS Workspace](docs/screenshots/gis-workspace.png) | ![Tax Assessment Studio](docs/screenshots/tax-assessment-studio.png) |
+| Welcome Page (`/`) | Staff Login (`/login`) | Overview Dashboard (`/app/overview`) |
+| :---: | :---: | :---: |
+| ![Welcome Page](docs/screenshots/welcome-page.png) | ![Staff Login](docs/screenshots/staff-login.png) | ![Overview Dashboard](docs/screenshots/overview-dashboard.png) |
 
-| Audit Intelligence Centre (`/app/audit`) | Staff Login (`/login`) |
+| GIS Intelligence Workspace (`/app/gis`) | Property Records (`/app/properties`) | Tax Assessment Studio (`/app/assessments`) |
+| :---: | :---: | :---: |
+| ![GIS Workspace](docs/screenshots/gis-workspace.png) | ![Property Records](docs/screenshots/property-records.png) | ![Tax Assessment Studio](docs/screenshots/tax-assessment-studio.png) |
+
+| Audit Intelligence Centre (`/app/audit`) | Data Management (`/app/data`) | Settings & Theme Studio (`/app/settings`) |
+| :---: | :---: | :---: |
+| ![Audit Centre](docs/screenshots/audit-intelligence-centre.png) | ![Data Management](docs/screenshots/data-management.png) | ![Settings & Theme Studio](docs/screenshots/settings-theme-studio.png) |
+
+| Dark Mode Dashboard (`/app/overview`) | Mobile Interface (`390×844`) |
 | :---: | :---: |
-| ![Audit Centre](docs/screenshots/audit-intelligence-centre.png) | ![Staff Login](docs/screenshots/staff-login.png) |
+| ![Dark Mode Dashboard](docs/screenshots/dark-mode-dashboard.png) | ![Mobile Interface](docs/screenshots/mobile-interface.png) |
 
 ---
 

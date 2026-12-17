@@ -1,17 +1,21 @@
 import { cn } from '@/lib/utils'
 
 interface CivicAtlasLogoProps {
-  variant?: 'on-violet' | 'on-indigo' | 'on-light'
+  variant?: 'on-hero' | 'on-sidebar' | 'on-light' | 'on-violet' | 'on-indigo'
   compact?: boolean
   className?: string
 }
 
 export function CivicAtlasLogo({
-  variant = 'on-indigo',
+  variant = 'on-sidebar',
   compact = false,
   className,
 }: CivicAtlasLogoProps) {
-  const isLightText = variant === 'on-violet' || variant === 'on-indigo'
+  const isLightText =
+    variant === 'on-hero' ||
+    variant === 'on-sidebar' ||
+    variant === 'on-violet' ||
+    variant === 'on-indigo'
 
   return (
     <span className={cn('inline-flex items-center gap-2.5 select-none', className)}>
@@ -19,8 +23,8 @@ export function CivicAtlasLogo({
         className={cn(
           'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-150',
           isLightText
-            ? 'border-white/25 bg-white/12'
-            : 'border-whisper-lavender bg-frost-grey'
+            ? 'border-white/20 bg-white/10'
+            : 'border-edge bg-surface-elevated'
         )}
       >
         <svg
@@ -31,14 +35,14 @@ export function CivicAtlasLogo({
         >
           <path
             d="M12 2.5L21.5 12L12 21.5L2.5 12L12 2.5Z"
-            fill={isLightText ? 'rgba(221, 214, 254, 0.22)' : '#DDD6FE'}
-            stroke={isLightText ? '#DDD6FE' : '#5145F5'}
+            fill={isLightText ? 'var(--ca-brand-accent-soft)' : 'var(--ca-brand-accent-soft)'}
+            stroke={isLightText ? 'var(--ca-brand-highlight)' : 'var(--ca-brand-primary)'}
             strokeWidth="1.75"
           />
-          <circle cx="12" cy="11" r="3.1" fill="#FF783E" />
+          <circle cx="12" cy="11" r="3.1" fill="var(--ca-brand-accent)" />
           <path
             d="M12 14.2V17.5"
-            stroke={isLightText ? '#FFFFFF' : '#140E2B'}
+            stroke={isLightText ? 'var(--ca-hero-fg)' : 'var(--foreground)'}
             strokeLinecap="round"
             strokeWidth="1.8"
           />
@@ -48,11 +52,11 @@ export function CivicAtlasLogo({
         <span
           className={cn(
             'font-brand text-xl font-bold lowercase tracking-[-0.03em]',
-            isLightText ? 'text-pure-white' : 'text-deep-violet-ink'
+            isLightText ? 'text-[var(--ca-hero-fg)]' : 'text-ink'
           )}
         >
           civic
-          <span className={isLightText ? 'text-solar-orange' : 'text-electric-violet'}>
+          <span style={{ color: isLightText ? 'var(--ca-brand-accent)' : 'var(--ca-brand-accent-ink)' }}>
             .
           </span>
           atlas

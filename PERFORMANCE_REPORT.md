@@ -77,3 +77,14 @@ Measured cleanly via headless Google Chrome Playwright PerformanceObserver again
 - **Largest Contentful Paint (LCP):** **`1,088 ms`** (Good threshold: `< 2,500 ms`)
 - **Cumulative Layout Shift (CLS):** **`0.0039`** (Good threshold: `< 0.1`)
 - **Console Errors:** **`0`**
+
+---
+
+## 6. Obsidian & Copper Transformation Build & Load Comparison
+Adding the centralized semantic CSS token engine ([themes.ts](frontend/src/lib/themes.ts)), synchronous anti-FOUC init ([main.tsx](frontend/src/main.tsx)), 6 theme presets, WCAG AA contrast analyzer, and custom WebP hero sculpture (`37.85 kB`) while keeping `ThemeStudio` lazy-loaded strictly inside `SettingsPage`:
+- **Main Entry JS (`index-C4fdiHzp.js`):** **`362.23 kB`** (`119.63 kB` gzip) vs `351.22 kB` baseline (`+11.01 kB` raw / `+3.77 kB` gzip)
+- **Settings + Theme Studio Lazy Chunk (`SettingsPage-B8cMlUfG.js`):** **`31.91 kB`** (`8.50 kB` gzip)
+- **Recharts (`BarChart-DHonjxJX.js` = `434.25 kB`) & Leaflet (`GISWorkspacePage-BPvqJ6RL.js` = `182.32 kB`):** Strictly lazy-loaded on route navigation (`0` Vite chunk warnings)
+- **Global CSS (`index-DAXvnp_O.css`):** **`90.61 kB`** (`15.78 kB` gzip)
+- **Production Build Time:** **`1.28 s`** (`3521` modules transformed)
+- **Single-Origin Production FastAPI `/` Navigation Timing (`1440×900` Chromium):** `domContentLoadedMs = 930 ms`, `loadEventMs = 935 ms`, `FCP = 1,232 ms`, `0` CSP/console/page errors.

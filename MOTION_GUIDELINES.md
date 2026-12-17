@@ -21,7 +21,7 @@ All animations animate GPU-composited properties (`transform`, `opacity`) — ne
 ### 2.1 Welcome Page (`WelcomePage.tsx`)
 - **Masked Headline Reveal (`.hero-reveal-word`):** Line-by-line clipped vertical slide (`yPercent: 108 -> 0`, `opacity: 0 -> 1`, `duration: 0.72s`, `stagger: 0.08s`, `ease: "power3.out"`).
 - **Supporting Elements (`.hero-stagger-fade`):** Eyebrow badge, lead copy, and CTA row enter smoothly (`y: 18 -> 0`, `opacity: 0 -> 1`, `delay: 0.16s`, `stagger: 0.09s`).
-- **Floating Sculpture (`.hero-float-sculpture`):** Ambient `y: -8px` vertical sine wave (`3.4s`, `yoyo: true`, `repeat: -1`). Interactive `3D SCULPTURE` / `VECTOR CAD` toggle buttons are mounted *outside* the floating container to guarantee click stability.
+- **Floating Sculpture (`.hero-float-sculpture`):** Ambient `y: -8px` vertical sine wave (`3.4s`, `yoyo: true`, `repeat: -1`), rendering the dedicated Obsidian & Copper city WebP render (`civic-sculpture-obsidian.webp`) by default, `civic-sculpture-hero.webp` for Electric Violet, or the theme-reactive `VECTOR CAD` inline SVG across all 6 presets and custom palettes. Interactive `3D SCULPTURE` / `VECTOR CAD` toggle buttons are mounted *outside* the floating container to guarantee click stability.
 - **Desktop Pointer Parallax:** `gsap.quickTo(stage, 'x' | 'y')` bounded within `±10px / ±8px`, enabled strictly when `(pointer: fine)` matches and reduced motion is off.
 - **Cartographic Orbit Ring (`.hero-orbit-ring`):** Slow `48s` linear rotation on dashed SVG coordinate ellipse.
 - **Scroll-Triggered Sections (`ScrollTrigger`):**

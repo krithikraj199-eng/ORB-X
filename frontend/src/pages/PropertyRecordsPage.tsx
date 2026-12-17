@@ -144,14 +144,14 @@ export function PropertyRecordsPage() {
   return (
     <AppShell
       title="Property Records"
-      subtitle="Searchable 500-parcel tax roll backed by Member 2's live Python engine (Assessment Year 2026)."
+      subtitle="Searchable synthetic 500-parcel property roll backed by Assessment Engine v2.0 (Assessment Year 2026)."
       headerActions={
         <div className="flex flex-wrap items-center gap-2">
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink hover:bg-soft-lavender/40"
+            className="h-9 border-edge bg-surface font-semibold text-ink hover:bg-brand-accent-soft/45"
           >
             <a href={exportUrl} download>
               <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function PropertyRecordsPage() {
           <Button
             asChild
             size="sm"
-            className="h-9 bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+            className="h-9 bg-brand-accent font-semibold text-brand-accent-fg hover:opacity-90"
           >
             <Link to="/app/gis">
               <MapPin className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function PropertyRecordsPage() {
             variant="outline"
             size="sm"
             onClick={() => void loadProperties()}
-            className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink hover:bg-soft-lavender/40"
+            className="h-9 border-edge bg-surface font-semibold text-ink hover:bg-brand-accent-soft/45"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -181,12 +181,12 @@ export function PropertyRecordsPage() {
       }
     >
       {/* Filter & Category Pill Bar */}
-      <Card className="mb-5 border-whisper-lavender bg-pure-white shadow-xs">
+      <Card className="mb-5 border-edge bg-surface shadow-xs">
         <CardContent className="space-y-3 p-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
             <div className="relative md:col-span-6">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-mist"
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted"
                 aria-hidden="true"
               />
               <Input
@@ -199,7 +199,7 @@ export function PropertyRecordsPage() {
                 }}
                 placeholder="Search Property ID (e.g. P0001), ward, construction type..."
                 aria-label="Search property records"
-                className="h-10 border-whisper-lavender bg-frost-grey/60 pl-9 text-sm"
+                className="h-10 border-edge bg-canvas/60 pl-9 text-sm"
               />
             </div>
 
@@ -211,7 +211,7 @@ export function PropertyRecordsPage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by ward" className="h-10 w-full border-whisper-lavender bg-pure-white">
+                <SelectTrigger aria-label="Filter by ward" className="h-10 w-full border-edge bg-surface">
                   <SelectValue placeholder="All Wards" />
                 </SelectTrigger>
                 <SelectContent>
@@ -233,7 +233,7 @@ export function PropertyRecordsPage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by audit status" className="h-10 w-full border-whisper-lavender bg-pure-white">
+                <SelectTrigger aria-label="Filter by audit status" className="h-10 w-full border-edge bg-surface">
                   <SelectValue placeholder="All Audit Statuses" />
                 </SelectTrigger>
                 <SelectContent>
@@ -261,8 +261,8 @@ export function PropertyRecordsPage() {
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                       active
-                        ? 'bg-electric-violet text-pure-white'
-                        : 'border border-whisper-lavender bg-frost-grey/70 text-slate-violet hover:text-deep-violet-ink'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'border border-edge bg-canvas/70 text-ink-muted hover:text-ink'
                     }`}
                   >
                     {cat === 'all' ? 'All Categories' : cat}
@@ -281,7 +281,7 @@ export function PropertyRecordsPage() {
                   setAuditStatus('all')
                   setPage(1)
                 }}
-                className="font-mono text-xs font-bold text-hyper-indigo hover:underline"
+                className="font-mono text-xs font-bold text-brand-accent-ink hover:underline"
               >
                 Reset Filters
               </button>
@@ -299,33 +299,33 @@ export function PropertyRecordsPage() {
       )}
 
       {/* Registry Table with DESIGN_REVIEW Stacked Recorded / Est. Cell */}
-      <Card className="overflow-hidden border-whisper-lavender bg-pure-white shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-whisper-lavender px-5 py-3.5">
-          <div className="text-xs font-medium text-slate-violet">
+      <Card className="overflow-hidden border-edge bg-surface shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge px-5 py-3.5">
+          <div className="text-xs font-medium text-ink-muted">
             Showing{' '}
-            <span className="font-mono font-bold text-deep-violet-ink">
+            <span className="font-mono font-bold text-ink">
               {data?.items.length ?? 0}
             </span>{' '}
             of{' '}
-            <span className="font-mono font-bold text-deep-violet-ink">
+            <span className="font-mono font-bold text-ink">
               {data?.total ?? 0}
             </span>{' '}
             properties · Assessment Year 2026
           </div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-hyper-indigo">
-            Click any parcel to inspect Member 2 breakdown
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-accent-ink">
+            Click any parcel to inspect tax calculation breakdown
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-frost-grey/70 hover:bg-frost-grey/70">
+              <TableRow className="bg-canvas/70 hover:bg-canvas/70">
                 <TableHead className="px-4 py-3">
                   <button
                     type="button"
                     onClick={() => handleSort('property_id')}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted hover:text-ink"
                   >
                     Property ID <ArrowUpDown className="h-3 w-3" />
                   </button>
@@ -334,22 +334,22 @@ export function PropertyRecordsPage() {
                   <button
                     type="button"
                     onClick={() => handleSort('ward_no')}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted hover:text-ink"
                   >
                     Ward <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </TableHead>
-                <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Category / Structure
                 </TableHead>
-                <TableHead className="px-4 py-3 text-right font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                <TableHead className="px-4 py-3 text-right font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Built-Up (sqft)
                 </TableHead>
                 <TableHead className="px-4 py-3 text-right">
                   <button
                     type="button"
                     onClick={() => handleSort('estimated_tax')}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted hover:text-ink"
                   >
                     Recorded / Est. <ArrowUpDown className="h-3 w-3" />
                   </button>
@@ -358,12 +358,12 @@ export function PropertyRecordsPage() {
                   <button
                     type="button"
                     onClick={() => handleSort('tax_difference')}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet hover:text-deep-violet-ink"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted hover:text-ink"
                   >
                     Tax Gap <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </TableHead>
-                <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+                <TableHead className="px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Status / Priority
                 </TableHead>
               </TableRow>
@@ -382,7 +382,7 @@ export function PropertyRecordsPage() {
 
               {!loading && data?.items.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={7} className="px-4 py-10 text-center text-sm text-slate-violet">
+                  <TableCell colSpan={7} className="px-4 py-10 text-center text-sm text-ink-muted">
                     No matching property records found. Adjust your filters and try again.
                   </TableCell>
                 </TableRow>
@@ -393,37 +393,37 @@ export function PropertyRecordsPage() {
                   <TableRow
                     key={item.property_id}
                     onClick={() => void openPropertyDrawer(item)}
-                    className="cursor-pointer transition-colors hover:bg-soft-lavender/20"
+                    className="cursor-pointer transition-colors hover:bg-brand-accent-soft/30"
                   >
-                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-electric-violet`}>
+                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-brand-accent-ink`}>
                       <div className="flex items-center gap-1.5">
                         <span>{item.property_id}</span>
                         {!item.gis_valid && (
                           <span
                             title="Invalid or missing GIS coordinates — excluded from map"
-                            className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"
+                            className="rounded bg-status-missing-bg px-1.5 py-0.5 text-[10px] font-semibold text-status-missing-ink"
                           >
                             No GIS
                           </span>
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-deep-violet-ink`}>
+                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-ink`}>
                       {item.ward_no !== null ? `Ward ${item.ward_no}` : '—'}
                     </TableCell>
-                    <TableCell className={`px-4 ${cellPad} text-xs font-medium text-deep-violet-ink`}>
+                    <TableCell className={`px-4 ${cellPad} text-xs font-medium text-ink`}>
                       <div>{item.property_type ?? '—'}</div>
-                      <div className="text-[11px] text-slate-violet">
+                      <div className="text-[11px] text-ink-muted">
                         {item.construction_type ?? '—'} · Age {item.building_age ?? '—'}y
                       </div>
                     </TableCell>
-                    <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs text-slate-violet`}>
+                    <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs text-ink-muted`}>
                       {formatNumber(item.built_up_area_sqft)}
                     </TableCell>
                     {/* Stacked Recorded / Estimated Tax Cell per DESIGN_REVIEW.md */}
                     <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs tabular-nums`}>
-                      <div className="text-deep-violet-ink">{formatInr(item.recorded_tax)}</div>
-                      <div className="font-semibold text-hyper-indigo">
+                      <div className="text-ink">{formatInr(item.recorded_tax)}</div>
+                      <div className="font-semibold text-brand-accent-ink">
                         {formatInr(item.estimated_tax)}
                       </div>
                     </TableCell>
@@ -433,11 +433,11 @@ export function PropertyRecordsPage() {
                           ? 'text-[#E11D48]'
                           : (item.tax_difference ?? 0) < 0
                             ? 'text-[#D97706]'
-                            : 'text-slate-violet'
+                            : 'text-ink-muted'
                       }`}
                     >
                       <div>{formatSignedInr(item.tax_difference)}</div>
-                      <div className="text-[11px] font-normal text-slate-violet">
+                      <div className="text-[11px] font-normal text-ink-muted">
                         {formatPct(item.discrepancy_percentage, true)}
                       </div>
                     </TableCell>
@@ -455,8 +455,8 @@ export function PropertyRecordsPage() {
 
         {/* Pagination */}
         {data && data.total_pages > 1 && (
-          <div className="flex items-center justify-between border-t border-whisper-lavender px-5 py-3.5">
-            <span className="font-mono text-xs text-slate-violet">
+          <div className="flex items-center justify-between border-t border-edge px-5 py-3.5">
+            <span className="font-mono text-xs text-ink-muted">
               Page {data.page} of {data.total_pages}
             </span>
             <div className="flex gap-2">
@@ -465,7 +465,7 @@ export function PropertyRecordsPage() {
                 size="sm"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 border-whisper-lavender text-xs"
+                className="h-8 border-edge text-xs"
               >
                 Previous
               </Button>
@@ -474,7 +474,7 @@ export function PropertyRecordsPage() {
                 size="sm"
                 disabled={page >= data.total_pages}
                 onClick={() => setPage((p) => Math.min(data.total_pages, p + 1))}
-                className="h-8 border-whisper-lavender text-xs"
+                className="h-8 border-edge text-xs"
               >
                 Next
               </Button>
@@ -485,13 +485,13 @@ export function PropertyRecordsPage() {
 
       {/* Right-side Property Assessment & Audit Detail Drawer */}
       <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent className="w-full overflow-y-auto border-whisper-lavender bg-pure-white sm:max-w-lg">
-          <SheetHeader className="border-b border-whisper-lavender pb-4">
-            <SheetTitle className="font-brand text-xl font-bold text-deep-violet-ink">
+        <SheetContent className="w-full overflow-y-auto border-edge bg-surface sm:max-w-lg">
+          <SheetHeader className="border-b border-edge pb-4">
+            <SheetTitle className="font-brand text-xl font-bold text-ink">
               {selectedDetail?.property_id ?? 'Property Details'}
             </SheetTitle>
-            <SheetDescription className="text-xs text-slate-violet">
-              Member 2 calculation breakdown &amp; discrepancy audit · Assessment Year{' '}
+            <SheetDescription className="text-xs text-ink-muted">
+              Assessment Engine v2.0 calculation breakdown &amp; audit · Assessment Year{' '}
               {selectedDetail?.assessment_year ?? 2026}
             </SheetDescription>
           </SheetHeader>
@@ -511,107 +511,107 @@ export function PropertyRecordsPage() {
                 <VerificationBadge status={selectedDetail.verification_status} />
               </div>
 
-              <div className="rounded-xl border border-whisper-lavender bg-frost-grey/70 p-4">
-                <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-hyper-indigo">
+              <div className="rounded-xl border border-edge bg-canvas/70 p-4">
+                <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-brand-accent-ink">
                   Tax Assessment Formula Breakdown
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <div className="text-slate-violet">Built-Up Tax Area</div>
-                    <div className="font-mono font-bold text-deep-violet-ink">
+                    <div className="text-ink-muted">Built-Up Tax Area</div>
+                    <div className="font-mono font-bold text-ink">
                       {formatNumber(selectedDetail.built_up_area_sqft)} sqft
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-violet">Base Rate (per sqft)</div>
-                    <div className="font-mono font-bold text-deep-violet-ink">
+                    <div className="text-ink-muted">Base Rate (per sqft)</div>
+                    <div className="font-mono font-bold text-ink">
                       {selectedDetail.tax_rate !== null
                         ? `₹${selectedDetail.tax_rate.toFixed(2)}`
                         : '—'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-violet">Construction Multiplier</div>
-                    <div className="font-mono font-bold text-deep-violet-ink">
+                    <div className="text-ink-muted">Construction Multiplier</div>
+                    <div className="font-mono font-bold text-ink">
                       {selectedDetail.construction_multiplier !== null
                         ? `${selectedDetail.construction_multiplier.toFixed(2)}× (${selectedDetail.construction_type})`
                         : '—'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-violet">Age Depreciation</div>
-                    <div className="font-mono font-bold text-deep-violet-ink">
+                    <div className="text-ink-muted">Age Depreciation</div>
+                    <div className="font-mono font-bold text-ink">
                       {formatDepreciationDecimalAsPct(selectedDetail.depreciation_percentage)}{' '}
                       ({selectedDetail.building_age ?? '—'} yrs)
                     </div>
                   </div>
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-whisper-lavender pt-3">
+                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-edge pt-3">
                   <div>
-                    <div className="text-[11px] text-slate-violet">Recorded Tax</div>
-                    <div className="font-mono text-sm font-bold text-deep-violet-ink">
+                    <div className="text-[11px] text-ink-muted">Recorded Tax</div>
+                    <div className="font-mono text-sm font-bold text-ink">
                       {formatInr(selectedDetail.recorded_tax)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-violet">Estimated Tax</div>
-                    <div className="font-mono text-sm font-bold text-hyper-indigo">
+                    <div className="text-[11px] text-ink-muted">Estimated Tax</div>
+                    <div className="font-mono text-sm font-bold text-brand-accent-ink">
                       {formatInr(selectedDetail.estimated_tax)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-violet">Difference</div>
-                    <div className="font-mono text-sm font-bold text-deep-violet-ink">
+                    <div className="text-[11px] text-ink-muted">Difference</div>
+                    <div className="font-mono text-sm font-bold text-ink">
                       {formatSignedInr(selectedDetail.tax_difference)}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-whisper-lavender p-4">
-                <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
+              <div className="rounded-xl border border-edge p-4">
+                <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Discrepancy Diagnosis
                 </div>
-                <p className="text-xs font-medium text-deep-violet-ink">
+                <p className="text-xs font-medium text-ink">
                   {selectedDetail.audit_reason}
                 </p>
-                <div className="mt-2 font-mono text-xs text-slate-violet">
+                <div className="mt-2 font-mono text-xs text-ink-muted">
                   Discrepancy %: {formatPct(selectedDetail.discrepancy_percentage, true)}
                 </div>
                 {selectedDetail.assessor_notes && (
-                  <div className="mt-2 rounded-lg bg-frost-grey p-2.5 text-xs text-deep-violet-ink">
+                  <div className="mt-2 rounded-lg bg-canvas p-2.5 text-xs text-ink">
                     <span className="font-semibold">Assessor Notes:</span>{' '}
                     {selectedDetail.assessor_notes}
                   </div>
                 )}
               </div>
 
-              <div className="rounded-xl border border-whisper-lavender p-4 text-xs">
-                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-violet">
-                  <MapPin className="h-3.5 w-3.5 text-hyper-indigo" />
+              <div className="rounded-xl border border-edge p-4 text-xs">
+                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                  <MapPin className="h-3.5 w-3.5 text-brand-accent-ink" />
                   Spatial &amp; Physical Attributes (Demonstration Coordinates)
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <span className="text-slate-violet">Ward:</span>{' '}
+                    <span className="text-ink-muted">Ward:</span>{' '}
                     <span className="font-mono font-semibold">
                       {selectedDetail.ward_no ?? '—'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-violet">Usage:</span>{' '}
+                    <span className="text-ink-muted">Usage:</span>{' '}
                     <span className="font-semibold">{selectedDetail.usage_type ?? '—'}</span>
                   </div>
                   <div>
-                    <span className="text-slate-violet">Area (sqft):</span>{' '}
+                    <span className="text-ink-muted">Area (sqft):</span>{' '}
                     <span className="font-mono">{formatNumber(selectedDetail.area_sqft)}</span>
                   </div>
                   <div>
-                    <span className="text-slate-violet">Land (sqft):</span>{' '}
+                    <span className="text-ink-muted">Land (sqft):</span>{' '}
                     <span className="font-mono">{formatNumber(selectedDetail.land_area_sqft)}</span>
                   </div>
                   <div className="col-span-2">
-                    <span className="text-slate-violet">Coordinates:</span>{' '}
+                    <span className="text-ink-muted">Coordinates:</span>{' '}
                     <span className="font-mono">
                       {selectedDetail.gis_valid &&
                       selectedDetail.latitude !== null &&
@@ -628,7 +628,7 @@ export function PropertyRecordsPage() {
                 <Button
                   asChild
                   disabled={!selectedDetail.gis_valid}
-                  className="bg-electric-violet text-xs font-semibold text-pure-white hover:bg-hyper-indigo"
+                  className="bg-brand-accent text-xs font-semibold text-brand-accent-fg hover:opacity-90"
                 >
                   <Link
                     to={`/app/gis?property=${encodeURIComponent(selectedDetail.property_id)}`}
@@ -640,7 +640,7 @@ export function PropertyRecordsPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-whisper-lavender text-xs font-semibold text-deep-violet-ink"
+                  className="border-edge text-xs font-semibold text-ink"
                 >
                   <Link
                     to={`/app/assessments?property=${encodeURIComponent(selectedDetail.property_id)}`}

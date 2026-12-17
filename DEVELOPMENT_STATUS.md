@@ -2,7 +2,7 @@
 
 **Active Branch:** `member1-app`  
 **Preserved Checkpoints:** `v0.1.0-integrated-mvp` (`fdcfa69`) · `v0.2.0-creative-frontend` (`3f3ad9c`) · `v0.3.0-operational-intelligence` (`e4cdc6f`) · `v0.4.0-secure-platform` (`a25e27a`) · `v0.5.0-qa-verified` (`1f0a9d1`) · `v0.6.0-final-integrated`  
-**Current Milestone:** Phase 7 Complete — Release Audit, Single-Origin Production Serving, Containerization, Fresh Install & Release Documentation Verified  
+**Current Milestone:** Obsidian & Copper Visual Transformation & Theme Studio Complete (Awaiting Visual Identity Approval Before Final Tag/Push)  
 **Updated:** 2026-12-16
 
 ---
@@ -14,12 +14,12 @@
 
 ---
 
-## 2. Verification Results Summary (2026-12-16 Phase 7 Release Verification)
-- **Supplied Member 2 V2 Unit Tests (`unittest`):** **`29 passed, 0 failed`** in `0.259 s` (`CIVIC_ATLAS_MEMBER2_FINAL_V2 (1)/test_engine.py`), plus `7 passed` in `final_reference/test_engine.py`.
-- **Backend `pytest -v`:** **`30 passed, 0 failed`** in `26.86 s` (`1` Starlette `httpx2` warning), including `test_production_settings_security_headers_and_spa_fallback` (`CSP`, `HSTS`, `X-Forwarded-Proto` proxy origin check, SPA fallback).
-- **Frontend Build (`tsc -b && vite build`):** **`0` errors**, **`0` chunk warnings** (`1.94 s`; main entry `index-D8ZcN91y.js` = **`351.22 kB`** / `115.86 kB` gzip; `BarChart-DzEIZ0Kw.js` = `434.25 kB` lazy; `GISWorkspacePage-CbSvhpKf.js` = `182.86 kB` lazy).
-- **Frontend Lint (`oxlint`) & Dependency Security Audits:** `0` lint errors (`2` shadcn warnings across `40` files in `164 ms`); `pip-audit --local` found `0` vulnerabilities; `npm audit` found `0` vulnerabilities (`393` prod, `42` dev, `86` optional).
-- **Clean-Directory Fresh Install & Restart Persistence:** Exported `186` clean non-ignored source files into temp dir -> `pip install -r backend/requirements.txt`, `npm ci`, `npm run build`, CLI `create-admin`, single-origin FastAPI production boot (`property_count=500`, `engine_version='member2-v2.0'`), 9-route Playwright verification with `0` CSP/console/page/HTTP errors, and server restart persistence verified (`fresh_admin` + `P0307` `Verified` note survived restart) in `3m 56s`.
+## 2. Verification Results Summary (2026-12-16 Obsidian & Copper Polish)
+- **Supplied Member 2 V2 Unit Tests (`unittest`):** **`29 passed, 0 failed`** in `0.219 s` (`CIVIC_ATLAS_MEMBER2_FINAL_V2%20%281%29/test_engine.py`).
+- **Backend `pytest -v`:** **`30 passed, 0 failed`** in `23.12 s` (`1` Starlette `httpx2` warning), confirming active V2 `500`-property DB, rollback parity, RBAC, and production CSP/HSTS/SPA config.
+- **Frontend Build (`tsc -b && vite build`):** **`0` errors**, **`0` chunk warnings** (`1.37 s`; main entry `index-BP2lnazP.js` = **`362.23 kB`** / `119.64 kB` gzip; `SettingsPage` + `ThemeStudio` = `31.91 kB` lazy; `BarChart` = `434.25 kB` lazy; `GISWorkspacePage` = `182.32 kB` lazy).
+- **Frontend Lint (`oxlint`):** **`0` errors**, `2` pre-existing shadcn export warnings across `42` files in `120 ms` (`0` new lint warnings).
+- **Obsidian & Copper Single-Origin Playwright Suite:** Verified all 9 routes across `1920×1080`, `1440×900`, `1366×768`, `768×1024`, and `390×844` (`0 px` overflow), Light & Dark mode, all 6 theme presets, WCAG auto-recommendation, CSP-safe JSON import/export, browser-restart persistence, logout preservation, reduced-motion, and `0` CSP/console/page/HTTP errors (`1m 02s`). Also refreshed all 3 inline Welcome WebP previews and all 11 `docs/screenshots/*.png` assets plus 2 high-resolution visual contact sheets.
 
 ---
 

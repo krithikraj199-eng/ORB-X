@@ -175,23 +175,31 @@ export function StaffLoginPage() {
 
   return (
     <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
-      {/* Left Electric Violet Editorial Showcase */}
+      {/* Left Obsidian & Copper Editorial Showcase */}
       <section
         ref={leftStageRef}
-        className="relative flex flex-col justify-between overflow-hidden bg-electric-violet bg-cadastral-grid p-6 text-pure-white sm:p-8 lg:p-12"
+        className="relative flex flex-col justify-between overflow-hidden hero-gradient p-6 text-[var(--ca-hero-fg)] sm:p-8 lg:p-12"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cadastral-grid"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, var(--ca-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--ca-grid-line) 1px, transparent 1px)',
+          }}
+        />
         <div className="login-hero-reveal flex items-center justify-between gap-4">
           <div>
             <Link to="/" aria-label="CIVIC ATLAS Welcome Page">
-              <CivicAtlasLogo variant="on-violet" />
+              <CivicAtlasLogo variant="on-hero" />
             </Link>
-            <p className="mt-1.5 text-sm text-soft-lavender">
+            <p className="mt-1.5 text-sm text-[var(--ca-hero-muted)]">
               Smarter cities. Clearer decisions.
             </p>
           </div>
           <Link
             to="/"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-pure-white lg:hidden"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-[var(--ca-hero-fg)] lg:hidden"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Welcome
@@ -205,21 +213,21 @@ export function StaffLoginPage() {
           </div>
         </div>
 
-        <div className="login-hero-reveal flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-soft-lavender/85">
+        <div className="login-hero-reveal flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-[var(--ca-hero-muted)]">
           <span>Conceptual municipal architecture illustration</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-bold text-pure-white">
-            <span className="h-2 w-2 rounded-full bg-solar-orange" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-bold text-[var(--ca-hero-fg)]">
+            <span className="h-2 w-2 rounded-full bg-brand-accent" />
             STAFF.AUTH
           </span>
         </div>
       </section>
 
       {/* Right Authenticated Staff Sign-In Panel */}
-      <section className="flex flex-col justify-between bg-pure-white p-6 sm:p-8 lg:p-12">
+      <section className="flex flex-col justify-between bg-surface p-6 sm:p-8 lg:p-12">
         <div className="hidden justify-end lg:flex">
           <Link
             to="/"
-            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-violet transition-colors hover:text-deep-violet-ink"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Welcome</span>
@@ -228,15 +236,15 @@ export function StaffLoginPage() {
 
         <div className="mx-auto w-full max-w-md space-y-6 py-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-hyper-indigo/25 bg-soft-lavender/50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-deep-violet-ink">
-              <LockKeyhole className="h-3 w-3 text-hyper-indigo" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-brand-accent-soft px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+              <LockKeyhole className="h-3 w-3 text-brand-accent-ink" aria-hidden="true" />
               ARGON2ID · HTTPONLY SESSION
             </span>
-            <h1 className="mt-3 font-brand text-3xl font-bold tracking-tight text-deep-violet-ink">
+            <h1 className="mt-3 font-brand text-3xl font-bold tracking-tight text-ink">
               Municipal Staff Sign In
             </h1>
-            <p className="mt-1.5 text-sm text-slate-violet">
-              Sign in with your provisioned municipal staff credentials to access property rolls, GIS intelligence, and Member 2 tax audits.
+            <p className="mt-1.5 text-sm text-ink-muted">
+              Sign in with your provisioned municipal staff credentials to access property rolls, GIS intelligence, and municipal tax audit workflows.
             </p>
           </div>
 
@@ -265,7 +273,7 @@ export function StaffLoginPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="login-identifier"
-                className="block text-sm font-semibold text-deep-violet-ink"
+                className="block text-sm font-semibold text-ink"
               >
                 Username or Staff Email
               </label>
@@ -282,14 +290,14 @@ export function StaffLoginPage() {
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'login-form-error' : undefined}
                 placeholder="username or staff@municipality.gov"
-                className="h-11 border-whisper-lavender bg-frost-grey/60 text-sm"
+                className="h-11 border-edge bg-canvas/70 text-sm text-ink"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="login-password"
-                className="block text-sm font-semibold text-deep-violet-ink"
+                className="block text-sm font-semibold text-ink"
               >
                 Password
               </label>
@@ -307,13 +315,13 @@ export function StaffLoginPage() {
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? 'login-form-error' : undefined}
                   placeholder="Enter staff password"
-                  className="h-11 border-whisper-lavender bg-frost-grey/60 pr-11 text-sm"
+                  className="h-11 border-edge bg-canvas/70 pr-11 text-sm text-ink"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-violet transition-colors hover:bg-soft-lavender/40 hover:text-deep-violet-ink"
+                  className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-brand-accent-soft hover:text-ink"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -326,7 +334,7 @@ export function StaffLoginPage() {
 
             {!rawNext && (
               <div className="space-y-2 pt-1">
-                <span className="block text-sm font-semibold text-deep-violet-ink">
+                <span className="block text-sm font-semibold text-ink">
                   Starting Workspace Module
                 </span>
                 <div
@@ -345,13 +353,13 @@ export function StaffLoginPage() {
                         onClick={() => setDestination(path)}
                         className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
                           active
-                            ? 'border-electric-violet bg-soft-lavender/45 text-deep-violet-ink shadow-xs'
-                            : 'border-whisper-lavender bg-pure-white text-slate-violet hover:bg-frost-grey'
+                            ? 'border-brand-accent bg-brand-accent-soft text-ink shadow-xs'
+                            : 'border-edge bg-surface text-ink-muted hover:bg-canvas'
                         }`}
                       >
                         <Icon
                           className={`h-4 w-4 shrink-0 ${
-                            active ? 'text-electric-violet' : 'text-muted-mist'
+                            active ? 'text-brand-accent-ink' : 'text-ink-muted'
                           }`}
                           aria-hidden="true"
                         />
@@ -367,7 +375,7 @@ export function StaffLoginPage() {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[46px] w-full rounded-xl bg-electric-violet font-semibold text-pure-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-hyper-indigo active:scale-[0.985]"
+                className="min-h-[46px] w-full rounded-xl bg-brand-accent font-semibold text-brand-accent-fg shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-90 active:scale-[0.985]"
               >
                 <span>{submitting ? 'Authenticating Session...' : 'Sign In to Workspace'}</span>
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -375,16 +383,16 @@ export function StaffLoginPage() {
             </div>
           </form>
 
-          <p className="rounded-xl border border-whisper-lavender bg-frost-grey/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-violet">
+          <p className="rounded-xl border border-edge bg-canvas/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-ink-muted">
             Public self-registration is disabled. Initial administrator accounts are provisioned locally via{' '}
-            <code className="font-mono font-semibold text-deep-violet-ink">
+            <code className="font-mono font-semibold text-ink">
               python -m app.cli create-admin
             </code>
             .
           </p>
         </div>
 
-        <p className="text-center font-mono text-[11px] text-muted-mist">
+        <p className="text-center font-mono text-[11px] text-ink-muted">
           Server-Side RBAC · HttpOnly Session + CSRF Protection
         </p>
       </section>

@@ -180,14 +180,14 @@ export function AuditCentrePage() {
   return (
     <AppShell
       title="Audit Intelligence Centre"
-      subtitle="Distinguish automated Member 2 discrepancy flags from separate human assessor verification."
+      subtitle="Distinguish automated engine discrepancy flags from separate human assessor verification."
       headerActions={
         <div className="flex items-center gap-2">
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink"
+            className="h-9 border-edge bg-surface font-semibold text-ink"
           >
             <a href={exportUrl} download>
               <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -198,7 +198,7 @@ export function AuditCentrePage() {
             variant="outline"
             size="sm"
             onClick={() => void loadAudits()}
-            className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink"
+            className="h-9 border-edge bg-surface font-semibold text-ink"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -227,17 +227,17 @@ export function AuditCentrePage() {
               }}
               className={`rounded-2xl border p-4 text-left transition-all ${
                 auditStatus === status
-                  ? 'border-electric-violet bg-soft-lavender/40 shadow-xs'
-                  : 'border-whisper-lavender bg-pure-white hover:bg-frost-grey/60'
+                  ? 'border-brand-accent bg-brand-accent-soft/45 shadow-xs'
+                  : 'border-edge bg-surface hover:bg-canvas/60'
               }`}
             >
               <div className="flex items-center justify-between">
                 <AuditStatusBadge status={status} />
-                <span className="font-brand text-2xl font-bold text-deep-violet-ink">
+                <span className="font-brand text-2xl font-bold text-ink">
                   {data.status_counts[status] ?? 0}
                 </span>
               </div>
-              <div className="mt-2 font-mono text-[11px] text-slate-violet">
+              <div className="mt-2 font-mono text-[11px] text-ink-muted">
                 {status === 'Under-assessed' && summary
                   ? `Potential Add. Tax: ${formatInr(summary.potential_additional_tax, 0)}`
                   : status === 'Matched'
@@ -251,15 +251,15 @@ export function AuditCentrePage() {
         </div>
       )}
 
-      {/* Ward-Wise Audit Analysis + Filters Row (Stitch audit-intelligence-centre.png) */}
+      {/* Ward-Wise Audit Analysis + Filters Row */}
       <div className="mb-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
         {summary && (
-          <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-7">
+          <Card className="border-edge bg-surface shadow-xs xl:col-span-7">
             <CardHeader className="pb-2">
-              <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+              <CardTitle className="font-brand text-base font-bold text-ink">
                 Ward-Wise Audit Discrepancy Analysis
               </CardTitle>
-              <p className="text-xs text-slate-violet">
+              <p className="text-xs text-ink-muted">
                 Under-assessed vs Over-assessed flags per municipal ward (click bar to filter queue)
               </p>
             </CardHeader>
@@ -277,14 +277,14 @@ export function AuditCentrePage() {
                       }
                     }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E4E2F0" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                     <XAxis
                       dataKey="ward_no"
                       tickFormatter={(v) => `W${v}`}
-                      tick={{ fontSize: 10, fill: '#4E4766' }}
+                      tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }}
                     />
-                    <YAxis tick={{ fontSize: 10, fill: '#4E4766' }} width={32} />
-                    <Tooltip labelFormatter={(l) => `Ward ${l}`} />
+                    <YAxis tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} width={32} />
+                    <Tooltip labelFormatter={(l) => `Ward ${l}`} contentStyle={{ borderRadius: '12px', borderColor: 'var(--border)', backgroundColor: 'var(--card)', color: 'var(--foreground)', fontSize: '12px' }} />
                     <Legend wrapperStyle={{ fontSize: '11px' }} />
                     <Bar
                       isAnimationActive={!preferences.reduceMotion}
@@ -309,9 +309,9 @@ export function AuditCentrePage() {
           </Card>
         )}
 
-        <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-5">
+        <Card className="border-edge bg-surface shadow-xs xl:col-span-5">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+            <CardTitle className="font-brand text-base font-bold text-ink">
               Queue Filters
             </CardTitle>
             <button
@@ -324,7 +324,7 @@ export function AuditCentrePage() {
                 setVerificationFilter('all')
                 setPage(1)
               }}
-              className="font-mono text-xs font-bold text-hyper-indigo hover:underline"
+              className="font-mono text-xs font-bold text-brand-accent-ink hover:underline"
             >
               Reset
             </button>
@@ -332,7 +332,7 @@ export function AuditCentrePage() {
           <CardContent className="space-y-3 pt-1">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-mist"
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted"
                 aria-hidden="true"
               />
               <Input
@@ -345,7 +345,7 @@ export function AuditCentrePage() {
                 }}
                 placeholder="Search Property ID, ward, or reason..."
                 aria-label="Search audit queue"
-                className="h-9 border-whisper-lavender bg-frost-grey/60 pl-9 text-xs"
+                className="h-9 border-edge bg-canvas/60 pl-9 text-xs"
               />
             </div>
 
@@ -357,7 +357,7 @@ export function AuditCentrePage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by ward" className="h-9 w-full border-whisper-lavender text-xs">
+                <SelectTrigger aria-label="Filter by ward" className="h-9 w-full border-edge text-xs">
                   <SelectValue placeholder="All Wards" />
                 </SelectTrigger>
                 <SelectContent>
@@ -377,7 +377,7 @@ export function AuditCentrePage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by priority" className="h-9 w-full border-whisper-lavender text-xs">
+                <SelectTrigger aria-label="Filter by priority" className="h-9 w-full border-edge text-xs">
                   <SelectValue placeholder="All Priorities" />
                 </SelectTrigger>
                 <SelectContent>
@@ -399,7 +399,7 @@ export function AuditCentrePage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by engine status" className="h-9 w-full border-whisper-lavender text-xs">
+                <SelectTrigger aria-label="Filter by engine status" className="h-9 w-full border-edge text-xs">
                   <SelectValue placeholder="All Engine Statuses" />
                 </SelectTrigger>
                 <SelectContent>
@@ -418,7 +418,7 @@ export function AuditCentrePage() {
                   setPage(1)
                 }}
               >
-                <SelectTrigger aria-label="Filter by human verification" className="h-9 w-full border-whisper-lavender text-xs">
+                <SelectTrigger aria-label="Filter by human verification" className="h-9 w-full border-edge text-xs">
                   <SelectValue placeholder="All Reviews" />
                 </SelectTrigger>
                 <SelectContent>
@@ -436,13 +436,13 @@ export function AuditCentrePage() {
       </div>
 
       {/* Queue Table */}
-      <Card className="overflow-hidden border-whisper-lavender bg-pure-white shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-whisper-lavender px-5 py-3 text-xs text-slate-violet">
+      <Card className="overflow-hidden border-edge bg-surface shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge px-5 py-3 text-xs text-ink-muted">
           <span>
             Engine findings: <strong>{data?.total ?? 0}</strong> records ·{' '}
             {data?.verification_counts.Verified ?? 0} human verified
           </span>
-          <span className="font-mono text-[11px] font-bold text-hyper-indigo">
+          <span className="font-mono text-[11px] font-bold text-brand-accent-ink">
             Engine audit_status &amp; human verification remain strictly decoupled
           </span>
         </div>
@@ -450,7 +450,7 @@ export function AuditCentrePage() {
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-frost-grey/70">
+              <TableRow className="bg-canvas/70">
                 <TableHead className="px-4 py-3 font-mono text-[11px]">Property</TableHead>
                 <TableHead className="px-4 py-3 font-mono text-[11px]">Engine Audit Status</TableHead>
                 <TableHead className="px-4 py-3 font-mono text-[11px]">Priority</TableHead>
@@ -475,7 +475,7 @@ export function AuditCentrePage() {
 
               {!loading && data?.items.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={8} className="py-10 text-center text-sm text-slate-violet">
+                  <TableCell colSpan={8} className="py-10 text-center text-sm text-ink-muted">
                     No audit findings match your filters.
                   </TableCell>
                 </TableRow>
@@ -483,10 +483,10 @@ export function AuditCentrePage() {
 
               {!loading &&
                 data?.items.map((row) => (
-                  <TableRow key={row.property_id} className="hover:bg-soft-lavender/15">
-                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-electric-violet`}>
+                  <TableRow key={row.property_id} className="hover:bg-brand-accent-soft/20">
+                    <TableCell className={`px-4 ${cellPad} font-mono text-xs font-bold text-brand-accent-ink`}>
                       <div>{row.property_id}</div>
-                      <div className="text-[11px] font-normal text-slate-violet">
+                      <div className="text-[11px] font-normal text-ink-muted">
                         Ward {row.ward_no ?? '—'} · {row.property_type}
                       </div>
                     </TableCell>
@@ -498,17 +498,17 @@ export function AuditCentrePage() {
                     </TableCell>
                     <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs tabular-nums`}>
                       <div>{formatInr(row.recorded_tax)}</div>
-                      <div className="font-semibold text-hyper-indigo">
+                      <div className="font-semibold text-brand-accent-ink">
                         {formatInr(row.estimated_tax)}
                       </div>
                     </TableCell>
                     <TableCell className={`px-4 ${cellPad} text-right font-mono text-xs font-bold tabular-nums`}>
                       <div>{formatSignedInr(row.tax_difference)}</div>
-                      <div className="text-[11px] font-normal text-slate-violet">
+                      <div className="text-[11px] font-normal text-ink-muted">
                         {formatPct(row.discrepancy_percentage, true)}
                       </div>
                     </TableCell>
-                    <TableCell className={`max-w-[240px] px-4 ${cellPad} text-xs text-slate-violet`}>
+                    <TableCell className={`max-w-[240px] px-4 ${cellPad} text-xs text-ink-muted`}>
                       {row.audit_reason}
                     </TableCell>
                     <TableCell className={`px-4 ${cellPad}`}>
@@ -520,7 +520,7 @@ export function AuditCentrePage() {
                         variant="outline"
                         size="sm"
                         onClick={() => openVerificationDrawer(row)}
-                        className="h-8 border-whisper-lavender text-xs font-semibold"
+                        className="h-8 border-edge text-xs font-semibold"
                       >
                         <FilePenLine className="mr-1 h-3.5 w-3.5" />
                         {canVerifyFindings ? 'Verify' : 'Inspect'}
@@ -533,8 +533,8 @@ export function AuditCentrePage() {
         </div>
 
         {data && data.total_pages > 1 && (
-          <div className="flex items-center justify-between border-t border-whisper-lavender px-5 py-3 text-xs">
-            <span className="font-mono text-slate-violet">
+          <div className="flex items-center justify-between border-t border-edge px-5 py-3 text-xs">
+            <span className="font-mono text-ink-muted">
               Page {data.page} of {data.total_pages}
             </span>
             <div className="flex gap-2">
@@ -561,33 +561,33 @@ export function AuditCentrePage() {
 
       {/* Human Verification Drawer */}
       <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent className="w-full overflow-y-auto border-whisper-lavender bg-pure-white sm:max-w-md">
-          <SheetHeader className="border-b border-whisper-lavender pb-4">
-            <SheetTitle className="font-brand text-xl font-bold text-deep-violet-ink">
+        <SheetContent className="w-full overflow-y-auto border-edge bg-surface sm:max-w-md">
+          <SheetHeader className="border-b border-edge pb-4">
+            <SheetTitle className="font-brand text-xl font-bold text-ink">
               Assessor Verification · {activeRow?.property_id}
             </SheetTitle>
-            <SheetDescription className="text-xs text-slate-violet">
-              Record field verification status and inspection notes without altering Member 2&apos;s automated audit finding.
+            <SheetDescription className="text-xs text-ink-muted">
+              Record field verification status and inspection notes without altering the automated engine audit finding.
             </SheetDescription>
           </SheetHeader>
 
           {activeRow && (
             <div className="space-y-4 p-4 text-xs">
-              <div className="rounded-xl border border-whisper-lavender bg-frost-grey/70 p-3.5 space-y-2">
-                <div className="font-mono text-[11px] font-bold uppercase text-slate-violet">
+              <div className="rounded-xl border border-edge bg-canvas/70 p-3.5 space-y-2">
+                <div className="font-mono text-[11px] font-bold uppercase text-ink-muted">
                   Automated Engine Finding (Read-only)
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <AuditStatusBadge status={activeRow.audit_status} />
                   <AuditPriorityBadge priority={activeRow.audit_priority} />
                 </div>
-                <p className="text-deep-violet-ink">{activeRow.audit_reason}</p>
+                <p className="text-ink">{activeRow.audit_reason}</p>
               </div>
 
               <div>
                 <label
                   htmlFor="human-verification-status"
-                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-deep-violet-ink"
+                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-ink"
                 >
                   Human Verification Status
                 </label>
@@ -596,7 +596,7 @@ export function AuditCentrePage() {
                   value={nextVerification}
                   onValueChange={(v) => setNextVerification(v as VerificationStatus)}
                 >
-                  <SelectTrigger id="human-verification-status" className="h-10 w-full border-whisper-lavender">
+                  <SelectTrigger id="human-verification-status" className="h-10 w-full border-edge">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -612,7 +612,7 @@ export function AuditCentrePage() {
               <div>
                 <label
                   htmlFor="assessor-notes-input"
-                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-deep-violet-ink"
+                  className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-ink"
                 >
                   Assessor Field Notes
                 </label>
@@ -623,7 +623,7 @@ export function AuditCentrePage() {
                   value={assessorNotes}
                   onChange={(e) => setAssessorNotes(e.target.value)}
                   placeholder="Enter physical inspection remarks, built-up measurement notes, or appeal context..."
-                  className="w-full rounded-xl border border-whisper-lavender bg-pure-white p-3 text-xs text-deep-violet-ink focus:border-hyper-indigo focus:outline-none disabled:bg-frost-grey disabled:text-slate-violet"
+                  className="w-full rounded-xl border border-edge bg-surface p-3 text-xs text-ink focus:border-brand-accent focus:outline-none disabled:bg-canvas disabled:text-ink-muted"
                 />
               </div>
 
@@ -632,7 +632,7 @@ export function AuditCentrePage() {
                   type="button"
                   disabled={saving}
                   onClick={() => void handleSaveVerification()}
-                  className="w-full bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+                  className="w-full bg-brand-accent font-semibold text-brand-accent-fg hover:opacity-90"
                 >
                   <CheckCircle2 className="mr-1.5 h-4 w-4" />
                   {saving ? 'Saving Verification...' : 'Save Human Verification'}
@@ -647,7 +647,7 @@ export function AuditCentrePage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="w-full border-whisper-lavender text-deep-violet-ink"
+                  className="w-full border-edge text-ink"
                 >
                   <Link
                     to={`/app/gis?property=${encodeURIComponent(activeRow.property_id)}`}

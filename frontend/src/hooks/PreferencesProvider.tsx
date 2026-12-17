@@ -2,53 +2,86 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import {
   DEFAULT_PREFERENCES,
+  PREFS_STORAGE_KEY,
   PreferencesContext,
+  SESSION_ASSESSOR_KEY,
+  readInitialPreferences,
   type PreferencesContextValue,
   type UserPreferences,
 } from '@/hooks/usePreferences'
-
-const STORAGE_KEY = 'civic_atlas_preferences_v1'
-const SESSION_ASSESSOR_KEY = 'civic_atlas_demo_assessor'
-
-function readInitialPreferences(): UserPreferences {
-  let base = { ...DEFAULT_PREFERENCES }
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      base = { ...base, ...JSON.parse(saved) }
-    }
-    const sessionLabel = window.sessionStorage.getItem(SESSION_ASSESSOR_KEY)
-    if (sessionLabel && sessionLabel.trim()) {
-      base.assessorLabel = sessionLabel.trim()
-    }
-  } catch {
-    // ignore storage errors cleanly
-  }
-  return base
-}
+import {
+  DEFAULT_THEME_STATE,
+  applyThemeToDocument,
+  resolveEffectiveDark,
+} from '@/lib/themes'
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<UserPreferences>(readInitialPreferences)
+  const [systemDarkTick, setSystemDarkTick] = useState(0)
 
   useEffect(() => {
+    applyThemeToDocument(preferences.theme)
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences))
+      window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(preferences))
       if (preferences.assessorLabel.trim()) {
         window.sessionStorage.setItem(SESSION_ASSESSOR_KEY, preferences.assessorLabel.trim())
       }
     } catch {
       // ignore storage errors cleanly
     }
-  }, [preferences])
+  }, [preferences, systemDarkTick])
+
+  useEffect(() => {
+    if (preferences.theme.mode !== 'system' || typeof window.matchMedia !== 'function') {
+      return
+    }
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => setSystemDarkTick((t) => t + 1)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [preferences.theme.mode])
+
+  const effectiveDark = useMemo(() => {
+    void systemDarkTick
+    return resolveEffectiveDark(preferences.theme.mode)
+  }, [preferences.theme.mode, systemDarkTick])
 
   const value = useMemo<PreferencesContextValue>(
     () => ({
       preferences,
+      effectiveDark,
       updatePreferences: (patch) =>
         setPreferences((prev) => ({ ...prev, ...patch })),
-      resetPreferences: () => setPreferences(DEFAULT_PREFERENCES),
+      updateTheme: (patch) =>
+        setPreferences((prev) => ({
+          ...prev,
+          theme: {
+            ...prev.theme,
+            ...patch,
+            customColors: {
+              ...prev.theme.customColors,
+              ...(patch.customColors ?? {}),
+            },
+          },
+        })),
+      resetPreferences: () =>
+        setPreferences({
+          ...DEFAULT_PREFERENCES,
+          theme: {
+            ...DEFAULT_THEME_STATE,
+            customColors: { ...DEFAULT_THEME_STATE.customColors },
+          },
+        }),
+      resetTheme: () =>
+        setPreferences((prev) => ({
+          ...prev,
+          theme: {
+            ...DEFAULT_THEME_STATE,
+            customColors: { ...DEFAULT_THEME_STATE.customColors },
+          },
+        })),
     }),
-    [preferences]
+    [preferences, effectiveDark]
   )
 
   return (

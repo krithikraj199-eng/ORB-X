@@ -41,10 +41,10 @@ Executed cleanly on `C:\Users\Asus\AppData\Local\Temp\civic_atlas_fresh_release_
 
 | Check | Result | Timing / Scope |
 | :--- | :---: | :--- |
-| `pytest -v` (`backend/tests`) | **`30 passed, 0 failed`** | `26.86 s` (`1` Starlette `httpx2` warning) |
-| Member 2 V2 unit tests (`unittest`) | **`29 passed, 0 failed`** | `0.259 s` (`final_reference/` 7/7 also `0.054 s`) |
-| `tsc -b && vite build` | **`0` errors, `0` chunk warnings** | `1.94 s` (`index-D8ZcN91y.js` = `351.22 kB`) |
-| `oxlint` (`npm run lint`) | **`0` errors** (`2` shadcn warnings) | `40` files in `164 ms` |
+| `pytest -v` (`backend/tests`) | **`30 passed, 0 failed`** | `23.12 s` (`1` Starlette `httpx2` warning) |
+| Member 2 V2 unit tests (`unittest`) | **`29 passed, 0 failed`** | `0.219 s` (`final_reference` `7/7` also passed) |
+| `tsc -b && vite build` | **`0` errors, `0` chunk warnings** | `1.37 s` (`index-BP2lnazP.js` = `362.23 kB` / `119.64 kB` gzip) |
+| `oxlint` (`npm run lint`) | **`0` errors** (`2` shadcn warnings) | `42` files in `120 ms` |
 | `pip-audit --local` | **`0` vulnerabilities** | Active `.venv` packages |
 | `npm audit --json` | **`0` vulnerabilities** | `393` prod, `42` dev, `86` optional |
 | Fresh Clean-Directory Install & Restart | **PASS (`0` errors)** | `3m 56s` (`fresh_install_verify.py`) |
@@ -56,7 +56,8 @@ Executed cleanly on `C:\Users\Asus\AppData\Local\Temp\civic_atlas_fresh_release_
 1. Provision HTTPS/TLS and set `CIVIC_ATLAS_COOKIE_SECURE=true` + exact `CIVIC_ATLAS_CORS_ORIGINS=https://<your-domain>`.
 2. Mount persistent volume at `/data` (`CIVIC_ATLAS_DATABASE_URL=sqlite:////data/civic_atlas.db`) — never use ephemeral container storage or multi-worker Uvicorn with SQLite (switch to PostgreSQL before `--workers > 1`).
 3. Verify `docker build` / `docker compose up --build` in an environment with Docker Engine installed before pushing images to a registry.
-4. *(Academic/Governance Note)* Dataset and `TAX_CONFIG` rates remain synthetic demonstration inputs without official parcel polygons; local `activity_logs` are not cryptographically signed.
+4. *(Visual Approval Gate)* All 11 Obsidian & Copper `docs/screenshots/*.png`, 3 Welcome WebP previews, and 2 high-resolution visual review contact sheets are generated and awaiting user approval before committing theme polish changes and tagging `v1.0.0-rc.1` / `v1.0.0`.
+5. *(Academic/Governance Note)* Dataset and `TAX_CONFIG` rates remain synthetic demonstration inputs without official parcel polygons; local `activity_logs` are not cryptographically signed.
 
 ---
 

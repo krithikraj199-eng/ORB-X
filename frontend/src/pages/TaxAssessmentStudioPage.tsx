@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/table'
 import {
   formatDepreciationDecimalAsPct,
+  formatEngineLabel,
   formatInr,
   formatNumber,
   formatPct,
@@ -117,7 +118,7 @@ export function TaxAssessmentStudioPage() {
         }
       }
     } catch {
-      setError('Failed to execute Member 2 assessment engine run.')
+      setError('Failed to execute tax assessment engine run.')
     } finally {
       setRunning(false)
     }
@@ -126,11 +127,11 @@ export function TaxAssessmentStudioPage() {
   return (
     <AppShell
       title="Tax Assessment Studio"
-      subtitle="Live calculation breakdown & run execution powered directly by Member 2's Python tax engine (TAX_CONFIG)."
+      subtitle="Calculation breakdown & run execution powered by Assessment Engine v2.0 (hypothetical academic tax rates)."
       headerActions={
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-xl border border-whisper-lavender bg-pure-white px-2.5 py-1">
-            <label htmlFor="studio-tolerance-input" className="font-mono text-[10px] font-bold uppercase text-slate-violet">
+          <div className="flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-2.5 py-1">
+            <label htmlFor="studio-tolerance-input" className="font-mono text-[10px] font-bold uppercase text-ink-muted">
               Tol %
             </label>
             <Input
@@ -150,12 +151,12 @@ export function TaxAssessmentStudioPage() {
             disabled={running || !canExecuteAssessment}
             title={
               canExecuteAssessment
-                ? 'Execute Member 2 assessment engine'
+                ? 'Run Assessment Engine v2.0 recalculation'
                 : 'Read-only access (Auditor / Viewer role cannot execute assessments)'
             }
             onClick={() => void handleRunAssessment()}
             size="sm"
-            className="h-9 bg-electric-violet px-4 font-semibold text-pure-white hover:bg-hyper-indigo disabled:opacity-50"
+            className="h-9 bg-brand-accent px-4 font-semibold text-brand-accent-fg hover:opacity-90 disabled:opacity-50"
           >
             <Play className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             {!canExecuteAssessment
@@ -168,7 +169,7 @@ export function TaxAssessmentStudioPage() {
             variant="outline"
             size="sm"
             onClick={() => void loadResults()}
-            className="h-9 border-whisper-lavender bg-pure-white font-semibold text-deep-violet-ink"
+            className="h-9 border-edge bg-surface font-semibold text-ink"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -195,32 +196,32 @@ export function TaxAssessmentStudioPage() {
             {/* Selected Parcel 3-Card Financial Comparison (Stitch tax-assessment-studio.png) */}
             {focusedParcel && (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-whisper-lavender bg-pure-white px-5 py-3.5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-edge bg-surface px-5 py-3.5 shadow-xs">
                   <div className="flex flex-wrap items-center gap-4 text-xs">
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase text-slate-violet">
+                      <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                         Selected Parcel
                       </span>
-                      <div className="font-mono text-base font-bold text-electric-violet">
+                      <div className="font-mono text-base font-bold text-brand-accent-ink">
                         {focusedParcel.property_id}
                       </div>
                     </div>
-                    <div className="h-7 w-px bg-whisper-lavender" />
+                    <div className="h-7 w-px bg-edge" />
                     <div>
-                      <span className="font-mono text-[10px] uppercase text-slate-violet">Ward</span>
-                      <div className="font-semibold text-deep-violet-ink">
+                      <span className="font-mono text-[10px] uppercase text-ink-muted">Ward</span>
+                      <div className="font-semibold text-ink">
                         Ward {focusedParcel.ward_no ?? '—'}
                       </div>
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] uppercase text-slate-violet">Category</span>
-                      <div className="font-semibold text-deep-violet-ink">
+                      <span className="font-mono text-[10px] uppercase text-ink-muted">Category</span>
+                      <div className="font-semibold text-ink">
                         {focusedParcel.property_type ?? '—'} ({focusedParcel.construction_type ?? '—'})
                       </div>
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] uppercase text-slate-violet">Built-Up Area</span>
-                      <div className="font-mono font-bold text-deep-violet-ink">
+                      <span className="font-mono text-[10px] uppercase text-ink-muted">Built-Up Area</span>
+                      <div className="font-mono font-bold text-ink">
                         {formatNumber(focusedParcel.built_up_area_sqft)} sqft
                       </div>
                     </div>
@@ -232,48 +233,48 @@ export function TaxAssessmentStudioPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+                  <Card className="border-edge bg-surface shadow-xs">
                     <CardContent className="p-5">
-                      <div className="text-xs font-semibold text-slate-violet">
+                      <div className="text-xs font-semibold text-ink-muted">
                         Recorded Property Tax
                       </div>
-                      <div className="mt-2 font-mono text-3xl font-bold text-deep-violet-ink">
+                      <div className="mt-2 font-mono text-3xl font-bold text-ink">
                         {formatInr(focusedParcel.recorded_tax)}
                       </div>
-                      <div className="mt-1 text-xs text-slate-violet">
+                      <div className="mt-1 text-xs text-ink-muted">
                         Municipal roll · Assessment Year {focusedParcel.assessment_year ?? 2026}
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card className="border-whisper-lavender bg-pure-white shadow-xs">
+                  <Card className="border-edge bg-surface shadow-xs">
                     <CardContent className="p-5">
-                      <div className="text-xs font-semibold text-slate-violet">
+                      <div className="text-xs font-semibold text-ink-muted">
                         Estimated Property Tax
                       </div>
-                      <div className="mt-2 font-mono text-3xl font-bold text-electric-violet">
+                      <div className="mt-2 font-mono text-3xl font-bold text-brand-accent-ink">
                         {formatInr(focusedParcel.estimated_tax)}
                       </div>
-                      <div className="mt-1 text-xs text-slate-violet">
-                        Member 2 Python output · {data.latest_run?.engine_version ?? 'member2_live'}
+                      <div className="mt-1 text-xs text-ink-muted">
+                        Server output · {formatEngineLabel(data.latest_run?.engine_version)}
                       </div>
                     </CardContent>
                   </Card>
 
                   <Card className="border-[#E11D48]/25 bg-gradient-to-br from-pure-white to-[#FFE4E6]/35 shadow-xs">
                     <CardContent className="p-5">
-                      <div className="text-xs font-semibold text-[#9F1239]">
+                      <div className="text-xs font-semibold text-status-flagged-ink">
                         Tax Difference
                       </div>
                       <div className="mt-2 flex items-baseline gap-2.5">
-                        <span className="font-mono text-3xl font-bold text-[#BE123C]">
+                        <span className="font-mono text-3xl font-bold text-status-flagged-ink">
                           {formatSignedInr(focusedParcel.tax_difference)}
                         </span>
-                        <span className="rounded-full bg-[#E11D48] px-2 py-0.5 font-mono text-[11px] font-bold text-pure-white">
+                        <span className="rounded-full bg-status-flagged px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                           {formatPct(focusedParcel.discrepancy_percentage, true)}
                         </span>
                       </div>
-                      <div className="mt-1 text-xs text-slate-violet">
+                      <div className="mt-1 text-xs text-ink-muted">
                         {focusedParcel.audit_reason}
                       </div>
                     </CardContent>
@@ -282,31 +283,31 @@ export function TaxAssessmentStudioPage() {
 
                 {/* Calculation Breakdown Ledger + Assessment Methodology Card */}
                 <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-                  <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-8">
+                  <Card className="border-edge bg-surface shadow-xs xl:col-span-8">
                     <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-deep-violet-ink">
-                        <Calculator className="h-4 w-4 text-hyper-indigo" />
+                      <CardTitle className="flex items-center gap-2 font-brand text-base font-bold text-ink">
+                        <Calculator className="h-4 w-4 text-brand-accent-ink" />
                         Calculation Breakdown ({focusedParcel.property_id})
                       </CardTitle>
-                      <p className="text-xs text-slate-violet">
-                        Engine-supplied parameters from backend Member 2 contract (no frontend tax calculation).
+                      <p className="text-xs text-ink-muted">
+                        Authoritative calculation factors returned by Assessment Engine v2.0 (computed server-side).
                       </p>
                     </CardHeader>
                     <CardContent className="overflow-x-auto pt-2">
                       <table className="w-full text-left text-xs">
                         <thead>
-                          <tr className="border-b border-whisper-lavender font-mono text-[11px] uppercase text-slate-violet">
+                          <tr className="border-b border-edge font-mono text-[11px] uppercase text-ink-muted">
                             <th className="py-2 pr-4">Factor / Parameter</th>
                             <th className="py-2 px-3">Source</th>
                             <th className="py-2 pl-3 text-right">Engine Value</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-whisper-lavender/60">
+                        <tbody className="divide-y divide-edge/60">
                           <tr>
-                            <td className="py-2.5 pr-4 font-medium text-deep-violet-ink">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               Built-Up Area (Tax Calculation Basis)
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-slate-violet">
+                            <td className="py-2.5 px-3 font-mono text-[11px] text-ink-muted">
                               Parcel Input
                             </td>
                             <td className="py-2.5 pl-3 text-right font-mono font-bold">
@@ -314,11 +315,11 @@ export function TaxAssessmentStudioPage() {
                             </td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 pr-4 font-medium text-deep-violet-ink">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               Category Base Rate ({focusedParcel.property_type})
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-hyper-indigo">
-                              TAX_CONFIG Output
+                            <td className="py-2.5 px-3 font-mono text-[11px] text-brand-accent-ink">
+                              Engine Parameter
                             </td>
                             <td className="py-2.5 pl-3 text-right font-mono font-bold">
                               {focusedParcel.tax_rate !== null
@@ -327,11 +328,11 @@ export function TaxAssessmentStudioPage() {
                             </td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 pr-4 font-medium text-deep-violet-ink">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               Construction Multiplier ({focusedParcel.construction_type})
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-hyper-indigo">
-                              TAX_CONFIG Output
+                            <td className="py-2.5 px-3 font-mono text-[11px] text-brand-accent-ink">
+                              Engine Parameter
                             </td>
                             <td className="py-2.5 pl-3 text-right font-mono font-bold">
                               {focusedParcel.construction_multiplier !== null
@@ -340,25 +341,25 @@ export function TaxAssessmentStudioPage() {
                             </td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 pr-4 font-medium text-deep-violet-ink">
+                            <td className="py-2.5 pr-4 font-medium text-ink">
                               Age Depreciation ({focusedParcel.building_age ?? '—'} yrs, capped at{' '}
                               {formatDepreciationDecimalAsPct(data.tax_config.maximum_depreciation)})
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-hyper-indigo">
+                            <td className="py-2.5 px-3 font-mono text-[11px] text-brand-accent-ink">
                               Engine Output
                             </td>
                             <td className="py-2.5 pl-3 text-right font-mono font-bold">
                               −{formatDepreciationDecimalAsPct(focusedParcel.depreciation_percentage)}
                             </td>
                           </tr>
-                          <tr className="bg-soft-lavender/20">
-                            <td className="py-3 pr-4 font-bold text-deep-violet-ink">
+                          <tr className="bg-brand-accent-soft/30">
+                            <td className="py-3 pr-4 font-bold text-ink">
                               Final Estimated Tax
                             </td>
-                            <td className="py-3 px-3 font-mono text-[11px] font-bold text-electric-violet">
-                              calculate_tax()
+                            <td className="py-3 px-3 font-mono text-[11px] font-bold text-brand-accent-ink">
+                              Assessment Engine v2.0
                             </td>
-                            <td className="py-3 pl-3 text-right font-mono text-sm font-bold text-electric-violet">
+                            <td className="py-3 pl-3 text-right font-mono text-sm font-bold text-brand-accent-ink">
                               {formatInr(focusedParcel.estimated_tax)}
                             </td>
                           </tr>
@@ -367,34 +368,34 @@ export function TaxAssessmentStudioPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-whisper-lavender bg-pure-white shadow-xs xl:col-span-4">
+                  <Card className="border-edge bg-surface shadow-xs xl:col-span-4">
                     <CardHeader className="pb-2">
-                      <CardTitle className="font-brand text-base font-bold text-deep-violet-ink">
+                      <CardTitle className="font-brand text-base font-bold text-ink">
                         Assessment Methodology &amp; Run Metadata
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3 pt-2 text-xs">
-                      <div className="rounded-xl border border-whisper-lavender bg-frost-grey/60 p-3 space-y-1.5">
+                      <div className="rounded-xl border border-edge bg-canvas/60 p-3 space-y-1.5">
                         <div className="flex justify-between">
-                          <span className="text-slate-violet">Run ID</span>
-                          <span className="font-mono font-bold text-deep-violet-ink">
+                          <span className="text-ink-muted">Run ID</span>
+                          <span className="font-mono font-bold text-ink">
                             {data.latest_run?.run_id ?? '—'}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-violet">Methodology</span>
-                          <span className="font-mono font-semibold text-deep-violet-ink">
+                          <span className="text-ink-muted">Methodology</span>
+                          <span className="font-mono font-semibold text-ink">
                             {data.latest_run?.methodology_version ?? '2026.1-tn-demo'}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-violet">Tolerance</span>
-                          <span className="font-mono font-bold text-hyper-indigo">
+                          <span className="text-ink-muted">Tolerance</span>
+                          <span className="font-mono font-bold text-brand-accent-ink">
                             ±{data.latest_run?.tolerance_percentage ?? 5}%
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-violet">Annual / Max Dep.</span>
+                          <span className="text-ink-muted">Annual / Max Dep.</span>
                           <span className="font-mono font-semibold">
                             {formatDepreciationDecimalAsPct(data.tax_config.annual_depreciation)} /{' '}
                             {formatDepreciationDecimalAsPct(data.tax_config.maximum_depreciation)}
@@ -405,7 +406,7 @@ export function TaxAssessmentStudioPage() {
                       <div className="space-y-2 pt-1">
                         <Button
                           asChild
-                          className="w-full bg-electric-violet font-semibold text-pure-white hover:bg-hyper-indigo"
+                          className="w-full bg-brand-accent font-semibold text-brand-accent-fg hover:opacity-90"
                         >
                           <Link
                             to={`/app/audit?search=${encodeURIComponent(focusedParcel.property_id)}`}
@@ -418,7 +419,7 @@ export function TaxAssessmentStudioPage() {
                         <Button
                           asChild
                           variant="outline"
-                          className="w-full border-whisper-lavender text-deep-violet-ink"
+                          className="w-full border-edge text-ink"
                         >
                           <Link
                             to={`/app/gis?property=${encodeURIComponent(focusedParcel.property_id)}`}
@@ -434,17 +435,17 @@ export function TaxAssessmentStudioPage() {
             )}
 
             {/* Roll Calculation Table (Click any parcel to inspect above) */}
-            <Card className="overflow-hidden border-whisper-lavender bg-pure-white shadow-xs">
-              <div className="flex items-center justify-between border-b border-whisper-lavender px-5 py-3.5 text-xs">
-                <span className="font-semibold text-deep-violet-ink">
+            <Card className="overflow-hidden border-edge bg-surface shadow-xs">
+              <div className="flex items-center justify-between border-b border-edge px-5 py-3.5 text-xs">
+                <span className="font-semibold text-ink">
                   Property-Level Formula Roll (Click any row to inspect calculation breakdown above)
                 </span>
-                <span className="font-mono text-slate-violet">{data.total} records</span>
+                <span className="font-mono text-ink-muted">{data.total} records</span>
               </div>
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-frost-grey/70">
+                    <TableRow className="bg-canvas/70">
                       <TableHead className="px-4 py-3 font-mono text-[11px]">Property ID</TableHead>
                       <TableHead className="px-4 py-3 font-mono text-[11px]">Type / Const.</TableHead>
                       <TableHead className="px-4 py-3 text-right font-mono text-[11px]">Built-Up</TableHead>
@@ -464,13 +465,13 @@ export function TaxAssessmentStudioPage() {
                           key={item.property_id}
                           onClick={() => setFocusedParcel(item)}
                           className={`cursor-pointer transition-colors ${
-                            isFocused ? 'bg-soft-lavender/30' : 'hover:bg-frost-grey/60'
+                            isFocused ? 'bg-brand-accent-soft/40' : 'hover:bg-canvas/60'
                           }`}
                         >
-                          <TableCell className="px-4 py-3 font-mono text-xs font-bold text-electric-violet">
+                          <TableCell className="px-4 py-3 font-mono text-xs font-bold text-brand-accent-ink">
                             {item.property_id}
                           </TableCell>
-                          <TableCell className="px-4 py-3 text-xs text-slate-violet">
+                          <TableCell className="px-4 py-3 text-xs text-ink-muted">
                             {item.property_type} · {item.construction_type}
                           </TableCell>
                           <TableCell className="px-4 py-3 text-right font-mono text-xs">
@@ -487,12 +488,12 @@ export function TaxAssessmentStudioPage() {
                           <TableCell className="px-4 py-3 text-right font-mono text-xs">
                             {formatInr(item.recorded_tax)}
                           </TableCell>
-                          <TableCell className="px-4 py-3 text-right font-mono text-xs font-semibold text-hyper-indigo">
+                          <TableCell className="px-4 py-3 text-right font-mono text-xs font-semibold text-brand-accent-ink">
                             {formatInr(item.estimated_tax)}
                           </TableCell>
                           <TableCell className="px-4 py-3 text-right font-mono text-xs font-bold">
                             <div>{formatSignedInr(item.tax_difference)}</div>
-                            <div className="text-[11px] font-normal text-slate-violet">
+                            <div className="text-[11px] font-normal text-ink-muted">
                               {formatPct(item.discrepancy_percentage, true)}
                             </div>
                           </TableCell>
@@ -509,8 +510,8 @@ export function TaxAssessmentStudioPage() {
                 </Table>
               </div>
               {data.total_pages > 1 && (
-                <div className="flex items-center justify-between border-t border-whisper-lavender px-5 py-3 text-xs">
-                  <span className="font-mono text-slate-violet">
+                <div className="flex items-center justify-between border-t border-edge px-5 py-3 text-xs">
+                  <span className="font-mono text-ink-muted">
                     Page {data.page} of {data.total_pages}
                   </span>
                   <div className="flex gap-2">

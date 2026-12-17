@@ -5,11 +5,12 @@
 
 | Category | Requirement | Status | Reference / Evidence |
 | :--- | :--- | :---: | :--- |
-| **Core Tests** | Backend pytest regression + V2 cutover + rollback + production SPA/headers | **PASS (`30/30`)** | [INTEGRATION_TEST_REPORT.md](INTEGRATION_TEST_REPORT.md) |
-| **Member 2 V2 Suite** | Supplied V2 `unittest` suite (`test_engine.py`) | **PASS (`29/29`)** | [MEMBER2_V2_INTEGRATION_REPORT.md](MEMBER2_V2_INTEGRATION_REPORT.md) |
+| **Core Tests** | Backend pytest regression + V2 cutover + rollback + production SPA/headers | **PASS (`30/30`)** | `23.12 s` ([INTEGRATION_TEST_REPORT.md](INTEGRATION_TEST_REPORT.md)) |
+| **Member 2 V2 Suite** | Supplied V2 `unittest` suite (`test_engine.py`) | **PASS (`29/29`)** | `0.219 s` ([MEMBER2_V2_INTEGRATION_REPORT.md](MEMBER2_V2_INTEGRATION_REPORT.md)) |
 | **Fresh Clean Install** | Clean-dir export (`186` files) -> `pip install`, `npm ci`, CLI admin, single-origin 9-screen Playwright & restart DB persistence | **PASS (`3m 56s`)** | [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) |
-| **TypeScript / Build** | `tsc -b && vite build` zero errors, zero chunk warnings | **PASS (`1.94 s`)** | `index-D8ZcN91y.js` (`351.22 kB`) |
-| **Lint Quality** | `oxlint` zero errors | **PASS (`0` errors, `2` shadcn defaults)** | `40` files scanned (`164 ms`) |
+| **TypeScript / Build** | `tsc -b && vite build` zero errors, zero chunk warnings | **PASS (`1.37 s`)** | `index-BP2lnazP.js` (`362.23 kB` / `119.64 kB` gzip) |
+| **Lint Quality** | `oxlint` zero errors | **PASS (`0` errors, `2` shadcn defaults)** | `42` files scanned (`120 ms`) |
+| **Visual & Theme System** | Obsidian & Copper default + Dark mode + Theme Studio (6 presets, WCAG AA check, JSON import/export, refreshed WebPs & GitHub screenshots) | **PASS (Pending final user approval)** | [OBSIDIAN_COPPER_DESIGN_REPORT.md](OBSIDIAN_COPPER_DESIGN_REPORT.md) |
 | **Container Spec** | Multi-stage `Dockerfile`, `.dockerignore`, `compose.yaml` (static review; `docker` CLI absent on host) | **READY (Unbuilt locally)** | [Dockerfile](Dockerfile), [compose.yaml](compose.yaml) |
 | **Security Architecture** | Argon2id, `HttpOnly` sessions, CSRF, RBAC, rate limit, CLI provisioning | **PASS** | [SECURITY_ARCHITECTURE.md](file:///d:/PROJECTS/member%201%20seeemiii/SECURITY_ARCHITECTURE.md) |
 | **Cross-Site & Redirects** | Pre-auth login Origin/`Sec-Fetch-Site` check + strict `/app/*` redirect | **PASS** | [auth.py](file:///d:/PROJECTS/member%201%20seeemiii/backend/app/api/auth.py) |

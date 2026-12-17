@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom'
 
 import heroSculptureWebp from '@/assets/civic-sculpture-hero.webp'
+import obsidianSculptureWebp from '@/assets/civic-sculpture-obsidian.webp'
 import gisPreviewWebp from '@/assets/previews/gis-preview.webp'
 import overviewPreviewWebp from '@/assets/previews/overview-preview.webp'
 import propertiesPreviewWebp from '@/assets/previews/properties-preview.webp'
@@ -21,7 +22,8 @@ import { HeroIsometricCity } from '@/components/artwork/HeroIsometricCity'
 import { SpatialAuditPreviewCard } from '@/components/artwork/SpatialAuditPreviewCard'
 import { CivicAtlasLogo } from '@/components/brand/CivicAtlasLogo'
 import { Button } from '@/components/ui/button'
-import { formatNumber } from '@/lib/formatters'
+import { usePreferences } from '@/hooks/usePreferences'
+import { formatEngineLabel, formatNumber } from '@/lib/formatters'
 import { fetchHealth } from '@/services/api'
 import type { HealthResponse } from '@/types/property'
 
@@ -51,8 +53,8 @@ const CAPABILITIES: CapabilityItem[] = [
     title: 'Property Assessment',
     shortLabel: 'Assessment Studio',
     description:
-      'Live execution of Member 2 Python tax rules applying base property rates, construction multipliers, and capped age depreciation strictly on built_up_area_sqft.',
-    badge: 'TAX_CONFIG Live Engine',
+      'Server-side tax estimation applying category base rates, construction multipliers, and capped age depreciation strictly on built-up area (sqft).',
+    badge: 'Assessment Engine v2.0',
     route: '/app/assessments',
   },
   {
@@ -70,7 +72,7 @@ const CAPABILITIES: CapabilityItem[] = [
     shortLabel: 'CSV Ingestion',
     description:
       'Dry-run CSV schema validation, duplicate property_id detection, numeric coercion checks, invalid-coordinate quarantine, and transactional SQLite ingestion.',
-    badge: 'preprocess_data Guard',
+    badge: 'Schema & GIS Guard',
     route: '/app/data',
   },
 ]
@@ -127,7 +129,7 @@ const PREVIEW_TABS: Array<{
     callouts: [
       {
         title: 'COORDINATE HYGIENE',
-        body: 'Validates latitude/longitude bounds in Member 2 preprocess_data so invalid coordinates never distort map plots.',
+        body: 'Validates latitude and longitude coordinates during dataset preprocessing so invalid spatial records never distort map plots.',
       },
       {
         title: 'SEMANTIC MARKERS & HALOS',
@@ -144,7 +146,7 @@ const PREVIEW_TABS: Array<{
     callouts: [
       {
         title: 'WARD TELEMETRY',
-        body: 'Compares recorded roll totals vs Member 2 estimated taxes across all 20 municipal wards using Recharts visualizations.',
+        body: 'Compares recorded roll totals against calculated tax estimates across all 20 municipal wards using Recharts visualizations.',
       },
       {
         title: 'TRANSPARENT COVERAGE',
@@ -324,33 +326,49 @@ export function WelcomePage() {
 
   const selectedPreview =
     PREVIEW_TABS.find((t) => t.id === activePreview) ?? PREVIEW_TABS[0]
+  const { preferences } = usePreferences()
+  const activePreset = preferences.theme.presetId
+  const activeSculptureImg =
+    !preferences.theme.useCustomColors && activePreset === 'electric-violet'
+      ? heroSculptureWebp
+      : !preferences.theme.useCustomColors && activePreset === 'obsidian-copper'
+        ? obsidianSculptureWebp
+        : null
 
   return (
-    <div ref={rootRef} className="min-h-dvh overflow-x-hidden bg-pure-white text-deep-violet-ink">
+    <div ref={rootRef} className="min-h-dvh overflow-x-hidden bg-surface text-ink">
       {/* =================================================================== */}
-      {/* 1. FULL-BLEED ELECTRIC VIOLET EDITORIAL HERO                        */}
+      {/* 1. FULL-BLEED OBSIDIAN & COPPER ARCHITECTURAL HERO                  */}
       {/* =================================================================== */}
-      <section className="relative bg-electric-violet bg-cadastral-grid text-pure-white">
+      <section className="relative overflow-hidden hero-gradient text-[var(--ca-hero-fg)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cadastral-grid"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, var(--ca-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--ca-grid-line) 1px, transparent 1px)',
+          }}
+        />
         {/* Top Minimal Editorial Header */}
         <header className="relative z-20 mx-auto flex w-full max-w-[1380px] items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
           <Link to="/" aria-label="CIVIC ATLAS Home" className="shrink-0">
-            <CivicAtlasLogo variant="on-violet" />
+            <CivicAtlasLogo variant="on-hero" />
           </Link>
 
           <nav
             aria-label="Primary Editorial Navigation"
-            className="hidden items-center gap-8 text-sm font-medium text-soft-lavender md:flex"
+            className="hidden items-center gap-8 text-sm font-medium text-[var(--ca-hero-muted)] md:flex"
           >
-            <a href="#platform" className="transition-colors hover:text-pure-white">
+            <a href="#platform" className="transition-colors hover:text-[var(--ca-hero-fg)]">
               Platform
             </a>
-            <a href="#capabilities" className="transition-colors hover:text-pure-white">
+            <a href="#capabilities" className="transition-colors hover:text-[var(--ca-hero-fg)]">
               Capabilities
             </a>
-            <a href="#preview" className="transition-colors hover:text-pure-white">
+            <a href="#preview" className="transition-colors hover:text-[var(--ca-hero-fg)]">
               Workspace Preview
             </a>
-            <Link to="/app/gis" className="transition-colors hover:text-pure-white">
+            <Link to="/app/gis" className="transition-colors hover:text-[var(--ca-hero-fg)]">
               GIS Map
             </Link>
           </nav>
@@ -358,7 +376,7 @@ export function WelcomePage() {
           <div className="flex items-center gap-3">
             <Button
               asChild
-              className="hidden min-h-[40px] rounded-full bg-pure-white px-5 text-sm font-bold text-electric-violet shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-soft-lavender sm:inline-flex"
+              className="hidden min-h-[40px] rounded-full bg-brand-accent px-5 text-sm font-bold text-brand-accent-fg shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-90 sm:inline-flex"
             >
               <Link to="/login">Staff Login</Link>
             </Button>
@@ -368,7 +386,7 @@ export function WelcomePage() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-pure-white md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--ca-hero-fg)] md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -379,37 +397,37 @@ export function WelcomePage() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="relative z-20 mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-white/20 bg-deep-violet-ink/90 p-4 text-sm font-medium backdrop-blur-md md:hidden"
+            className="relative z-20 mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-white/20 bg-hero-end/95 p-4 text-sm font-medium backdrop-blur-md md:hidden"
           >
             <a
               href="#platform"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-soft-lavender hover:bg-white/10 hover:text-pure-white"
+              className="rounded-lg px-3 py-2.5 text-[var(--ca-hero-muted)] hover:bg-white/10 hover:text-[var(--ca-hero-fg)]"
             >
               Platform Workflow
             </a>
             <a
               href="#capabilities"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-soft-lavender hover:bg-white/10 hover:text-pure-white"
+              className="rounded-lg px-3 py-2.5 text-[var(--ca-hero-muted)] hover:bg-white/10 hover:text-[var(--ca-hero-fg)]"
             >
               01–04 Capabilities
             </a>
             <a
               href="#preview"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-soft-lavender hover:bg-white/10 hover:text-pure-white"
+              className="rounded-lg px-3 py-2.5 text-[var(--ca-hero-muted)] hover:bg-white/10 hover:text-[var(--ca-hero-fg)]"
             >
               Live Application Preview
             </a>
-            <div className="mt-1 grid grid-cols-2 gap-2 pt-2 border-t border-white/15">
-              <Button asChild className="rounded-full bg-pure-white font-bold text-electric-violet">
+            <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/15 pt-2">
+              <Button asChild className="rounded-full bg-brand-accent font-bold text-brand-accent-fg">
                 <Link to="/app/overview">Explore Platform</Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="rounded-full border-white/30 bg-transparent text-pure-white hover:bg-white/10"
+                className="rounded-full border-white/30 bg-transparent text-[var(--ca-hero-fg)] hover:bg-white/10"
               >
                 <Link to="/login">Staff Login</Link>
               </Button>
@@ -421,27 +439,27 @@ export function WelcomePage() {
         <div className="relative z-10 mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-10 px-5 pt-4 pb-16 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-24">
           {/* Left Typographic Composition */}
           <div className="relative z-10 space-y-6 lg:col-span-6">
-            <div className="hero-stagger-fade inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 font-mono text-[11px] font-bold tracking-wider text-soft-lavender">
-              <span className="h-2 w-2 rounded-full bg-solar-orange" />
+            <div className="hero-stagger-fade inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/8 px-4 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[var(--ca-hero-muted)]">
+              <span className="h-2 w-2 rounded-full bg-brand-accent" />
               MUNICIPAL GIS &amp; TAX AUDIT INTELLIGENCE
             </div>
 
             <h1 className="font-display text-[clamp(2.35rem,5.7vw,4.95rem)] font-extrabold leading-[0.94] tracking-[-0.03em]">
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-word block text-pure-white">SMARTER</span>
+                <span className="hero-reveal-word block text-[var(--ca-hero-fg)]">SMARTER</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-word block text-deep-violet-ink">CITIES.</span>
+                <span className="hero-reveal-word block text-hero-highlight">CITIES.</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-word block text-pure-white">CLEARER</span>
+                <span className="hero-reveal-word block text-[var(--ca-hero-fg)]">CLEARER</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-word block text-deep-violet-ink">DECISIONS.</span>
+                <span className="hero-reveal-word block text-hero-highlight">DECISIONS.</span>
               </span>
             </h1>
 
-            <p className="hero-stagger-fade max-w-xl text-base leading-relaxed text-soft-lavender sm:text-[17px]">
+            <p className="hero-stagger-fade max-w-xl text-base leading-relaxed text-[var(--ca-hero-muted)] sm:text-[17px]">
               Unify municipal property records, geospatial parcel intelligence, Python tax estimation, automated discrepancy auditing, and field verification inside one purpose-built civic workspace.
             </p>
 
@@ -449,7 +467,7 @@ export function WelcomePage() {
               <Button
                 asChild
                 size="lg"
-                className="min-h-[48px] rounded-full bg-pure-white px-7 text-sm font-bold text-electric-violet shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-soft-lavender active:scale-[0.985]"
+                className="min-h-[48px] rounded-full bg-brand-accent px-7 text-sm font-bold text-brand-accent-fg shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:opacity-90 active:scale-[0.985]"
               >
                 <Link to="/app/overview">
                   <span>Explore Platform</span>
@@ -459,7 +477,7 @@ export function WelcomePage() {
 
               <Link
                 to="/login"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-semibold text-pure-white transition-colors hover:bg-white/15"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[var(--ca-hero-fg)] transition-colors hover:bg-white/15"
               >
                 <span>Staff Login</span>
               </Link>
@@ -471,14 +489,14 @@ export function WelcomePage() {
             {/* Stationary Interactive Layer Toggle Pill */}
             <div className="relative flex w-full max-w-[580px] flex-col items-center justify-center">
               <div className="mb-2 flex w-full items-center justify-between px-1 sm:mb-0 sm:justify-start">
-                <div className="relative z-20 flex items-center gap-1 rounded-xl border border-white/25 bg-deep-violet-ink/60 p-1 backdrop-blur-sm">
+                <div className="relative z-20 flex items-center gap-1 rounded-xl border border-white/20 bg-black/45 p-1 backdrop-blur-sm">
                   <button
                     type="button"
                     onClick={() => setHeroArtMode('sculpture')}
                     className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider transition-colors ${
                       heroArtMode === 'sculpture'
-                        ? 'bg-pure-white text-electric-violet'
-                        : 'text-soft-lavender hover:text-pure-white'
+                        ? 'bg-brand-accent text-brand-accent-fg'
+                        : 'text-[var(--ca-hero-muted)] hover:text-[var(--ca-hero-fg)]'
                     }`}
                   >
                     3D SCULPTURE
@@ -488,8 +506,8 @@ export function WelcomePage() {
                     onClick={() => setHeroArtMode('cad')}
                     className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider transition-colors ${
                       heroArtMode === 'cad'
-                        ? 'bg-pure-white text-electric-violet'
-                        : 'text-soft-lavender hover:text-pure-white'
+                        ? 'bg-brand-accent text-brand-accent-fg'
+                        : 'text-[var(--ca-hero-muted)] hover:text-[var(--ca-hero-fg)]'
                     }`}
                   >
                     VECTOR CAD
@@ -514,7 +532,7 @@ export function WelcomePage() {
                       rx="274"
                       ry="205"
                       fill="none"
-                      stroke="#DDD6FE"
+                      stroke="var(--ca-brand-highlight)"
                       strokeWidth="1.25"
                       strokeDasharray="6 10"
                     />
@@ -525,43 +543,37 @@ export function WelcomePage() {
                     rx="222"
                     ry="165"
                     fill="none"
-                    stroke="#DDD6FE"
+                    stroke="var(--ca-brand-highlight)"
                     strokeOpacity="0.28"
                     strokeWidth="1"
                   />
-                  <circle cx="90" cy="110" r="8" fill="#FF783E" />
-                  <circle cx="90" cy="110" r="15" fill="none" stroke="#FF783E" strokeOpacity="0.45" />
-                  <circle cx="516" cy="368" r="6" fill="#FF783E" />
-                  <g stroke="#DDD6FE" strokeOpacity="0.55" strokeWidth="1.5">
+                  <circle cx="90" cy="110" r="8" fill="var(--ca-brand-accent)" />
+                  <circle cx="90" cy="110" r="15" fill="none" stroke="var(--ca-brand-accent)" strokeOpacity="0.45" />
+                  <circle cx="516" cy="368" r="6" fill="var(--ca-brand-accent)" />
+                  <g stroke="var(--ca-brand-highlight)" strokeOpacity="0.5" strokeWidth="1.5">
                     <path d="M518 76 V92 M510 84 H526" />
                     <path d="M74 398 V414 M66 406 H82" />
                   </g>
                 </svg>
 
                 {/* Seamless Radial-Blended 3D City Sculpture or Multi-Layered Isometric CAD SVG */}
-                {heroArtMode === 'sculpture' ? (
+                {heroArtMode === 'sculpture' && activeSculptureImg ? (
                   <img
-                    src={heroSculptureWebp}
-                    alt="Conceptual 3D isometric miniature city with lavender cadastral planes and solar orange spatial pins"
+                    src={activeSculptureImg}
+                    alt="Conceptual 3D isometric miniature city architectural sculpture with metallic spatial pins"
                     width={1040}
                     height={780}
                     decoding="async"
-                    className="relative z-10 h-auto w-full max-w-[540px] select-none object-contain"
-                    style={{
-                      WebkitMaskImage:
-                        'radial-gradient(ellipse 62% 62% at 50% 51%, #000000 44%, transparent 78%)',
-                      maskImage:
-                        'radial-gradient(ellipse 62% 62% at 50% 51%, #000000 44%, transparent 78%)',
-                    }}
+                    className="sculpture-feather-mask relative z-10 h-auto w-full max-w-[540px] select-none object-contain"
                   />
                 ) : (
                   <HeroIsometricCity className="relative z-10 h-auto w-full max-w-[540px]" />
                 )}
               </div>
 
-              {/* Stationary Solar Orange Badge (below artwork on mobile, corner-anchored on sm+) */}
-              <div className="pointer-events-none relative z-20 mt-2 rounded-xl border border-[#FF783E]/50 bg-[#9A3412]/85 px-3.5 py-2 shadow-lg backdrop-blur-sm sm:absolute sm:right-3 sm:bottom-4 sm:mt-0">
-                <div className="font-mono text-[10px] font-bold tracking-wider text-[#FED7AA]">
+              {/* Stationary Architectural Sculpture Disclosure Badge */}
+              <div className="pointer-events-none relative z-20 mt-2 rounded-xl border border-white/20 bg-black/75 px-3.5 py-2 shadow-lg backdrop-blur-sm sm:absolute sm:right-3 sm:bottom-4 sm:mt-0">
+                <div className="font-mono text-[10px] font-bold tracking-wider text-hero-highlight">
                   ARTISTIC BRAND SCULPTURE
                 </div>
                 <div className="font-mono text-[11px] font-bold text-pure-white">
@@ -570,7 +582,7 @@ export function WelcomePage() {
               </div>
             </div>
 
-            <p className="mt-2 text-center font-mono text-[11px] uppercase tracking-wider text-soft-lavender/80">
+            <p className="mt-2 text-center font-mono text-[11px] uppercase tracking-wider text-[var(--ca-hero-muted)]">
               FIG 01. CONCEPTUAL ISOMETRIC ARCHITECTURAL TOPOLOGY
             </p>
           </div>
@@ -582,20 +594,20 @@ export function WelcomePage() {
       {/* =================================================================== */}
       <section
         id="platform"
-        className="border-b border-whisper-lavender bg-frost-grey/70 py-16 sm:py-20"
+        className="border-b border-edge bg-canvas py-16 sm:py-20"
       >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-xs font-bold uppercase tracking-wider text-hyper-indigo">
+              <div className="font-mono text-xs font-bold uppercase tracking-wider text-brand-accent-ink">
                 CONNECTED ASSESSMENT ARCHITECTURE
               </div>
-              <h2 className="mt-2 font-brand text-3xl font-bold tracking-tight text-deep-violet-ink sm:text-4xl">
+              <h2 className="mt-2 font-brand text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Five synchronized stages from raw parcel roll to verified municipal audit.
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-slate-violet lg:col-span-5">
-              Every tax discrepancy reported in CIVIC ATLAS flows deterministically through Member 2&apos;s Python calculation pipeline while keeping human inspector findings clearly separated.
+            <p className="text-sm leading-relaxed text-ink-muted lg:col-span-5">
+              Every tax discrepancy flagged in CIVIC ATLAS flows deterministically through the server-side tax assessment pipeline while keeping human assessor verification decisions strictly separate.
             </p>
           </div>
 
@@ -605,22 +617,22 @@ export function WelcomePage() {
               return (
                 <div
                   key={stage.step}
-                  className="workflow-card flex flex-col justify-between rounded-2xl border border-whisper-lavender bg-pure-white p-5 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
+                  className="workflow-card flex flex-col justify-between rounded-2xl border border-edge bg-surface p-5 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-hyper-indigo">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-accent-ink">
                         {stage.step}
                       </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-soft-lavender/50 text-electric-violet">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-accent-ink">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className="mt-4 font-brand text-base font-bold text-deep-violet-ink">
+                    <h3 className="mt-4 font-brand text-base font-bold text-ink">
                       {stage.label}
                     </h3>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-violet">
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {stage.detail}
                   </p>
                 </div>
@@ -633,7 +645,7 @@ export function WelcomePage() {
       {/* =================================================================== */}
       {/* 3. INTERACTIVE FEATURE SHOWCASE (01 — 04 EDITORIAL CAPABILITIES)    */}
       {/* =================================================================== */}
-      <section id="capabilities" className="bg-pure-white py-20 sm:py-24">
+      <section id="capabilities" className="bg-surface py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           {/* Left Interactive Tilted Spatial Audit Engine Card */}
           <div className="lg:col-span-5">
@@ -642,18 +654,18 @@ export function WelcomePage() {
 
           {/* Right Editorial Numbered Capability Index (01 — 04) */}
           <div className="lg:col-span-7">
-            <h2 className="font-brand text-3xl font-bold tracking-tight text-deep-violet-ink sm:text-[40px] sm:leading-[1.12]">
+            <h2 className="font-brand text-3xl font-bold tracking-tight text-ink sm:text-[40px] sm:leading-[1.12]">
               Precision spatial intelligence for every municipal parcel.
             </h2>
 
-            <div className="capabilities-list mt-8 divide-y divide-whisper-lavender border-t border-b border-whisper-lavender">
+            <div className="capabilities-list mt-8 divide-y divide-edge border-t border-b border-edge">
               {CAPABILITIES.map((cap, idx) => {
                 const isActive = activeCapability === idx
                 return (
                   <div
                     key={cap.num}
                     className={`capability-row transition-colors ${
-                      isActive ? 'bg-soft-lavender/20' : 'hover:bg-frost-grey/60'
+                      isActive ? 'bg-brand-accent-soft/45' : 'hover:bg-canvas/70'
                     }`}
                   >
                     <button
@@ -664,31 +676,27 @@ export function WelcomePage() {
                       aria-expanded={isActive}
                       className="flex w-full items-start gap-4 px-3 py-5 text-left sm:gap-6 sm:px-4"
                     >
-                      <span
-                        className={`pt-0.5 font-mono text-sm font-bold ${
-                          isActive ? 'text-electric-violet' : 'text-hyper-indigo'
-                        }`}
-                      >
+                      <span className="pt-0.5 font-mono text-sm font-bold text-brand-accent-ink">
                         {cap.num} —
                       </span>
 
                       <div className="flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-brand text-lg font-bold text-deep-violet-ink sm:text-xl">
+                          <h3 className="font-brand text-lg font-bold text-ink sm:text-xl">
                             {cap.title}
                           </h3>
-                          <span className="rounded-full border border-whisper-lavender bg-pure-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-slate-violet">
+                          <span className="rounded-full border border-edge bg-canvas px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink-muted">
                             {cap.badge}
                           </span>
                         </div>
-                        <p className="text-sm leading-relaxed text-slate-violet">
+                        <p className="text-sm leading-relaxed text-ink-muted">
                           {cap.description}
                         </p>
                         {isActive && (
                           <div className="pt-1.5">
                             <Link
                               to={cap.route}
-                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-electric-violet hover:underline"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brand-accent-ink hover:underline"
                             >
                               <span>Open {cap.shortLabel}</span>
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -710,15 +718,15 @@ export function WelcomePage() {
       {/* =================================================================== */}
       <section
         id="preview"
-        className="border-t border-whisper-lavender bg-frost-grey py-20 sm:py-24"
+        className="border-t border-edge bg-canvas py-20 sm:py-24"
       >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <div className="font-mono text-xs font-bold uppercase tracking-wider text-hyper-indigo">
-                OPERATIONAL WORKSPACE · MEMBER 2 DEMONSTRATION ROLL
+              <div className="font-mono text-xs font-bold uppercase tracking-wider text-brand-accent-ink">
+                OPERATIONAL WORKSPACE · ACADEMIC DEMONSTRATION ROLL
               </div>
-              <h2 className="mt-2 font-brand text-3xl font-bold tracking-tight text-deep-violet-ink sm:text-4xl">
+              <h2 className="mt-2 font-brand text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Built for municipal assessors.
               </h2>
             </div>
@@ -727,7 +735,7 @@ export function WelcomePage() {
             <div
               role="tablist"
               aria-label="Application Workspace Previews"
-              className="inline-flex flex-wrap gap-1.5 rounded-full border border-whisper-lavender bg-pure-white p-1.5 shadow-xs"
+              className="inline-flex flex-wrap gap-1.5 rounded-full border border-edge bg-surface p-1.5 shadow-xs"
             >
               {PREVIEW_TABS.map((tab) => {
                 const selected = tab.id === activePreview
@@ -740,8 +748,8 @@ export function WelcomePage() {
                     onClick={() => setActivePreview(tab.id)}
                     className={`min-h-[38px] rounded-full px-4 text-xs font-semibold transition-all ${
                       selected
-                        ? 'bg-electric-violet text-pure-white shadow-xs'
-                        : 'text-slate-violet hover:text-deep-violet-ink'
+                        ? 'bg-primary text-primary-foreground shadow-xs'
+                        : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     {tab.label}
@@ -752,28 +760,28 @@ export function WelcomePage() {
           </div>
 
           {/* Genuine Application Preview Window */}
-          <div className="mt-8 overflow-hidden rounded-3xl border border-whisper-lavender bg-pure-white shadow-lg">
+          <div className="mt-8 overflow-hidden rounded-3xl border border-edge bg-surface shadow-lg">
             {/* Browser Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-whisper-lavender px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-edge px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-whisper-lavender" />
-                <span className="h-2.5 w-2.5 rounded-full bg-whisper-lavender" />
-                <span className="h-2.5 w-2.5 rounded-full bg-whisper-lavender" />
-                <span className="ml-2 font-mono text-xs text-slate-violet">
+                <span className="h-2.5 w-2.5 rounded-full bg-edge" />
+                <span className="h-2.5 w-2.5 rounded-full bg-edge" />
+                <span className="h-2.5 w-2.5 rounded-full bg-edge" />
+                <span className="ml-2 font-mono text-xs text-ink-muted">
                   civic.atlas // {selectedPreview.route}
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-hyper-indigo/25 bg-soft-lavender/45 px-3 py-1 font-mono text-[11px] font-bold text-deep-violet-ink">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-brand-accent-soft/60 px-3 py-1 font-mono text-[11px] font-bold text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
                 {liveHealth
                   ? `LIVE API TELEMETRY · ${formatNumber(liveHealth.property_count)} PARCELS · ${liveHealth.total_wards} WARDS`
-                  : 'GENUINE APPLICATION CAPTURE · DEMONSTRATION DATASET (2026)'}
+                  : 'APPLICATION WORKSPACE PREVIEW · SYNTHETIC DATASET (2026)'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-6 p-5 lg:grid-cols-12 lg:p-6">
-              <div className="overflow-hidden rounded-2xl border border-whisper-lavender bg-frost-grey lg:col-span-8">
+              <div className="overflow-hidden rounded-2xl border border-edge bg-canvas lg:col-span-8">
                 <img
                   src={selectedPreview.image}
                   alt={selectedPreview.alt}
@@ -790,12 +798,12 @@ export function WelcomePage() {
                   {selectedPreview.callouts.map((callout) => (
                     <div
                       key={callout.title}
-                      className="rounded-2xl border border-whisper-lavender bg-frost-grey/70 p-4"
+                      className="rounded-2xl border border-edge bg-canvas/70 p-4"
                     >
-                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-hyper-indigo">
+                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-accent-ink">
                         {callout.title}
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-violet">
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                         {callout.body}
                       </p>
                     </div>
@@ -803,21 +811,21 @@ export function WelcomePage() {
 
                   {/* Public API Readiness Snapshot (never exposes protected tax figures before login) */}
                   {liveHealth && (
-                    <div className="rounded-2xl border border-hyper-indigo/20 bg-soft-lavender/30 p-4 text-xs">
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-hyper-indigo">
+                    <div className="rounded-2xl border border-edge bg-brand-accent-soft/30 p-4 text-xs">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand-accent-ink">
                         LIVE ENGINE TELEMETRY (PUBLIC)
                       </div>
                       <div className="mt-2 grid grid-cols-2 gap-2.5">
                         <div>
-                          <div className="text-slate-violet">Registered Parcels</div>
-                          <div className="font-mono font-bold text-deep-violet-ink">
+                          <div className="text-ink-muted">Registered Parcels</div>
+                          <div className="font-mono font-bold text-ink">
                             {formatNumber(liveHealth.property_count)} across {liveHealth.total_wards} wards
                           </div>
                         </div>
                         <div>
-                          <div className="text-slate-violet">Assessment Engine</div>
-                          <div className="font-mono font-bold text-deep-violet-ink">
-                            {liveHealth.engine_version} ({liveHealth.assessment_year})
+                          <div className="text-ink-muted">Assessment Engine</div>
+                          <div className="font-mono font-bold text-ink">
+                            {formatEngineLabel(liveHealth.engine_version)} ({liveHealth.assessment_year})
                           </div>
                         </div>
                       </div>
@@ -828,7 +836,7 @@ export function WelcomePage() {
                 <Button
                   asChild
                   size="lg"
-                  className="min-h-[46px] w-full rounded-full bg-electric-violet font-bold text-pure-white hover:bg-hyper-indigo"
+                  className="min-h-[46px] w-full rounded-full bg-brand-accent font-bold text-brand-accent-fg hover:opacity-90"
                 >
                   <Link to={selectedPreview.route}>
                     <span>Open {selectedPreview.label}</span>
@@ -840,11 +848,11 @@ export function WelcomePage() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="min-h-[50px] rounded-full bg-electric-violet px-8 text-sm font-bold text-pure-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-hyper-indigo"
-            >
+                <Button
+                  asChild
+                  size="lg"
+                  className="min-h-[50px] rounded-full bg-primary px-8 text-sm font-bold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 hover:opacity-90"
+                >
               <Link to="/app/overview">
                 <span>Explore Full Platform</span>
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -857,12 +865,12 @@ export function WelcomePage() {
       {/* =================================================================== */}
       {/* 5. EDITORIAL FOOTER                                                 */}
       {/* =================================================================== */}
-      <footer className="bg-deep-violet-ink text-soft-lavender">
+      <footer className="bg-hero text-[var(--ca-hero-muted)]">
         <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:px-10">
           <div className="space-y-2">
-            <CivicAtlasLogo variant="on-violet" />
-            <p className="max-w-md text-xs leading-relaxed text-soft-lavender/80">
-              CIVIC ATLAS — Municipal Property Tax GIS Assessment &amp; Audit Tool. Conceptual isometric artwork is artistic storytelling only; basemap data &copy; OpenStreetMap contributors.
+            <CivicAtlasLogo variant="on-hero" />
+            <p className="max-w-md text-xs leading-relaxed text-[var(--ca-hero-muted)]">
+              CIVIC ATLAS — Municipal Property Tax GIS Assessment &amp; Audit Tool. Academic demonstration with synthetic parcel data and hypothetical tax rates; conceptual artwork is non-evidentiary. Basemap data &copy; OpenStreetMap contributors.
             </p>
           </div>
 
@@ -870,26 +878,26 @@ export function WelcomePage() {
             aria-label="Footer Platform Links"
             className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium"
           >
-            <Link to="/app/overview" className="hover:text-pure-white">
+            <Link to="/app/overview" className="hover:text-[var(--ca-hero-fg)]">
               Overview Dashboard
             </Link>
-            <Link to="/app/gis" className="hover:text-pure-white">
+            <Link to="/app/gis" className="hover:text-[var(--ca-hero-fg)]">
               GIS Workspace
             </Link>
-            <Link to="/app/properties" className="hover:text-pure-white">
+            <Link to="/app/properties" className="hover:text-[var(--ca-hero-fg)]">
               Property Records
             </Link>
-            <Link to="/app/assessments" className="hover:text-pure-white">
+            <Link to="/app/assessments" className="hover:text-[var(--ca-hero-fg)]">
               Assessment Studio
             </Link>
-            <Link to="/app/audit" className="hover:text-pure-white">
+            <Link to="/app/audit" className="hover:text-[var(--ca-hero-fg)]">
               Audit Centre
             </Link>
-            <Link to="/app/data" className="hover:text-pure-white">
+            <Link to="/app/data" className="hover:text-[var(--ca-hero-fg)]">
               Data Management
             </Link>
-            <Link to="/login" className="text-solar-orange hover:underline">
-              Demo Access
+            <Link to="/login" className="text-hero-highlight hover:underline">
+              Staff Sign In
             </Link>
           </nav>
         </div>

@@ -177,11 +177,11 @@ function buildSpatialClusters(
 }
 
 function makeClusterIcon(count: number, status: AuditStatus, highContrast: boolean) {
-  const bg = AUDIT_STATUS_COLORS[status] ?? '#5145F5'
+  const bg = AUDIT_STATUS_COLORS[status] ?? '#18181B'
   const size = count >= 80 ? 44 : count >= 25 ? 38 : 32
-  const ring = highContrast ? '3px solid #140E2B' : '2.5px solid #FFFFFF'
+  const ring = highContrast ? '3px solid #18181B' : '2.5px solid #FFFFFF'
   return L.divIcon({
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;border:${ring};box-shadow:0 6px 16px rgba(20,14,43,0.28);">${count}</div>`,
+    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;border:${ring};box-shadow:0 6px 16px rgba(24,24,27,0.32);">${count}</div>`,
     className: 'civic-cluster-icon',
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -467,80 +467,80 @@ export function GISWorkspacePage() {
           <VerificationBadge status={marker.verification_status} />
         </div>
 
-        <div className="font-mono text-[11px] text-slate-violet">
+        <div className="font-mono text-[11px] text-ink-muted">
           {marker.latitude.toFixed(5)}° N, {marker.longitude.toFixed(5)}° E ·{' '}
           {marker.property_type ?? '—'} · {marker.construction_type ?? '—'}
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl border border-whisper-lavender bg-frost-grey/70 p-2.5">
-            <div className="text-[10px] font-semibold uppercase text-slate-violet">
+          <div className="rounded-xl border border-edge bg-canvas/70 p-2.5">
+            <div className="text-[10px] font-semibold uppercase text-ink-muted">
               Recorded Tax
             </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-deep-violet-ink">
+            <div className="mt-0.5 font-mono text-sm font-bold text-ink">
               {formatInr(marker.recorded_tax)}
             </div>
           </div>
-          <div className="rounded-xl border border-whisper-lavender bg-frost-grey/70 p-2.5">
-            <div className="text-[10px] font-semibold uppercase text-hyper-indigo">
+          <div className="rounded-xl border border-edge bg-canvas/70 p-2.5">
+            <div className="text-[10px] font-semibold uppercase text-brand-accent-ink">
               Estimated Tax
             </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-hyper-indigo">
+            <div className="mt-0.5 font-mono text-sm font-bold text-brand-accent-ink">
               {formatInr(marker.estimated_tax)}
             </div>
           </div>
-          <div className="rounded-xl border border-[#E11D48]/20 bg-[#FFE4E6]/35 p-2.5">
-            <div className="text-[10px] font-semibold uppercase text-[#9F1239]">
+          <div className="rounded-xl border border-status-flagged/25 bg-status-flagged-bg/45 p-2.5">
+            <div className="text-[10px] font-semibold uppercase text-status-flagged-ink">
               Tax Difference
             </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-[#BE123C]">
+            <div className="mt-0.5 font-mono text-sm font-bold text-status-flagged-ink">
               {formatSignedInr(marker.tax_difference)}
             </div>
           </div>
-          <div className="rounded-xl border border-whisper-lavender bg-frost-grey/70 p-2.5">
-            <div className="text-[10px] font-semibold uppercase text-slate-violet">
+          <div className="rounded-xl border border-edge bg-canvas/70 p-2.5">
+            <div className="text-[10px] font-semibold uppercase text-ink-muted">
               Built-Up Area
             </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-deep-violet-ink">
+            <div className="mt-0.5 font-mono text-sm font-bold text-ink">
               {formatNumber(marker.built_up_area_sqft)} sqft
             </div>
           </div>
         </div>
 
         {/* Recorded vs Estimated Visual Comparison */}
-        <div className="rounded-xl border border-whisper-lavender p-3 space-y-2">
+        <div className="space-y-2 rounded-xl border border-edge p-3">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-deep-violet-ink">Assessment Comparison</span>
-            <span className="font-mono font-bold text-hyper-indigo">
+            <span className="font-semibold text-ink">Assessment Comparison</span>
+            <span className="font-mono font-bold text-brand-accent-ink">
               {formatPct(marker.discrepancy_percentage, true)}
             </span>
           </div>
           <div className="space-y-1.5 text-[10px]">
             <div className="flex items-center gap-2">
-              <span className="w-16 text-slate-violet">Recorded</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-frost-grey">
+              <span className="w-16 text-ink-muted">Recorded</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
                 <div
-                  className="h-full rounded-full bg-hyper-indigo"
+                  className="h-full rounded-full bg-[var(--ca-chart-4)]"
                   style={{ width: `${recWidthPct}%` }}
                 />
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-16 text-slate-violet">Estimated</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-frost-grey">
+              <span className="w-16 text-ink-muted">Estimated</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
                 <div
                   className="h-full rounded-full"
                   style={{
                     width: `${estWidthPct}%`,
                     backgroundColor:
-                      AUDIT_STATUS_COLORS[marker.audit_status] ?? '#5145F5',
+                      AUDIT_STATUS_COLORS[marker.audit_status] ?? '#B87333',
                   }}
                 />
               </div>
             </div>
           </div>
           {selectedDetail && (
-            <div className="border-t border-whisper-lavender pt-1.5 font-mono text-[10px] text-slate-violet">
+            <div className="border-t border-edge pt-1.5 font-mono text-[10px] text-ink-muted">
               Rate ₹{selectedDetail.tax_rate?.toFixed(2) ?? '—'} · Mult{' '}
               {selectedDetail.construction_multiplier?.toFixed(2) ?? '—'}× · Dep{' '}
               {formatDepreciationDecimalAsPct(selectedDetail.depreciation_percentage)}
@@ -548,18 +548,18 @@ export function GISWorkspacePage() {
           )}
         </div>
 
-        <div className="rounded-xl border border-[#D97706]/25 bg-[#FEF3C7]/45 p-3">
-          <div className="font-mono text-[10px] font-bold uppercase text-[#92400E]">
-            Member 2 Audit Explanation
+        <div className="rounded-xl border border-status-pending/25 bg-status-pending-bg/50 p-3">
+          <div className="font-mono text-[10px] font-bold uppercase text-status-pending-ink">
+            Automated Audit Finding
           </div>
-          <p className="mt-1 text-deep-violet-ink">{marker.audit_reason}</p>
+          <p className="mt-1 text-ink">{marker.audit_reason}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2 pt-1">
           <Button
             asChild
             size="sm"
-            className="h-9 bg-electric-violet text-xs font-semibold text-pure-white hover:bg-hyper-indigo"
+            className="h-9 bg-brand-accent text-xs font-semibold text-brand-accent-fg hover:opacity-90"
           >
             <Link to={`/app/assessments?property=${encodeURIComponent(marker.property_id)}`}>
               <Calculator className="mr-1.5 h-3.5 w-3.5" />
@@ -570,7 +570,7 @@ export function GISWorkspacePage() {
             asChild
             size="sm"
             variant="outline"
-            className="h-9 border-whisper-lavender text-xs font-semibold text-deep-violet-ink"
+            className="h-9 border-edge text-xs font-semibold text-ink"
           >
             <Link to={`/app/audit?search=${encodeURIComponent(marker.property_id)}`}>
               <ShieldCheck className="mr-1.5 h-3.5 w-3.5" />
@@ -597,8 +597,8 @@ export function GISWorkspacePage() {
             onClick={() => setWardPanelOpen((v) => !v)}
             className={
               wardPanelOpen
-                ? 'h-9 bg-hyper-indigo text-pure-white hover:bg-electric-violet'
-                : 'h-9 border-whisper-lavender bg-pure-white text-deep-violet-ink'
+                ? 'h-9 bg-brand-accent text-brand-accent-fg hover:opacity-90'
+                : 'h-9 border-edge bg-surface text-ink'
             }
           >
             <BarChart3 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -609,7 +609,7 @@ export function GISWorkspacePage() {
             size="sm"
             variant="outline"
             onClick={() => void loadMarkers()}
-            className="h-9 border-whisper-lavender bg-pure-white text-deep-violet-ink"
+            className="h-9 border-edge bg-surface text-ink"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -630,7 +630,7 @@ export function GISWorkspacePage() {
       {/* Full-Height Map Stage */}
       <div
         ref={mapStageRef}
-        className="relative h-[calc(100dvh-84px)] min-h-[620px] w-full overflow-hidden bg-frost-grey"
+        className="relative h-[calc(100dvh-84px)] min-h-[620px] w-full overflow-hidden bg-canvas"
       >
         {loading && !data ? (
           <Skeleton className="h-full w-full" />
@@ -670,7 +670,7 @@ export function GISWorkspacePage() {
                   center={[m.latitude, m.longitude]}
                   radius={scaledR}
                   pathOptions={{
-                    color: m.audit_status === 'Under-assessed' ? '#E11D48' : '#FF783E',
+                    color: m.audit_status === 'Under-assessed' ? '#E11D48' : '#D97706',
                     fillColor: m.audit_status === 'Under-assessed' ? '#E11D48' : '#D97706',
                     fillOpacity: 0.2,
                     weight: 0,
@@ -687,11 +687,11 @@ export function GISWorkspacePage() {
                   center={[w.lat, w.lon]}
                   radius={18 + Math.min(18, w.underCount * 1.5)}
                   pathOptions={{
-                    color: '#5145F5',
+                    color: 'var(--ca-brand-accent)',
                     dashArray: '4 4',
                     weight: 2,
-                    fillColor: '#DDD6FE',
-                    fillOpacity: 0.22,
+                    fillColor: 'var(--ca-brand-highlight)',
+                    fillOpacity: 0.24,
                   }}
                   eventHandlers={{
                     click: () => {
@@ -730,7 +730,7 @@ export function GISWorkspacePage() {
                                 : 6.5
                           }
                           pathOptions={{
-                            color: selected ? '#5145F5' : preferences.highContrastMarkers ? '#140E2B' : '#FFFFFF',
+                            color: selected ? 'var(--ca-brand-accent)' : preferences.highContrastMarkers ? '#18181B' : '#FFFFFF',
                             weight: selected ? 3 : 1.75,
                             fillColor: color,
                             fillOpacity: 0.95,
@@ -787,9 +787,9 @@ export function GISWorkspacePage() {
                       }
                       pathOptions={{
                         color: selected
-                          ? '#5145F5'
+                          ? 'var(--ca-brand-accent)'
                           : preferences.highContrastMarkers
-                            ? '#140E2B'
+                            ? '#18181B'
                             : '#FFFFFF',
                         weight: selected ? 3 : 1.5,
                         fillColor: color,
@@ -802,15 +802,15 @@ export function GISWorkspacePage() {
                   )
                 })}
 
-            {/* Concentric Soft Lavender Selection Ring around active selected parcel */}
+            {/* Concentric Brand Selection Ring around active selected parcel */}
             {selectedMarker && (
               <CircleMarker
                 center={[selectedMarker.latitude, selectedMarker.longitude]}
                 radius={22}
                 pathOptions={{
-                  color: '#5145F5',
+                  color: 'var(--ca-brand-accent)',
                   weight: 2.5,
-                  fillColor: '#DDD6FE',
+                  fillColor: 'var(--ca-brand-highlight)',
                   fillOpacity: 0.28,
                 }}
               />
@@ -822,12 +822,12 @@ export function GISWorkspacePage() {
         {/* FLOATING TOP-LEFT HUD TOOLBAR (Search + Status Pills + Layers)    */}
         {/* ================================================================= */}
         <div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex flex-wrap items-start justify-between gap-3">
-          <div className="pointer-events-auto relative w-full max-w-[660px] rounded-2xl border border-whisper-lavender bg-pure-white/95 p-3 shadow-lg backdrop-blur-md">
+          <div className="pointer-events-auto relative w-full max-w-[660px] rounded-2xl border border-edge bg-surface/95 p-3 shadow-lg backdrop-blur-md">
             <div className="flex flex-wrap items-center gap-2">
               {/* Search + Instant Typeahead Zoom */}
               <div className="relative min-w-[200px] flex-1">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-mist"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted"
                   aria-hidden="true"
                 />
                 <Input
@@ -841,7 +841,7 @@ export function GISWorkspacePage() {
                   }}
                   placeholder="Zoom to Property ID (e.g. P0001) or Ward..."
                   aria-label="Search GIS properties"
-                  className="h-9 border-whisper-lavender bg-frost-grey/70 pl-9 pr-8 text-xs"
+                  className="h-9 border-edge bg-canvas/80 pl-9 pr-8 text-xs text-ink"
                 />
                 {search && (
                   <button
@@ -851,14 +851,14 @@ export function GISWorkspacePage() {
                       setSearch('')
                       setSearchSuggestionsOpen(false)
                     }}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-mist hover:text-deep-violet-ink"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-ink-muted hover:text-ink"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
 
                 {searchSuggestionsOpen && quickSearchSuggestions.length > 0 && (
-                  <div className="absolute top-10 left-0 z-30 w-full overflow-hidden rounded-xl border border-whisper-lavender bg-pure-white shadow-xl">
+                  <div className="absolute top-10 left-0 z-30 w-full overflow-hidden rounded-xl border border-edge bg-surface shadow-xl">
                     {quickSearchSuggestions.map((m) => (
                       <button
                         key={m.property_id}
@@ -867,9 +867,9 @@ export function GISWorkspacePage() {
                           setSearchSuggestionsOpen(false)
                           void openInspector(m, true)
                         }}
-                        className="flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-soft-lavender/25"
+                        className="flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-brand-accent-soft/35"
                       >
-                        <span className="font-mono font-bold text-deep-violet-ink">
+                        <span className="font-mono font-bold text-ink">
                           {m.property_id} · Ward {m.ward_no}
                         </span>
                         <AuditStatusBadge status={m.audit_status} />
@@ -886,8 +886,8 @@ export function GISWorkspacePage() {
                 onClick={() => setShowHeatmap((v) => !v)}
                 className={
                   showHeatmap
-                    ? 'h-9 bg-solar-orange px-3 text-xs font-semibold text-pure-white hover:bg-solar-orange/90'
-                    : 'h-9 border-whisper-lavender bg-pure-white px-3 text-xs font-semibold text-deep-violet-ink'
+                    ? 'h-9 bg-brand-accent px-3 text-xs font-semibold text-brand-accent-fg hover:opacity-90'
+                    : 'h-9 border-edge bg-surface px-3 text-xs font-semibold text-ink'
                 }
               >
                 <Flame className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -902,8 +902,8 @@ export function GISWorkspacePage() {
                   onClick={() => setLayersOpen((v) => !v)}
                   className={
                     layersOpen
-                      ? 'h-9 bg-electric-violet px-3 text-xs font-semibold text-pure-white'
-                      : 'h-9 border-whisper-lavender bg-pure-white px-3 text-xs font-semibold text-deep-violet-ink'
+                      ? 'h-9 bg-primary px-3 text-xs font-semibold text-primary-foreground'
+                      : 'h-9 border-edge bg-surface px-3 text-xs font-semibold text-ink'
                   }
                 >
                   <Layers className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -911,45 +911,45 @@ export function GISWorkspacePage() {
                 </Button>
 
                 {layersOpen && (
-                  <div className="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-whisper-lavender bg-pure-white p-3.5 shadow-xl text-xs">
-                    <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-bold uppercase text-hyper-indigo">
+                  <div className="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-edge bg-surface p-3.5 text-xs shadow-xl">
+                    <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-bold uppercase text-brand-accent-ink">
                       <span>Map Layers</span>
                       <span>{activeLayerCount} Active</span>
                     </div>
                     <div className="space-y-2">
-                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-frost-grey">
-                        <span className="font-medium text-deep-violet-ink">Marker Clusters</span>
+                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-canvas">
+                        <span className="font-medium text-ink">Marker Clusters</span>
                         <input
                           type="checkbox"
                           checked={enableClustering}
                           onChange={(e) => setEnableClustering(e.target.checked)}
-                          className="h-4 w-4 accent-electric-violet"
+                          className="h-4 w-4 accent-[var(--ca-brand-accent)]"
                         />
                       </label>
-                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-frost-grey">
-                        <span className="font-medium text-deep-violet-ink">
+                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-canvas">
+                        <span className="font-medium text-ink">
                           Discrepancy Halos (Visual)
                         </span>
                         <input
                           type="checkbox"
                           checked={showHeatmap}
                           onChange={(e) => setShowHeatmap(e.target.checked)}
-                          className="h-4 w-4 accent-electric-violet"
+                          className="h-4 w-4 accent-[var(--ca-brand-accent)]"
                         />
                       </label>
-                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-frost-grey">
-                        <span className="font-medium text-deep-violet-ink">
+                      <label className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 hover:bg-canvas">
+                        <span className="font-medium text-ink">
                           Ward Centroids (No Boundaries)
                         </span>
                         <input
                           type="checkbox"
                           checked={showWardCentroids}
                           onChange={(e) => setShowWardCentroids(e.target.checked)}
-                          className="h-4 w-4 accent-electric-violet"
+                          className="h-4 w-4 accent-[var(--ca-brand-accent)]"
                         />
                       </label>
-                      <div className="border-t border-whisper-lavender pt-2">
-                        <div className="mb-1 text-[10px] font-bold uppercase text-slate-violet">
+                      <div className="border-t border-edge pt-2">
+                        <div className="mb-1 text-[10px] font-bold uppercase text-ink-muted">
                           Basemap Tile Source
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
@@ -958,8 +958,8 @@ export function GISWorkspacePage() {
                             onClick={() => setBasemap('osm')}
                             className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold ${
                               basemap === 'osm'
-                                ? 'border-electric-violet bg-soft-lavender/45 text-deep-violet-ink'
-                                : 'border-whisper-lavender text-slate-violet'
+                                ? 'border-brand-accent bg-brand-accent-soft text-ink'
+                                : 'border-edge text-ink-muted'
                             }`}
                           >
                             OSM Street
@@ -969,8 +969,8 @@ export function GISWorkspacePage() {
                             onClick={() => setBasemap('light')}
                             className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold ${
                               basemap === 'light'
-                                ? 'border-electric-violet bg-soft-lavender/45 text-deep-violet-ink'
-                                : 'border-whisper-lavender text-slate-violet'
+                                ? 'border-brand-accent bg-brand-accent-soft text-ink'
+                                : 'border-edge text-ink-muted'
                             }`}
                           >
                             Light Canvas
@@ -995,8 +995,8 @@ export function GISWorkspacePage() {
                       onClick={() => setAuditStatus(status)}
                       className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         active
-                          ? 'bg-electric-violet text-pure-white'
-                          : 'bg-frost-grey text-slate-violet hover:text-deep-violet-ink'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-canvas text-ink-muted hover:text-ink'
                       }`}
                     >
                       {status === 'all' ? 'All' : status}
@@ -1009,7 +1009,7 @@ export function GISWorkspacePage() {
                 <Select value={ward} onValueChange={setWard}>
                   <SelectTrigger
                     aria-label="GIS ward filter"
-                    className="h-7 w-[112px] border-whisper-lavender bg-pure-white text-[11px]"
+                    className="h-7 w-[112px] border-edge bg-surface text-[11px]"
                   >
                     <SelectValue placeholder="All Wards" />
                   </SelectTrigger>
@@ -1026,7 +1026,7 @@ export function GISWorkspacePage() {
                 <Select value={propertyType} onValueChange={setPropertyType}>
                   <SelectTrigger
                     aria-label="GIS property type filter"
-                    className="h-7 w-[124px] border-whisper-lavender bg-pure-white text-[11px]"
+                    className="h-7 w-[124px] border-edge bg-surface text-[11px]"
                   >
                     <SelectValue placeholder="All Types" />
                   </SelectTrigger>
@@ -1049,14 +1049,14 @@ export function GISWorkspacePage() {
           {/* FLOATING RIGHT-HAND PARCEL INSPECTOR HUD (Desktop xl+)            */}
           {/* ================================================================= */}
           {selectedMarker && (
-            <div className="pointer-events-auto hidden w-[350px] rounded-2xl border border-whisper-lavender bg-pure-white/95 p-4 shadow-xl backdrop-blur-md xl:block">
-              <div className="mb-3 flex items-start justify-between gap-2 border-b border-whisper-lavender pb-2.5">
+            <div className="pointer-events-auto hidden w-[350px] rounded-2xl border border-edge bg-surface/95 p-4 shadow-xl backdrop-blur-md xl:block">
+              <div className="mb-3 flex items-start justify-between gap-2 border-b border-edge pb-2.5">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-base font-bold text-deep-violet-ink">
+                    <span className="font-mono text-base font-bold text-ink">
                       {selectedMarker.property_id}
                     </span>
-                    <span className="rounded bg-soft-lavender/70 px-2 py-0.5 font-mono text-[10px] font-bold text-hyper-indigo">
+                    <span className="rounded bg-brand-accent-soft px-2 py-0.5 font-mono text-[10px] font-bold text-brand-accent-ink">
                       WARD {selectedMarker.ward_no ?? '—'}
                     </span>
                   </div>
@@ -1065,7 +1065,7 @@ export function GISWorkspacePage() {
                   type="button"
                   aria-label="Close floating inspector"
                   onClick={() => setSelectedMarker(null)}
-                  className="rounded-lg p-1 text-slate-violet hover:bg-frost-grey hover:text-deep-violet-ink"
+                  className="rounded-lg p-1 text-ink-muted hover:bg-canvas hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1079,13 +1079,13 @@ export function GISWorkspacePage() {
         {/* FLOATING WARD SPATIAL ANALYSIS PANEL (Collapsible Drawer)         */}
         {/* ================================================================= */}
         {wardPanelOpen && (
-          <div className="pointer-events-auto absolute top-32 left-4 z-10 max-h-[360px] w-72 overflow-y-auto rounded-2xl border border-whisper-lavender bg-pure-white/95 p-3.5 shadow-xl backdrop-blur-md">
+          <div className="pointer-events-auto absolute top-32 left-4 z-10 max-h-[360px] w-72 overflow-y-auto rounded-2xl border border-edge bg-surface/95 p-3.5 shadow-xl backdrop-blur-md">
             <div className="mb-2 flex items-center justify-between">
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase text-hyper-indigo">
+                <div className="font-mono text-[10px] font-bold uppercase text-brand-accent-ink">
                   Ward Spatial Summary
                 </div>
-                <div className="text-[10px] text-slate-violet">
+                <div className="text-[10px] text-ink-muted">
                   Computed centroids · click to focus ward
                 </div>
               </div>
@@ -1093,7 +1093,7 @@ export function GISWorkspacePage() {
                 type="button"
                 aria-label="Close ward panel"
                 onClick={() => setWardPanelOpen(false)}
-                className="text-slate-violet hover:text-deep-violet-ink"
+                className="text-ink-muted hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1109,19 +1109,19 @@ export function GISWorkspacePage() {
                   }}
                   className={`flex w-full items-center justify-between rounded-xl border px-2.5 py-2 text-left transition-colors ${
                     ward === String(w.ward_no)
-                      ? 'border-electric-violet bg-soft-lavender/40'
-                      : 'border-whisper-lavender bg-frost-grey/50 hover:bg-soft-lavender/20'
+                      ? 'border-brand-accent bg-brand-accent-soft/45'
+                      : 'border-edge bg-canvas/50 hover:bg-brand-accent-soft/25'
                   }`}
                 >
                   <div>
-                    <div className="font-mono font-bold text-deep-violet-ink">
+                    <div className="font-mono font-bold text-ink">
                       Ward {w.ward_no}
                     </div>
-                    <div className="text-[10px] text-slate-violet">
+                    <div className="text-[10px] text-ink-muted">
                       {w.count} parcels · {w.underCount} under-assessed
                     </div>
                   </div>
-                  <div className="font-mono text-[11px] font-bold text-[#BE123C]">
+                  <div className="font-mono text-[11px] font-bold text-status-flagged-ink">
                     +{formatInr(w.potentialAddTax, 0)}
                   </div>
                 </button>
@@ -1136,7 +1136,7 @@ export function GISWorkspacePage() {
         {tileError && (
           <div
             role="status"
-            className="pointer-events-auto absolute bottom-20 left-4 z-10 max-w-xs rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-[11px] font-medium text-amber-950 shadow-md"
+            className="pointer-events-auto absolute bottom-20 left-4 z-10 max-w-xs rounded-xl border border-status-pending/40 bg-status-pending-bg/95 px-3 py-2 text-[11px] font-medium text-status-pending-ink shadow-md"
           >
             Basemap tiles could not be loaded (offline or blocked CDN). Spatial parcel markers and audit layers remain interactive.
           </div>
@@ -1145,12 +1145,12 @@ export function GISWorkspacePage() {
         {!loading && !error && data && data.items.length === 0 && (
           <div
             role="status"
-            className="pointer-events-auto absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-whisper-lavender bg-pure-white/95 p-5 text-center shadow-xl backdrop-blur-md"
+            className="pointer-events-auto absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-edge bg-surface/95 p-5 text-center shadow-xl backdrop-blur-md"
           >
-            <div className="font-brand text-base font-bold text-deep-violet-ink">
+            <div className="font-brand text-base font-bold text-ink">
               No GIS-Valid Parcels Match Active Filters
             </div>
-            <p className="mt-1 max-w-xs text-xs text-slate-violet">
+            <p className="mt-1 max-w-xs text-xs text-ink-muted">
               Reset ward, property category, search, or audit status filters to display spatial markers.
             </p>
             <Button
@@ -1162,14 +1162,14 @@ export function GISWorkspacePage() {
                 setPropertyType('all')
                 setAuditStatus('all')
               }}
-              className="mt-3 h-8 bg-electric-violet text-xs font-semibold text-pure-white hover:bg-hyper-indigo"
+              className="mt-3 h-8 bg-brand-accent text-xs font-semibold text-brand-accent-fg hover:opacity-90"
             >
               Clear Map Filters
             </Button>
           </div>
         )}
-        <div className="pointer-events-auto absolute bottom-4 left-4 z-10 rounded-2xl border border-whisper-lavender bg-pure-white/95 p-3 shadow-lg backdrop-blur-md">
-          <div className="mb-1.5 flex items-center justify-between gap-4 font-mono text-[10px] font-bold uppercase tracking-wider text-deep-violet-ink">
+        <div className="pointer-events-auto absolute bottom-4 left-4 z-10 rounded-2xl border border-edge bg-surface/95 p-3 shadow-lg backdrop-blur-md">
+          <div className="mb-1.5 flex items-center justify-between gap-4 font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
             <span>
               Legend ({data?.total_valid_markers ?? 0} plotted
               {data && data.excluded_invalid_gis_count > 0
@@ -1177,9 +1177,9 @@ export function GISWorkspacePage() {
                 : ''}
               )
             </span>
-            <span className="text-muted-mist">EPSG:4326</span>
+            <span className="text-ink-muted">EPSG:4326</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] font-medium text-deep-violet-ink">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] font-medium text-ink">
             {(Object.keys(AUDIT_STATUS_COLORS) as AuditStatus[]).map((status) => (
               <div key={status} className="flex items-center gap-1.5">
                 <span
@@ -1191,23 +1191,23 @@ export function GISWorkspacePage() {
             ))}
           </div>
           {showHeatmap && (
-            <div className="mt-2 flex items-center gap-2 border-t border-whisper-lavender pt-1.5 text-[10px] text-slate-violet">
+            <div className="mt-2 flex items-center gap-2 border-t border-edge pt-1.5 text-[10px] text-ink-muted">
               <span>Discrepancy Halo Intensity (Non-Boundary)</span>
-              <span className="h-2 flex-1 rounded-full bg-gradient-to-r from-[#DDD6FE] via-[#FF783E] to-[#E11D48]" />
+              <span className="h-2 flex-1 rounded-full bg-gradient-to-r from-[var(--ca-brand-highlight)] via-[var(--ca-brand-accent)] to-[#E11D48]" />
             </div>
           )}
         </div>
 
         {/* ================================================================= */}
-        {/* BOTTOM-CENTER FLOATING PILL TOOL DOCK                             */}
+        {/* BOTTOM-CENTER FLOATING PILL TOOL DOCK (CHARCOAL CONTROL RAIL)     */}
         {/* ================================================================= */}
-        <div className="pointer-events-auto absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-whisper-lavender bg-pure-white/95 p-1.5 shadow-xl backdrop-blur-md md:flex">
+        <div className="pointer-events-auto absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-[#18181B]/95 p-1.5 text-[#FAFAF9] shadow-xl backdrop-blur-md md:flex">
           <button
             type="button"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Map'}
             aria-label={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Map'}
             onClick={() => void toggleFullscreen()}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-deep-violet-ink hover:bg-frost-grey"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#FAFAF9] hover:bg-white/15"
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </button>
@@ -1219,7 +1219,7 @@ export function GISWorkspacePage() {
               setWard('all')
               setResetNonce((n) => n + 1)
             }}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-deep-violet-ink hover:bg-frost-grey"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#FAFAF9] hover:bg-white/15"
           >
             <Compass className="h-4 w-4" />
           </button>
@@ -1230,20 +1230,20 @@ export function GISWorkspacePage() {
             onClick={() => setEnableClustering((v) => !v)}
             className={`flex h-8 items-center gap-1 rounded-full px-3 text-[11px] font-semibold ${
               enableClustering
-                ? 'bg-electric-violet text-pure-white'
-                : 'text-slate-violet hover:bg-frost-grey'
+                ? 'bg-brand-accent text-brand-accent-fg'
+                : 'text-[#D6D3D1] hover:bg-white/15'
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
             <span>Clusters</span>
           </button>
-          <div className="mx-0.5 h-4 w-px bg-whisper-lavender" />
+          <div className="mx-0.5 h-4 w-px bg-white/20" />
           <button
             type="button"
             title="Zoom In"
             aria-label="Zoom In"
             onClick={() => mapInstanceRef.current?.zoomIn()}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-deep-violet-ink hover:bg-frost-grey"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#FAFAF9] hover:bg-white/15"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -1252,7 +1252,7 @@ export function GISWorkspacePage() {
             title="Zoom Out"
             aria-label="Zoom Out"
             onClick={() => mapInstanceRef.current?.zoomOut()}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-deep-violet-ink hover:bg-frost-grey"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#FAFAF9] hover:bg-white/15"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -1263,14 +1263,14 @@ export function GISWorkspacePage() {
       <Sheet open={mobileDrawerOpen} onOpenChange={setMobileDrawerOpen}>
         <SheetContent
           side="bottom"
-          className="max-h-[82dvh] overflow-y-auto rounded-t-3xl border-whisper-lavender bg-pure-white xl:hidden"
+          className="max-h-[82dvh] overflow-y-auto rounded-t-3xl border-edge bg-surface xl:hidden"
         >
-          <SheetHeader className="border-b border-whisper-lavender pb-3 text-left">
-            <SheetTitle className="font-brand text-lg font-bold text-deep-violet-ink">
+          <SheetHeader className="border-b border-edge pb-3 text-left">
+            <SheetTitle className="font-brand text-lg font-bold text-ink">
               {selectedMarker?.property_id ?? 'Parcel Details'} · Ward {selectedMarker?.ward_no ?? '—'}
             </SheetTitle>
-            <SheetDescription className="text-xs text-slate-violet">
-              Member 2 spatial parcel calculation &amp; audit details
+            <SheetDescription className="text-xs text-ink-muted">
+              Spatial parcel calculation &amp; audit inspection details
             </SheetDescription>
           </SheetHeader>
           {selectedMarker && <div className="p-4">{renderInspectorBody(selectedMarker)}</div>}

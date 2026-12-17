@@ -14,36 +14,34 @@ CIVIC ATLAS transforms complex municipal parcel registries, spatial geometry, an
 
 ## 2. Logo System (`civic.atlas`)
 
-- **Primary Logotype:** Lowercase `civic.atlas` rendered in **Syne Bold (700)** (`-0.03em` tracking) with a distinct **Solar Orange (`#FF783E`)** or **Electric Violet (`#6200EE`)** separating dot.
-- **Logomark (Compact Icon):** An isometric parcel diamond enclosing a sharp vertical location pin — used in the collapsed sidebar (`68px`), Staff Login showcase, and browser favicon.
+- **Primary Logotype:** Lowercase `civic.atlas` rendered in **Syne Bold (700)** (`-0.03em` tracking) with a separating accent dot (`--ca-brand-accent`: Metallic Copper `#B87333` on hero/sidebar dark surfaces; Aged Bronze `--ca-brand-accent-ink` `#8C4E19` on Porcelain light surfaces).
+- **Logomark (Compact Icon):** An isometric parcel diamond enclosing a sharp vertical location pin rendered via centralized CSS variables (`--ca-brand-highlight`, `--ca-brand-accent`, `--ca-brand-primary`).
 - **Surface Rules:**
-  - *On Electric Violet (`#6200EE`) / Hyper Indigo (`#5145F5`):* Pure White (`#FFFFFF`) wordmark + Solar Orange (`#FF783E`) / Soft Lavender (`#DDD6FE`) dot highlight.
-  - *On Pure White (`#FFFFFF`) / Frost Grey (`#F4F5FA`):* Deep Violet Ink (`#140E2B`) wordmark + Electric Violet (`#6200EE`) dot.
+  - *On Obsidian (`#18181B`) / Charcoal (`#27272A`) Hero & Rail:* Ivory (`#FAFAF9`) wordmark + Metallic Copper (`#B87333`) dot & Champagne Copper (`#E7B98D`) parcel ring.
+  - *On Porcelain White (`#F5F5F4`) / Card White (`#FFFFFF`):* Obsidian Ink (`#18181B`) wordmark + Aged Bronze Copper (`#8C4E19`) dot.
+  - *In Dark Mode (`#09090B` / `#27272A`):* Ivory (`#FAFAF9`) wordmark + Champagne Copper (`#E7B98D`) accent dot.
 
 ---
 
-## 3. Official Color System
+## 3. Approved Colour System (Obsidian & Copper Default)
 
-All prior red velvet, gold, ivory, navy, mint, and charcoal palettes are permanently retired.
+**Obsidian & Copper** is the default brand identity for all first-time visitors (`obsidian-copper`, Light operational surfaces with Obsidian hero/sidebar chrome), while preserving `Electric Violet` and four additional curated presets inside **Theme Studio**.
 
 | Token Name | Hex | Role |
 | :--- | :--- | :--- |
-| **Electric Violet** | `#6200EE` | Welcome Page hero, Staff Login visual panel, display emphasis |
-| **Hyper Indigo** | `#5145F5` | Operational sidebar rail, primary actions, active map selection rings |
-| **Soft Lavender** | `#DDD6FE` | Subtle surface tints, active nav washes, buffer zones, chart fills |
-| **Pure White** | `#FFFFFF` | Floating GIS HUD cards, drawers, tables, primary text on `#6200EE` |
-| **Frost Grey** | `#F4F5FA` | Operational app canvas, desaturated map backdrop, input wells |
-| **Solar Orange** | `#FF783E` | Selective artistic accents and 3D city beacons (never generic errors) |
-| **Deep Violet Ink** | `#140E2B` | Primary readable text on light surfaces |
-| **Slate Violet** | `#4E4766` | Secondary descriptions & labels |
-| **Whisper Lavender** | `#E4E2F0` | 1px borders and table hairlines |
+| **Obsidian Black** | `#18181B` | Primary brand, Welcome hero backdrop, display typography ink |
+| **Metallic Copper** | `#B87333` | Primary CTA buttons (paired with `#18181B` ink, `4.69:1` AA), active GIS rings, key metrics |
+| **Aged Bronze Copper** | `#8C4E19` | Accessible small copper text & links on light Porcelain/Card surfaces (`5.56:1` AA) |
+| **Champagne Copper** | `#E7B98D` | Hero headline highlights (`CITIES.`, `DECISIONS.`), dark-mode accents, cadastral grid hairlines |
+| **Warm Stone** | `#D6D3D1` | Neutral borders, table dividers, secondary chart baseline (`--ca-chart-4`) |
+| **Porcelain White** | `#F5F5F4` | Default light-mode operational background |
+| **Pure White / Dark Charcoal** | `#FFFFFF` / `#27272A` | Light card/HUD surfaces vs Dark mode Charcoal surfaces (`#09090B` page, `#323236` elevated, `#FAFAF9` ink, `#A1A1AA` muted) |
 
-### Semantic Assessment & Audit Palette (Accessible WCAG AA)
-- **Verified / Compliant:** `#0D9488` (Text `#115E59` on `#CCFBF1`)
-- **Pending Review:** `#D97706` (Text `#92400E` on `#FEF3C7`)
-- **Flagged / Potential Discrepancy:** `#E11D48` (Text `#9F1239` on `#FFE4E6`)
-- **Verified Violation (Assessor Confirmed):** `#5145F5` solid Hyper Indigo pill (distinct from automated `Potential Discrepancy`)
-- **Unmapped / Missing Geometry:** `#475569` (Text `#1E293B` on `#E2E8F0`)
+### Semantic Assessment & Audit Palette (Strictly Brand-Independent)
+- **Matched:** `#0D9488` (Light `#115E59` on `#CCFBF1`; Dark `#5EEAD4` on `rgba(13,148,136,0.2)`)
+- **Over-assessed:** `#D97706` (Light `#92400E` on `#FEF3C7`; Dark `#FCD34D` on `rgba(217,119,6,0.22)`)
+- **Under-assessed:** `#E11D48` (Light `#9F1239` on `#FFE4E6`; Dark `#FDA4AF` on `rgba(225,29,72,0.22)`)
+- **Missing data:** `#475569` (Light `#1E293B` on `#E2E8F0`; Dark `#CBD5E1` on `rgba(71,85,105,0.32)`)
 
 ---
 

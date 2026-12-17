@@ -51,11 +51,11 @@ function RouteLoadingFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-dvh items-center justify-center bg-frost-grey px-6"
+      className="flex min-h-dvh items-center justify-center bg-canvas px-6"
     >
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-whisper-lavender bg-pure-white px-8 py-6 shadow-xs">
-        <div className="h-7 w-7 animate-spin rounded-full border-2 border-soft-lavender border-t-electric-violet" />
-        <p className="font-mono text-xs font-bold uppercase tracking-wider text-slate-violet">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-edge bg-surface px-8 py-6 shadow-xs">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-edge border-t-brand-accent" />
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink-muted">
           Loading Civic Atlas Module...
         </p>
       </div>
@@ -89,21 +89,21 @@ function ProtectedRoute({
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-frost-grey px-6">
-        <div className="max-w-md space-y-4 rounded-3xl border border-whisper-lavender bg-pure-white p-8 text-center shadow-sm">
+      <div className="flex min-h-dvh items-center justify-center bg-canvas px-6">
+        <div className="max-w-md space-y-4 rounded-3xl border border-edge bg-surface p-8 text-center shadow-sm">
           <div className="mx-auto inline-flex rounded-full bg-status-flagged-bg px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-status-flagged-ink">
             HTTP 403 · ROLE RESTRICTED
           </div>
-          <h1 className="font-brand text-2xl font-bold text-deep-violet-ink">
+          <h1 className="font-brand text-2xl font-bold text-ink">
             Insufficient Role Permissions
           </h1>
-          <p className="text-sm text-slate-violet">
+          <p className="text-sm text-ink-muted">
             Your signed-in role (<strong>{user.role}</strong>) does not have permission to open this operational module. Required role: <strong>{allowedRoles.join(' or ')}</strong>.
           </p>
           <div className="pt-2">
             <Link
               to="/app/overview"
-              className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-electric-violet px-5 text-sm font-semibold text-pure-white transition-colors hover:bg-hyper-indigo"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-brand-accent px-5 text-sm font-semibold text-brand-accent-fg transition-opacity hover:opacity-90"
             >
               Return to Overview Dashboard
             </Link>

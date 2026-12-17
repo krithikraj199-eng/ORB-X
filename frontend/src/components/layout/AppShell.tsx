@@ -98,8 +98,8 @@ export function AppShell({
               cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150',
                 isActive
-                  ? 'bg-white/18 text-pure-white font-semibold shadow-xs'
-                  : 'text-soft-lavender/85 hover:bg-white/10 hover:text-pure-white',
+                  ? 'bg-[var(--ca-sidebar-active)] text-[var(--ca-sidebar-fg)] font-semibold shadow-xs ring-1 ring-[var(--ca-brand-accent)]/40'
+                  : 'text-[var(--ca-sidebar-muted)] hover:bg-white/10 hover:text-[var(--ca-sidebar-fg)]',
                 isCollapsed && 'justify-center px-0'
               )
             }
@@ -107,7 +107,7 @@ export function AppShell({
             <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
             {!isCollapsed && <span className="truncate">{item.label}</span>}
             {!isCollapsed && item.badge && (
-              <span className="ml-auto rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-soft-lavender">
+              <span className="ml-auto rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ca-brand-highlight)]">
                 {item.badge}
               </span>
             )}
@@ -129,11 +129,11 @@ export function AppShell({
 
   return (
     <TooltipProvider>
-      <div className="flex min-h-dvh w-full bg-frost-grey text-deep-violet-ink">
-      {/* Desktop Hyper Indigo Navigation Rail */}
+      <div className="flex min-h-dvh w-full bg-canvas text-ink">
+      {/* Desktop Obsidian / Branded Navigation Rail */}
       <aside
         className={cn(
-          'sticky top-0 hidden h-dvh shrink-0 flex-col justify-between bg-hyper-indigo text-pure-white transition-[width] duration-200 md:flex',
+          'sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-[var(--ca-sidebar-border)] bg-[var(--ca-sidebar-bg)] text-[var(--ca-sidebar-fg)] transition-[width] duration-200 md:flex',
           collapsed ? 'w-[72px]' : 'w-60'
         )}
       >
@@ -151,7 +151,7 @@ export function AppShell({
               type="button"
               onClick={() => setCollapsed((prev) => !prev)}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-pure-white transition-colors hover:bg-white/20"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[var(--ca-sidebar-fg)] transition-colors hover:bg-white/20"
             >
               {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
             </button>
@@ -166,8 +166,8 @@ export function AppShell({
               cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-white/18 text-pure-white font-semibold'
-                  : 'text-soft-lavender/85 hover:bg-white/10 hover:text-pure-white',
+                  ? 'bg-[var(--ca-sidebar-active)] text-[var(--ca-sidebar-fg)] font-semibold'
+                  : 'text-[var(--ca-sidebar-muted)] hover:bg-white/10 hover:text-[var(--ca-sidebar-fg)]',
                 collapsed && 'justify-center px-0'
               )
             }
@@ -182,15 +182,15 @@ export function AppShell({
               collapsed && 'justify-center px-1.5'
             )}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-electric-violet font-mono text-xs font-bold text-pure-white ring-1 ring-white/30">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-accent font-mono text-xs font-bold text-brand-accent-fg ring-1 ring-white/30">
               {initials}
             </span>
             {!collapsed && (
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-xs font-semibold text-pure-white">
+                <span className="truncate text-xs font-semibold text-[var(--ca-sidebar-fg)]">
                   {displayName}
                 </span>
-                <span className="truncate font-mono text-[10px] text-soft-lavender/80">
+                <span className="truncate font-mono text-[10px] text-[var(--ca-sidebar-muted)]">
                   {roleLabel}
                 </span>
               </span>
@@ -202,7 +202,7 @@ export function AppShell({
             onClick={() => void handleSignOut()}
             aria-label="Sign Out"
             className={cn(
-              'flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-soft-lavender transition-colors hover:bg-white/15 hover:text-pure-white',
+              'flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[var(--ca-sidebar-muted)] transition-colors hover:bg-white/15 hover:text-[var(--ca-sidebar-fg)]',
               collapsed && 'justify-center px-0'
             )}
           >
@@ -214,7 +214,7 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-whisper-lavender bg-pure-white/95 px-4 py-3.5 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-edge bg-surface/95 px-4 py-3.5 backdrop-blur-sm sm:px-6">
           <div className="flex items-center gap-3">
             {/* Mobile Nav Drawer Trigger */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -223,15 +223,15 @@ export function AppShell({
                   variant="outline"
                   size="icon"
                   aria-label="Open navigation menu"
-                  className="md:hidden h-10 w-10 border-whisper-lavender"
+                  className="md:hidden h-10 w-10 border-edge"
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64 border-none bg-hyper-indigo p-0 text-pure-white">
+              <SheetContent side="left" className="w-64 border-none bg-[var(--ca-sidebar-bg)] p-0 text-[var(--ca-sidebar-fg)]">
                 <SheetHeader className="border-b border-white/15 px-5 py-4 text-left">
-                  <SheetTitle className="text-pure-white">
-                    <CivicAtlasLogo variant="on-indigo" />
+                  <SheetTitle className="text-[var(--ca-sidebar-fg)]">
+                    <CivicAtlasLogo variant="on-sidebar" />
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex h-[calc(100%-70px)] flex-col justify-between py-4">
@@ -240,7 +240,7 @@ export function AppShell({
                     <NavLink
                       to="/app/settings"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-soft-lavender hover:bg-white/10 hover:text-pure-white"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--ca-sidebar-muted)] hover:bg-white/10 hover:text-[var(--ca-sidebar-fg)]"
                     >
                       <Settings className="h-4 w-4" aria-hidden="true" />
                       <span>Settings</span>
@@ -251,7 +251,7 @@ export function AppShell({
                         setMobileOpen(false)
                         void handleSignOut()
                       }}
-                      className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-soft-lavender hover:bg-white/15 hover:text-pure-white"
+                      className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[var(--ca-sidebar-muted)] hover:bg-white/15 hover:text-[var(--ca-sidebar-fg)]"
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
                       <span>Sign Out ({roleLabel})</span>
@@ -263,17 +263,17 @@ export function AppShell({
 
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-brand text-lg font-bold tracking-tight text-deep-violet-ink sm:text-xl">
+                <h1 className="font-brand text-lg font-bold tracking-tight text-ink sm:text-xl">
                   {title}
                 </h1>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hyper-indigo/25 bg-soft-lavender/50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-deep-violet-ink">
-                  <span className="h-1.5 w-1.5 rounded-full bg-hyper-indigo" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-brand-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-bold text-ink">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" />
                   {health?.is_demonstration_data === false
-                    ? 'Uploaded CSV Dataset'
-                    : 'Member 2 Demo Roll · 2026'}
+                    ? 'Uploaded Municipal CSV'
+                    : 'Synthetic Municipal Roll · 2026'}
                 </span>
               </div>
-              {subtitle && <p className="text-xs text-slate-violet">{subtitle}</p>}
+              {subtitle && <p className="text-xs text-ink-muted">{subtitle}</p>}
             </div>
           </div>
 
@@ -283,7 +283,7 @@ export function AppShell({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold',
                 healthLoading
-                  ? 'border-whisper-lavender bg-frost-grey text-slate-violet'
+                  ? 'border-edge bg-canvas text-ink-muted'
                   : healthError
                     ? 'border-status-flagged/30 bg-status-flagged-bg text-status-flagged-ink'
                     : 'border-status-verified/30 bg-status-verified-bg text-status-verified-ink'
@@ -293,7 +293,7 @@ export function AppShell({
                 className={cn(
                   'h-2 w-2 rounded-full',
                   healthLoading
-                    ? 'bg-muted-mist'
+                    ? 'bg-ink-muted'
                     : healthError
                       ? 'bg-status-flagged'
                       : 'bg-status-verified'
